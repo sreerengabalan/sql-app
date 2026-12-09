@@ -1,0 +1,7800 @@
+[
+ {
+  "n": 10351,
+  "difficulty": "Medium",
+  "companies": [
+   "Google"
+  ],
+  "title": "Activity Rank",
+  "prompt": "Rank every user by the number of emails they <b>sent</b>, most first. Users who sent the same number are ordered by <code>from_user</code> alphabetically, and every user gets a <b>different</b> rank (1, 2, 3 ... with no shared ranks).",
+  "cols": "from_user, total_emails, activity_rank",
+  "ordered": "Sort by <code>total_emails</code> highest first, then <code>from_user</code>.",
+  "tables": [
+   {
+    "name": "google_gmail_emails",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "from_user",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "to_user",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "day",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "0",
+      "b499fad44d35f2be2d",
+      "4aae976b0917788f81",
+      "2"
+     ],
+     [
+      "1",
+      "b499fad44d35f2be2d",
+      "4aae976b0917788f81",
+      "7"
+     ],
+     [
+      "2",
+      "65084d10c0c13ddee1",
+      "e39bb4535c8bbd72f0",
+      "9"
+     ],
+     [
+      "3",
+      "1c87a771deaec1d30f",
+      "ef667e9a7dfa89bd05",
+      "10"
+     ],
+     [
+      "4",
+      "9ca94d441457f9345c",
+      "4aae976b0917788f81",
+      "4"
+     ],
+     [
+      "5",
+      "0a43220edea744c447",
+      "9ca94d441457f9345c",
+      "4"
+     ],
+     [
+      "6",
+      "b499fad44d35f2be2d",
+      "e39bb4535c8bbd72f0",
+      "7"
+     ],
+     [
+      "7",
+      "0a43220edea744c447",
+      "ef667e9a7dfa89bd05",
+      "3"
+     ],
+     [
+      "8",
+      "1c87a771deaec1d30f",
+      "dec9eeb64a2f591030",
+      "10"
+     ],
+     [
+      "9",
+      "4aae976b0917788f81",
+      "dec9eeb64a2f591030",
+      "2"
+     ],
+     [
+      "10",
+      "1c87a771deaec1d30f",
+      "dec9eeb64a2f591030",
+      "10"
+     ],
+     [
+      "11",
+      "9ca94d441457f9345c",
+      "0a43220edea744c447",
+      "9"
+     ],
+     [
+      "12",
+      "0a43220edea744c447",
+      "65084d10c0c13ddee1",
+      "7"
+     ],
+     [
+      "13",
+      "b499fad44d35f2be2d",
+      "dec9eeb64a2f591030",
+      "9"
+     ],
+     [
+      "14",
+      "9ca94d441457f9345c",
+      "b499fad44d35f2be2d",
+      "2"
+     ],
+     [
+      "15",
+      "0a43220edea744c447",
+      "65084d10c0c13ddee1",
+      "6"
+     ],
+     [
+      "16",
+      "0a43220edea744c447",
+      "1c87a771deaec1d30f",
+      "9"
+     ],
+     [
+      "17",
+      "ef667e9a7dfa89bd05",
+      "65084d10c0c13ddee1",
+      "3"
+     ],
+     [
+      "18",
+      "e39bb4535c8bbd72f0",
+      "1c87a771deaec1d30f",
+      "10"
+     ],
+     [
+      "19",
+      "9ca94d441457f9345c",
+      "0a43220edea744c447",
+      "1"
+     ],
+     [
+      "20",
+      "1c87a771deaec1d30f",
+      "e39bb4535c8bbd72f0",
+      "3"
+     ],
+     [
+      "21",
+      "4aae976b0917788f81",
+      "ef667e9a7dfa89bd05",
+      "4"
+     ],
+     [
+      "22",
+      "4aae976b0917788f81",
+      "0a43220edea744c447",
+      "8"
+     ],
+     [
+      "23",
+      "b499fad44d35f2be2d",
+      "e39bb4535c8bbd72f0",
+      "6"
+     ],
+     [
+      "24",
+      "b499fad44d35f2be2d",
+      "1c87a771deaec1d30f",
+      "8"
+     ],
+     [
+      "25",
+      "4aae976b0917788f81",
+      "9ca94d441457f9345c",
+      "8"
+     ],
+     [
+      "26",
+      "0a43220edea744c447",
+      "e39bb4535c8bbd72f0",
+      "2"
+     ],
+     [
+      "27",
+      "e39bb4535c8bbd72f0",
+      "ef667e9a7dfa89bd05",
+      "8"
+     ],
+     [
+      "28",
+      "dec9eeb64a2f591030",
+      "1c87a771deaec1d30f",
+      "2"
+     ],
+     [
+      "29",
+      "b499fad44d35f2be2d",
+      "9ca94d441457f9345c",
+      "4"
+     ],
+     [
+      "30",
+      "e39bb4535c8bbd72f0",
+      "ef667e9a7dfa89bd05",
+      "1"
+     ],
+     [
+      "31",
+      "0a43220edea744c447",
+      "ef667e9a7dfa89bd05",
+      "3"
+     ],
+     [
+      "32",
+      "1c87a771deaec1d30f",
+      "9ca94d441457f9345c",
+      "8"
+     ],
+     [
+      "33",
+      "4aae976b0917788f81",
+      "65084d10c0c13ddee1",
+      "10"
+     ],
+     [
+      "34",
+      "b499fad44d35f2be2d",
+      "e39bb4535c8bbd72f0",
+      "5"
+     ],
+     [
+      "35",
+      "4aae976b0917788f81",
+      "dec9eeb64a2f591030",
+      "8"
+     ],
+     [
+      "36",
+      "ef667e9a7dfa89bd05",
+      "65084d10c0c13ddee1",
+      "1"
+     ],
+     [
+      "37",
+      "dec9eeb64a2f591030",
+      "4aae976b0917788f81",
+      "5"
+     ],
+     [
+      "38",
+      "4aae976b0917788f81",
+      "ef667e9a7dfa89bd05",
+      "8"
+     ],
+     [
+      "39",
+      "ef667e9a7dfa89bd05",
+      "b499fad44d35f2be2d",
+      "9"
+     ],
+     [
+      "40",
+      "e39bb4535c8bbd72f0",
+      "4aae976b0917788f81",
+      "5"
+     ],
+     [
+      "41",
+      "b499fad44d35f2be2d",
+      "1c87a771deaec1d30f",
+      "3"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT from_user,\n       COUNT(*) AS total_emails,\n       ROW_NUMBER() OVER (ORDER BY COUNT(*) DESC, from_user) AS activity_rank\nFROM google_gmail_emails\nGROUP BY from_user\nORDER BY total_emails DESC, from_user;",
+  "url": "https://platform.stratascratch.com/coding/10351"
+ },
+ {
+  "n": 10068,
+  "difficulty": "Medium",
+  "companies": [
+   "Google"
+  ],
+  "title": "User Email Labels",
+  "prompt": "Each email can carry labels (<code>google_gmail_labels</code>). For every user who <b>received</b> at least one labelled email, count the emails they received labelled <code>'Promotion'</code>, <code>'Social'</code> and <code>'Shopping'</code> (0 when none). Other labels are not counted, but such a user is still listed.",
+  "cols": "to_user, promotion_count, social_count, shopping_count",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "google_gmail_emails",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "from_user",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "to_user",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "day",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "0",
+      "b499fad44d35f2be2d",
+      "4aae976b0917788f81",
+      "2"
+     ],
+     [
+      "1",
+      "b499fad44d35f2be2d",
+      "4aae976b0917788f81",
+      "7"
+     ],
+     [
+      "2",
+      "65084d10c0c13ddee1",
+      "e39bb4535c8bbd72f0",
+      "9"
+     ],
+     [
+      "3",
+      "1c87a771deaec1d30f",
+      "ef667e9a7dfa89bd05",
+      "10"
+     ],
+     [
+      "4",
+      "9ca94d441457f9345c",
+      "4aae976b0917788f81",
+      "4"
+     ],
+     [
+      "5",
+      "0a43220edea744c447",
+      "9ca94d441457f9345c",
+      "4"
+     ],
+     [
+      "6",
+      "b499fad44d35f2be2d",
+      "e39bb4535c8bbd72f0",
+      "7"
+     ],
+     [
+      "7",
+      "0a43220edea744c447",
+      "ef667e9a7dfa89bd05",
+      "3"
+     ],
+     [
+      "8",
+      "1c87a771deaec1d30f",
+      "dec9eeb64a2f591030",
+      "10"
+     ],
+     [
+      "9",
+      "4aae976b0917788f81",
+      "dec9eeb64a2f591030",
+      "2"
+     ],
+     [
+      "10",
+      "1c87a771deaec1d30f",
+      "dec9eeb64a2f591030",
+      "10"
+     ],
+     [
+      "11",
+      "9ca94d441457f9345c",
+      "0a43220edea744c447",
+      "9"
+     ],
+     [
+      "12",
+      "0a43220edea744c447",
+      "65084d10c0c13ddee1",
+      "7"
+     ],
+     [
+      "13",
+      "b499fad44d35f2be2d",
+      "dec9eeb64a2f591030",
+      "9"
+     ],
+     [
+      "14",
+      "9ca94d441457f9345c",
+      "b499fad44d35f2be2d",
+      "2"
+     ],
+     [
+      "15",
+      "0a43220edea744c447",
+      "65084d10c0c13ddee1",
+      "6"
+     ],
+     [
+      "16",
+      "0a43220edea744c447",
+      "1c87a771deaec1d30f",
+      "9"
+     ],
+     [
+      "17",
+      "ef667e9a7dfa89bd05",
+      "65084d10c0c13ddee1",
+      "3"
+     ],
+     [
+      "18",
+      "e39bb4535c8bbd72f0",
+      "1c87a771deaec1d30f",
+      "10"
+     ],
+     [
+      "19",
+      "9ca94d441457f9345c",
+      "0a43220edea744c447",
+      "1"
+     ],
+     [
+      "20",
+      "1c87a771deaec1d30f",
+      "e39bb4535c8bbd72f0",
+      "3"
+     ],
+     [
+      "21",
+      "4aae976b0917788f81",
+      "ef667e9a7dfa89bd05",
+      "4"
+     ],
+     [
+      "22",
+      "4aae976b0917788f81",
+      "0a43220edea744c447",
+      "8"
+     ],
+     [
+      "23",
+      "b499fad44d35f2be2d",
+      "e39bb4535c8bbd72f0",
+      "6"
+     ],
+     [
+      "24",
+      "b499fad44d35f2be2d",
+      "1c87a771deaec1d30f",
+      "8"
+     ],
+     [
+      "25",
+      "4aae976b0917788f81",
+      "9ca94d441457f9345c",
+      "8"
+     ],
+     [
+      "26",
+      "0a43220edea744c447",
+      "e39bb4535c8bbd72f0",
+      "2"
+     ],
+     [
+      "27",
+      "e39bb4535c8bbd72f0",
+      "ef667e9a7dfa89bd05",
+      "8"
+     ],
+     [
+      "28",
+      "dec9eeb64a2f591030",
+      "1c87a771deaec1d30f",
+      "2"
+     ],
+     [
+      "29",
+      "b499fad44d35f2be2d",
+      "9ca94d441457f9345c",
+      "4"
+     ],
+     [
+      "30",
+      "e39bb4535c8bbd72f0",
+      "ef667e9a7dfa89bd05",
+      "1"
+     ],
+     [
+      "31",
+      "0a43220edea744c447",
+      "ef667e9a7dfa89bd05",
+      "3"
+     ],
+     [
+      "32",
+      "1c87a771deaec1d30f",
+      "9ca94d441457f9345c",
+      "8"
+     ],
+     [
+      "33",
+      "4aae976b0917788f81",
+      "65084d10c0c13ddee1",
+      "10"
+     ],
+     [
+      "34",
+      "b499fad44d35f2be2d",
+      "e39bb4535c8bbd72f0",
+      "5"
+     ],
+     [
+      "35",
+      "4aae976b0917788f81",
+      "dec9eeb64a2f591030",
+      "8"
+     ],
+     [
+      "36",
+      "ef667e9a7dfa89bd05",
+      "65084d10c0c13ddee1",
+      "1"
+     ],
+     [
+      "37",
+      "dec9eeb64a2f591030",
+      "4aae976b0917788f81",
+      "5"
+     ],
+     [
+      "38",
+      "4aae976b0917788f81",
+      "ef667e9a7dfa89bd05",
+      "8"
+     ],
+     [
+      "39",
+      "ef667e9a7dfa89bd05",
+      "b499fad44d35f2be2d",
+      "9"
+     ],
+     [
+      "40",
+      "e39bb4535c8bbd72f0",
+      "4aae976b0917788f81",
+      "5"
+     ],
+     [
+      "41",
+      "b499fad44d35f2be2d",
+      "1c87a771deaec1d30f",
+      "3"
+     ]
+    ]
+   },
+   {
+    "name": "google_gmail_labels",
+    "columns": [
+     {
+      "name": "email_id",
+      "type": "INT"
+     },
+     {
+      "name": "label",
+      "type": "VARCHAR(30)"
+     }
+    ],
+    "rows": [
+     [
+      "2",
+      "Custom_1"
+     ],
+     [
+      "3",
+      "Social"
+     ],
+     [
+      "4",
+      "Custom_2"
+     ],
+     [
+      "5",
+      "Social"
+     ],
+     [
+      "6",
+      "Shopping"
+     ],
+     [
+      "7",
+      "Custom_1"
+     ],
+     [
+      "7",
+      "Custom_2"
+     ],
+     [
+      "8",
+      "Custom_2"
+     ],
+     [
+      "8",
+      "Social"
+     ],
+     [
+      "10",
+      "Shopping"
+     ],
+     [
+      "11",
+      "Custom_1"
+     ],
+     [
+      "12",
+      "Shopping"
+     ],
+     [
+      "14",
+      "Custom_2"
+     ],
+     [
+      "14",
+      "Social"
+     ],
+     [
+      "15",
+      "Promotion"
+     ],
+     [
+      "15",
+      "Social"
+     ],
+     [
+      "16",
+      "Custom_1"
+     ],
+     [
+      "16",
+      "Custom_2"
+     ],
+     [
+      "20",
+      "Promotion"
+     ],
+     [
+      "21",
+      "Custom_1"
+     ],
+     [
+      "22",
+      "Custom_1"
+     ],
+     [
+      "22",
+      "Custom_2"
+     ],
+     [
+      "23",
+      "Custom_1"
+     ],
+     [
+      "23",
+      "Promotion"
+     ],
+     [
+      "24",
+      "Custom_1"
+     ],
+     [
+      "25",
+      "Shopping"
+     ],
+     [
+      "26",
+      "Custom_2"
+     ],
+     [
+      "26",
+      "Promotion"
+     ],
+     [
+      "27",
+      "Promotion"
+     ],
+     [
+      "29",
+      "Social"
+     ],
+     [
+      "30",
+      "Custom_2"
+     ],
+     [
+      "33",
+      "Social"
+     ],
+     [
+      "34",
+      "Social"
+     ],
+     [
+      "38",
+      "Custom_2"
+     ],
+     [
+      "40",
+      "Shopping"
+     ],
+     [
+      "41",
+      "Promotion"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT e.to_user,\n       SUM(l.label = 'Promotion') AS promotion_count,\n       SUM(l.label = 'Social')    AS social_count,\n       SUM(l.label = 'Shopping')  AS shopping_count\nFROM google_gmail_emails e\nJOIN google_gmail_labels l ON l.email_id = e.id\nGROUP BY e.to_user;",
+  "url": "https://platform.stratascratch.com/coding/10068"
+ },
+ {
+  "n": 10322,
+  "difficulty": "Medium",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Finding User Purchases",
+  "prompt": "Find the <b>returning</b> users: those whose second purchase <b>day</b> is 1 to 7 days after their first purchase day. Several purchases on the same day count as one day.",
+  "cols": "user_id",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "amazon_transactions",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "item",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "created_at",
+      "type": "DATE"
+     },
+     {
+      "name": "revenue",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "108",
+      "milk",
+      "2020-03-07",
+      "187"
+     ],
+     [
+      "2",
+      "109",
+      "eggs",
+      "2020-03-25",
+      "364"
+     ],
+     [
+      "3",
+      "104",
+      "banana",
+      "2020-03-10",
+      "628"
+     ],
+     [
+      "4",
+      "101",
+      "banana",
+      "2020-03-02",
+      "641"
+     ],
+     [
+      "5",
+      "108",
+      "milk",
+      "2020-03-07",
+      "454"
+     ],
+     [
+      "6",
+      "104",
+      "bread",
+      "2020-03-30",
+      "426"
+     ],
+     [
+      "7",
+      "104",
+      "eggs",
+      "2020-03-11",
+      "160"
+     ],
+     [
+      "8",
+      "102",
+      "banana",
+      "2020-03-12",
+      "396"
+     ],
+     [
+      "9",
+      "105",
+      "biscuit",
+      "2020-03-22",
+      "771"
+     ],
+     [
+      "10",
+      "100",
+      "biscuit",
+      "2020-03-01",
+      "217"
+     ],
+     [
+      "11",
+      "107",
+      "eggs",
+      "2020-03-18",
+      "554"
+     ],
+     [
+      "12",
+      "100",
+      "biscuit",
+      "2020-03-04",
+      "747"
+     ],
+     [
+      "13",
+      "101",
+      "bread",
+      "2020-03-02",
+      "638"
+     ],
+     [
+      "14",
+      "108",
+      "milk",
+      "2020-03-13",
+      "849"
+     ],
+     [
+      "15",
+      "102",
+      "banana",
+      "2020-03-05",
+      "208"
+     ],
+     [
+      "16",
+      "107",
+      "bread",
+      "2020-03-18",
+      "200"
+     ],
+     [
+      "17",
+      "106",
+      "rice",
+      "2020-03-15",
+      "486"
+     ],
+     [
+      "18",
+      "109",
+      "biscuit",
+      "2020-04-01",
+      "781"
+     ],
+     [
+      "19",
+      "101",
+      "eggs",
+      "2020-03-02",
+      "620"
+     ],
+     [
+      "20",
+      "103",
+      "banana",
+      "2020-03-01",
+      "574"
+     ],
+     [
+      "21",
+      "102",
+      "milk",
+      "2020-03-05",
+      "488"
+     ],
+     [
+      "22",
+      "107",
+      "milk",
+      "2020-03-18",
+      "527"
+     ],
+     [
+      "23",
+      "105",
+      "eggs",
+      "2020-03-03",
+      "384"
+     ],
+     [
+      "24",
+      "103",
+      "milk",
+      "2020-03-09",
+      "736"
+     ],
+     [
+      "25",
+      "105",
+      "eggs",
+      "2020-03-20",
+      "423"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH days AS (\n  SELECT DISTINCT user_id, created_at FROM amazon_transactions\n), numbered AS (\n  SELECT user_id, created_at, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at) AS n\n  FROM days\n)\nSELECT a.user_id\nFROM numbered a\nJOIN numbered b ON b.user_id = a.user_id AND b.n = 2\nWHERE a.n = 1 AND DATEDIFF(b.created_at, a.created_at) BETWEEN 1 AND 7;",
+  "url": "https://platform.stratascratch.com/coding/10322"
+ },
+ {
+  "n": 10554,
+  "difficulty": "Medium",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Top-Rated Support Employees",
+  "prompt": "Using only <b>resolved</b> tickets that have a satisfaction score, work out each employee's average <code>customer_satisfaction</code>. Rank employees by that average, highest first; equal averages share a rank and the next rank follows without a gap. Return the employees ranked 1 to 3, with the average rounded to 2 decimals.",
+  "cols": "employee_id, employee_name, avg_satisfaction, employee_rank",
+  "ordered": "Sort by <code>employee_rank</code>, then <code>employee_id</code>.",
+  "tables": [
+   {
+    "name": "amazon_support_tickets",
+    "columns": [
+     {
+      "name": "ticket_id",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "employee_id",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "employee_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "department",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "ticket_priority",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "resolution_time_minutes",
+      "type": "INT"
+     },
+     {
+      "name": "customer_satisfaction",
+      "type": "INT"
+     },
+     {
+      "name": "resolution_status",
+      "type": "VARCHAR(12)"
+     }
+    ],
+    "rows": [
+     [
+      "TCK-001",
+      "EMP-208",
+      "Henry Ford",
+      "Amazon Prime Support",
+      "low",
+      "380",
+      "5",
+      "unresolved"
+     ],
+     [
+      "TCK-002",
+      "EMP-207",
+      "Grace Hill",
+      "Amazon Prime Support",
+      "low",
+      "218",
+      "5",
+      "resolved"
+     ],
+     [
+      "TCK-003",
+      "EMP-201",
+      "Alice Johnson",
+      "Amazon Prime Support",
+      "low",
+      "159",
+      "5",
+      "resolved"
+     ],
+     [
+      "TCK-004",
+      "EMP-208",
+      "Henry Ford",
+      "Amazon Prime Support",
+      "high",
+      "400",
+      "5",
+      "unresolved"
+     ],
+     [
+      "TCK-005",
+      "EMP-208",
+      "Henry Ford",
+      "Amazon Prime Support",
+      "low",
+      "122",
+      "2",
+      "resolved"
+     ],
+     [
+      "TCK-006",
+      "EMP-205",
+      "Eva Brown",
+      "Amazon Prime Support",
+      "high",
+      "55",
+      "2",
+      "resolved"
+     ],
+     [
+      "TCK-007",
+      "EMP-207",
+      "Grace Hill",
+      "Amazon Prime Support",
+      "medium",
+      "278",
+      null,
+      "resolved"
+     ],
+     [
+      "TCK-008",
+      "EMP-207",
+      "Grace Hill",
+      "Amazon Prime Support",
+      "medium",
+      "59",
+      "4",
+      "resolved"
+     ],
+     [
+      "TCK-009",
+      "EMP-204",
+      "David Kim",
+      "Amazon Prime Support",
+      "medium",
+      "268",
+      "4",
+      "resolved"
+     ],
+     [
+      "TCK-010",
+      "EMP-205",
+      "Eva Brown",
+      "Amazon Prime Support",
+      "low",
+      "271",
+      "3",
+      "resolved"
+     ],
+     [
+      "TCK-011",
+      "EMP-201",
+      "Alice Johnson",
+      "Amazon Prime Support",
+      "high",
+      "218",
+      "5",
+      "resolved"
+     ],
+     [
+      "TCK-012",
+      "EMP-209",
+      "Ivy Scott",
+      "Amazon Prime Support",
+      "medium",
+      "104",
+      "3",
+      "resolved"
+     ],
+     [
+      "TCK-013",
+      "EMP-205",
+      "Eva Brown",
+      "Amazon Prime Support",
+      "low",
+      "86",
+      "3",
+      "resolved"
+     ],
+     [
+      "TCK-014",
+      "EMP-203",
+      "Carol Lee",
+      "Amazon Prime Support",
+      "low",
+      "132",
+      "3",
+      "resolved"
+     ],
+     [
+      "TCK-015",
+      "EMP-203",
+      "Carol Lee",
+      "Amazon Prime Support",
+      "low",
+      "246",
+      "2",
+      "resolved"
+     ],
+     [
+      "TCK-016",
+      "EMP-209",
+      "Ivy Scott",
+      "Amazon Prime Support",
+      "medium",
+      "125",
+      "3",
+      "resolved"
+     ],
+     [
+      "TCK-017",
+      "EMP-203",
+      "Carol Lee",
+      "Amazon Prime Support",
+      "high",
+      "145",
+      "4",
+      "resolved"
+     ],
+     [
+      "TCK-018",
+      "EMP-210",
+      "Jack White",
+      "Amazon Prime Support",
+      "high",
+      "256",
+      null,
+      "resolved"
+     ],
+     [
+      "TCK-019",
+      "EMP-208",
+      "Henry Ford",
+      "Amazon Prime Support",
+      "medium",
+      "135",
+      "1",
+      "resolved"
+     ],
+     [
+      "TCK-020",
+      "EMP-209",
+      "Ivy Scott",
+      "Amazon Prime Support",
+      "low",
+      "208",
+      "3",
+      "resolved"
+     ],
+     [
+      "TCK-021",
+      "EMP-201",
+      "Alice Johnson",
+      "Amazon Prime Support",
+      "low",
+      "212",
+      "5",
+      "resolved"
+     ],
+     [
+      "TCK-022",
+      "EMP-209",
+      "Ivy Scott",
+      "Amazon Prime Support",
+      "medium",
+      "290",
+      "1",
+      "unresolved"
+     ],
+     [
+      "TCK-023",
+      "EMP-202",
+      "Bob Smith",
+      "Amazon Prime Support",
+      "low",
+      "24",
+      null,
+      "resolved"
+     ],
+     [
+      "TCK-024",
+      "EMP-202",
+      "Bob Smith",
+      "Amazon Prime Support",
+      "high",
+      "211",
+      "3",
+      "resolved"
+     ],
+     [
+      "TCK-025",
+      "EMP-202",
+      "Bob Smith",
+      "Amazon Prime Support",
+      "low",
+      "297",
+      null,
+      "unresolved"
+     ],
+     [
+      "TCK-026",
+      "EMP-202",
+      "Bob Smith",
+      "Amazon Prime Support",
+      "medium",
+      "296",
+      "4",
+      "resolved"
+     ],
+     [
+      "TCK-027",
+      "EMP-206",
+      "Frank Moore",
+      "Amazon Prime Support",
+      "low",
+      "205",
+      "4",
+      "resolved"
+     ],
+     [
+      "TCK-028",
+      "EMP-206",
+      "Frank Moore",
+      "Amazon Prime Support",
+      "low",
+      "47",
+      "5",
+      "resolved"
+     ],
+     [
+      "TCK-029",
+      "EMP-204",
+      "David Kim",
+      "Amazon Prime Support",
+      "medium",
+      "189",
+      "5",
+      "resolved"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH avgs AS (\n  SELECT employee_id, employee_name, AVG(customer_satisfaction) AS avg_s\n  FROM amazon_support_tickets\n  WHERE resolution_status = 'resolved' AND customer_satisfaction IS NOT NULL\n  GROUP BY employee_id, employee_name\n), ranked AS (\n  SELECT employee_id, employee_name, avg_s, DENSE_RANK() OVER (ORDER BY avg_s DESC) AS employee_rank\n  FROM avgs\n)\nSELECT employee_id, employee_name, ROUND(avg_s, 2) AS avg_satisfaction, employee_rank\nFROM ranked\nWHERE employee_rank <= 3\nORDER BY employee_rank, employee_id;",
+  "url": "https://platform.stratascratch.com/coding/10554"
+ },
+ {
+  "n": 10324,
+  "difficulty": "Medium",
+  "companies": [
+   "Lyft"
+  ],
+  "title": "Distances Traveled",
+  "prompt": "Find the <b>top 10</b> users by total distance travelled. If several users tie for a place, keep all of them (so the result can have more than 10 rows).",
+  "cols": "user_id, name, traveled_distance",
+  "ordered": "Sort by <code>traveled_distance</code> highest first, then <code>user_id</code>.",
+  "tables": [
+   {
+    "name": "lyft_rides_log",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "distance",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "6",
+      "29"
+     ],
+     [
+      "2",
+      "6",
+      "131"
+     ],
+     [
+      "3",
+      "5",
+      "221"
+     ],
+     [
+      "4",
+      "6",
+      "146"
+     ],
+     [
+      "5",
+      "3",
+      "189"
+     ],
+     [
+      "6",
+      "10",
+      "86"
+     ],
+     [
+      "7",
+      "1",
+      "122"
+     ],
+     [
+      "8",
+      "5",
+      "156"
+     ],
+     [
+      "9",
+      "2",
+      "15"
+     ],
+     [
+      "10",
+      "5",
+      "212"
+     ],
+     [
+      "11",
+      "10",
+      "19"
+     ],
+     [
+      "12",
+      "3",
+      "33"
+     ],
+     [
+      "13",
+      "3",
+      "123"
+     ],
+     [
+      "14",
+      "13",
+      "56"
+     ],
+     [
+      "15",
+      "2",
+      "128"
+     ],
+     [
+      "16",
+      "2",
+      "100"
+     ],
+     [
+      "17",
+      "8",
+      "86"
+     ],
+     [
+      "18",
+      "4",
+      "224"
+     ],
+     [
+      "19",
+      "10",
+      "28"
+     ],
+     [
+      "20",
+      "10",
+      "209"
+     ],
+     [
+      "21",
+      "8",
+      "247"
+     ],
+     [
+      "22",
+      "5",
+      "52"
+     ],
+     [
+      "23",
+      "11",
+      "146"
+     ],
+     [
+      "24",
+      "5",
+      "59"
+     ],
+     [
+      "25",
+      "1",
+      "218"
+     ],
+     [
+      "26",
+      "3",
+      "25"
+     ],
+     [
+      "27",
+      "11",
+      "60"
+     ],
+     [
+      "28",
+      "2",
+      "45"
+     ],
+     [
+      "29",
+      "7",
+      "37"
+     ],
+     [
+      "30",
+      "1",
+      "43"
+     ],
+     [
+      "31",
+      "10",
+      "138"
+     ],
+     [
+      "32",
+      "12",
+      "53"
+     ],
+     [
+      "33",
+      "6",
+      "50"
+     ],
+     [
+      "34",
+      "11",
+      "240"
+     ],
+     [
+      "35",
+      "1",
+      "75"
+     ],
+     [
+      "36",
+      "11",
+      "34"
+     ],
+     [
+      "37",
+      "7",
+      "38"
+     ],
+     [
+      "38",
+      "9",
+      "69"
+     ],
+     [
+      "39",
+      "4",
+      "35"
+     ],
+     [
+      "40",
+      "9",
+      "245"
+     ],
+     [
+      "41",
+      "1",
+      "206"
+     ],
+     [
+      "42",
+      "3",
+      "54"
+     ],
+     [
+      "43",
+      "6",
+      "88"
+     ],
+     [
+      "44",
+      "4",
+      "71"
+     ],
+     [
+      "45",
+      "8",
+      "8"
+     ],
+     [
+      "46",
+      "4",
+      "170"
+     ],
+     [
+      "47",
+      "2",
+      "110"
+     ],
+     [
+      "48",
+      "7",
+      "109"
+     ],
+     [
+      "49",
+      "1",
+      "117"
+     ],
+     [
+      "50",
+      "6",
+      "157"
+     ],
+     [
+      "51",
+      "2",
+      "179"
+     ],
+     [
+      "52",
+      "9",
+      "16"
+     ],
+     [
+      "53",
+      "4",
+      "207"
+     ],
+     [
+      "54",
+      "13",
+      "64"
+     ],
+     [
+      "55",
+      "6",
+      "39"
+     ],
+     [
+      "56",
+      "7",
+      "28"
+     ],
+     [
+      "57",
+      "7",
+      "35"
+     ],
+     [
+      "58",
+      "2",
+      "149"
+     ],
+     [
+      "59",
+      "7",
+      "238"
+     ],
+     [
+      "60",
+      "9",
+      "180"
+     ],
+     [
+      "61",
+      "7",
+      "82"
+     ],
+     [
+      "62",
+      "1",
+      "169"
+     ],
+     [
+      "63",
+      "2",
+      "39"
+     ],
+     [
+      "64",
+      "8",
+      "179"
+     ],
+     [
+      "65",
+      "7",
+      "33"
+     ],
+     [
+      "66",
+      "8",
+      "35"
+     ],
+     [
+      "67",
+      "3",
+      "149"
+     ],
+     [
+      "68",
+      "3",
+      "160"
+     ],
+     [
+      "69",
+      "3",
+      "147"
+     ],
+     [
+      "70",
+      "12",
+      "247"
+     ],
+     [
+      "71",
+      "4",
+      "53"
+     ],
+     [
+      "72",
+      "2",
+      "115"
+     ]
+    ]
+   },
+   {
+    "name": "lyft_users",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(30)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "Ava"
+     ],
+     [
+      "2",
+      "Ben"
+     ],
+     [
+      "3",
+      "Cleo"
+     ],
+     [
+      "4",
+      "Dev"
+     ],
+     [
+      "5",
+      "Ema"
+     ],
+     [
+      "6",
+      "Finn"
+     ],
+     [
+      "7",
+      "Gia"
+     ],
+     [
+      "8",
+      "Hugo"
+     ],
+     [
+      "9",
+      "Ines"
+     ],
+     [
+      "10",
+      "Jon"
+     ],
+     [
+      "11",
+      "Kai"
+     ],
+     [
+      "12",
+      "Lea"
+     ],
+     [
+      "13",
+      "Milo"
+     ],
+     [
+      "14",
+      "Nia"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH t AS (\n  SELECT u.id AS user_id, u.name, SUM(r.distance) AS traveled_distance,\n         RANK() OVER (ORDER BY SUM(r.distance) DESC) AS rnk\n  FROM lyft_users u\n  JOIN lyft_rides_log r ON r.user_id = u.id\n  GROUP BY u.id, u.name\n)\nSELECT user_id, name, traveled_distance\nFROM t\nWHERE rnk <= 10\nORDER BY traveled_distance DESC, user_id;",
+  "url": "https://platform.stratascratch.com/coding/10324"
+ },
+ {
+  "n": 2048,
+  "difficulty": "Medium",
+  "companies": [
+   "Uber"
+  ],
+  "title": "Percentage Of Revenue Loss",
+  "prompt": "For each service, work out (1) the share of orders that were <b>not completed</b> (every status other than <code>'Completed'</code>), counting <code>number_of_orders</code>, and (2) the share of <code>monetary_value</code> that came from those orders. Give both as percentages rounded to 2 decimals.",
+  "cols": "service_name, orders_loss_percent, value_loss_percent",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "uber_orders",
+    "columns": [
+     {
+      "name": "order_date",
+      "type": "DATE"
+     },
+     {
+      "name": "number_of_orders",
+      "type": "INT"
+     },
+     {
+      "name": "status_of_order",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "monetary_value",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "service_name",
+      "type": "VARCHAR(20)"
+     }
+    ],
+    "rows": [
+     [
+      "2016-01-22",
+      "35",
+      "Cancelled",
+      "983.1",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-04-03",
+      "7",
+      "Driver not found",
+      "196.62",
+      "Uber_BOX"
+     ],
+     [
+      "2016-01-06",
+      "31",
+      "Driver not found",
+      "363.45",
+      "Uber_MART"
+     ],
+     [
+      "2016-03-19",
+      "288",
+      "Completed",
+      "8625.68",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-02-27",
+      "16",
+      "Cancelled",
+      "204.9",
+      "Uber_BOX"
+     ],
+     [
+      "2016-03-04",
+      "103",
+      "Completed",
+      "1170.18",
+      "Uber_BOX"
+     ],
+     [
+      "2016-01-19",
+      "30",
+      "Cancelled",
+      "859.07",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-04-08",
+      "203",
+      "Completed",
+      "2550.26",
+      "Uber_BOX"
+     ],
+     [
+      "2016-04-06",
+      "166",
+      "Completed",
+      "1788.34",
+      "Uber_MART"
+     ],
+     [
+      "2016-01-12",
+      "222",
+      "Completed",
+      "5526.45",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-04-09",
+      "19",
+      "Cancelled",
+      "268.69",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-01-26",
+      "7",
+      "Cancelled",
+      "187.64",
+      "Uber_SEND"
+     ],
+     [
+      "2016-04-21",
+      "239",
+      "Completed",
+      "6256.73",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-04-13",
+      "8",
+      "Driver not found",
+      "163.0",
+      "Uber_FOOD"
+     ],
+     [
+      "2016-04-24",
+      "23",
+      "Driver not found",
+      "211.54",
+      "Uber_SEND"
+     ],
+     [
+      "2016-04-25",
+      "38",
+      "Cancelled",
+      "422.47",
+      "Uber_MART"
+     ],
+     [
+      "2016-03-18",
+      "22",
+      "Cancelled",
+      "369.47",
+      "Uber_MART"
+     ],
+     [
+      "2016-04-17",
+      "120",
+      "Completed",
+      "2896.42",
+      "Uber_FOOD"
+     ],
+     [
+      "2016-02-18",
+      "168",
+      "Completed",
+      "4786.56",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-02-24",
+      "157",
+      "Completed",
+      "2473.58",
+      "Uber_MART"
+     ],
+     [
+      "2016-04-07",
+      "273",
+      "Completed",
+      "5623.01",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-04-12",
+      "37",
+      "Driver not found",
+      "1063.42",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-02-10",
+      "265",
+      "Completed",
+      "5021.98",
+      "Uber_SEND"
+     ],
+     [
+      "2016-03-17",
+      "8",
+      "Driver not found",
+      "127.26",
+      "Uber_FOOD"
+     ],
+     [
+      "2016-03-11",
+      "27",
+      "Cancelled",
+      "394.3",
+      "Uber_SEND"
+     ],
+     [
+      "2016-04-14",
+      "96",
+      "Completed",
+      "1773.13",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-04-28",
+      "21",
+      "Cancelled",
+      "298.55",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-02-04",
+      "21",
+      "Driver not found",
+      "173.31",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-03-20",
+      "38",
+      "Driver not found",
+      "567.55",
+      "Uber_BOX"
+     ],
+     [
+      "2016-03-11",
+      "43",
+      "Completed",
+      "651.9",
+      "Uber_FOOD"
+     ],
+     [
+      "2016-01-26",
+      "1",
+      "Driver not found",
+      "27.3",
+      "Uber_BOX"
+     ],
+     [
+      "2016-03-06",
+      "171",
+      "Completed",
+      "4791.69",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-04-01",
+      "6",
+      "Driver not found",
+      "77.48",
+      "Uber_MART"
+     ],
+     [
+      "2016-01-16",
+      "187",
+      "Completed",
+      "3631.79",
+      "Uber_BOX"
+     ],
+     [
+      "2016-01-15",
+      "120",
+      "Completed",
+      "1504.59",
+      "Uber_FOOD"
+     ],
+     [
+      "2016-01-06",
+      "12",
+      "Cancelled",
+      "202.95",
+      "Uber_MART"
+     ],
+     [
+      "2016-02-18",
+      "1",
+      "Driver not found",
+      "18.96",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-03-10",
+      "7",
+      "Driver not found",
+      "194.38",
+      "Uber_SEND"
+     ],
+     [
+      "2016-03-14",
+      "10",
+      "Cancelled",
+      "138.9",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-03-21",
+      "16",
+      "Driver not found",
+      "154.18",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-02-15",
+      "19",
+      "Driver not found",
+      "499.52",
+      "Uber_BOX"
+     ],
+     [
+      "2016-01-05",
+      "299",
+      "Completed",
+      "8534.76",
+      "Uber_SEND"
+     ],
+     [
+      "2016-01-05",
+      "49",
+      "Completed",
+      "935.99",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-02-06",
+      "4",
+      "Cancelled",
+      "62.73",
+      "Uber_FOOD"
+     ],
+     [
+      "2016-01-21",
+      "35",
+      "Driver not found",
+      "816.17",
+      "Uber_FOOD"
+     ],
+     [
+      "2016-03-09",
+      "104",
+      "Completed",
+      "2518.13",
+      "Uber_MART"
+     ],
+     [
+      "2016-04-15",
+      "2",
+      "Cancelled",
+      "39.62",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-02-18",
+      "29",
+      "Driver not found",
+      "770.84",
+      "Uber_MART"
+     ],
+     [
+      "2016-04-27",
+      "8",
+      "Cancelled",
+      "111.09",
+      "Uber_SEND"
+     ],
+     [
+      "2016-03-04",
+      "37",
+      "Cancelled",
+      "430.57",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-02-09",
+      "49",
+      "Completed",
+      "534.13",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-04-09",
+      "188",
+      "Completed",
+      "1816.47",
+      "Uber_SEND"
+     ],
+     [
+      "2016-01-17",
+      "15",
+      "Cancelled",
+      "384.5",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-04-21",
+      "3",
+      "Driver not found",
+      "44.55",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-02-16",
+      "33",
+      "Driver not found",
+      "277.89",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-03-26",
+      "40",
+      "Driver not found",
+      "848.5",
+      "Uber_MART"
+     ],
+     [
+      "2016-02-01",
+      "284",
+      "Completed",
+      "5943.62",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-03-12",
+      "32",
+      "Driver not found",
+      "390.1",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-01-09",
+      "8",
+      "Driver not found",
+      "88.7",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-03-25",
+      "26",
+      "Driver not found",
+      "391.64",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-01-05",
+      "193",
+      "Completed",
+      "2388.22",
+      "Uber_MART"
+     ],
+     [
+      "2016-01-24",
+      "23",
+      "Cancelled",
+      "307.16",
+      "Uber_BOX"
+     ],
+     [
+      "2016-03-04",
+      "112",
+      "Completed",
+      "1423.77",
+      "Uber_SEND"
+     ],
+     [
+      "2016-01-13",
+      "15",
+      "Driver not found",
+      "145.95",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-03-24",
+      "67",
+      "Completed",
+      "1622.19",
+      "Uber_CLEAN"
+     ],
+     [
+      "2016-01-07",
+      "101",
+      "Completed",
+      "1156.99",
+      "Uber_GLAM"
+     ],
+     [
+      "2016-02-05",
+      "60",
+      "Completed",
+      "596.92",
+      "Uber_BOX"
+     ],
+     [
+      "2016-02-04",
+      "17",
+      "Cancelled",
+      "438.88",
+      "Uber_KILAT"
+     ],
+     [
+      "2016-02-13",
+      "94",
+      "Completed",
+      "1926.79",
+      "Uber_FOOD"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT service_name,\n       ROUND(100 * SUM(CASE WHEN status_of_order <> 'Completed' THEN number_of_orders ELSE 0 END) / SUM(number_of_orders), 2) AS orders_loss_percent,\n       ROUND(100 * SUM(CASE WHEN status_of_order <> 'Completed' THEN monetary_value ELSE 0 END) / SUM(monetary_value), 2) AS value_loss_percent\nFROM uber_orders\nGROUP BY service_name;",
+  "url": "https://platform.stratascratch.com/coding/2048"
+ },
+ {
+  "n": 10315,
+  "difficulty": "Medium",
+  "companies": [
+   "Zillow"
+  ],
+  "title": "Cities With The Most Expensive Homes",
+  "prompt": "Find the cities whose <b>average</b> home price is higher than the average price of <b>all</b> transactions in the table (the national average).",
+  "cols": "city",
+  "ordered": "Sort by <code>city</code>.",
+  "tables": [
+   {
+    "name": "zillow_transactions",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "state",
+      "type": "VARCHAR(2)"
+     },
+     {
+      "name": "city",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "street_address",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "mkt_price",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "CA",
+      "Mountain View",
+      "4346 Oak St",
+      "1076876"
+     ],
+     [
+      "2",
+      "CO",
+      "Denver",
+      "7078 Oak St",
+      "599367"
+     ],
+     [
+      "3",
+      "ID",
+      "Boise",
+      "8196 Pine St",
+      "363633"
+     ],
+     [
+      "4",
+      "FL",
+      "Miami",
+      "8897 Elm St",
+      "816570"
+     ],
+     [
+      "5",
+      "TX",
+      "Austin",
+      "6356 Main St",
+      "611144"
+     ],
+     [
+      "6",
+      "FL",
+      "Tampa",
+      "1490 Pine St",
+      "386946"
+     ],
+     [
+      "7",
+      "FL",
+      "Tampa",
+      "8082 Lake St",
+      "483197"
+     ],
+     [
+      "8",
+      "WA",
+      "Spokane",
+      "186 Lake St",
+      "336915"
+     ],
+     [
+      "9",
+      "WA",
+      "Spokane",
+      "7954 Oak St",
+      "250291"
+     ],
+     [
+      "10",
+      "WA",
+      "Seattle",
+      "4692 Pine St",
+      "629228"
+     ],
+     [
+      "11",
+      "CA",
+      "Mountain View",
+      "9621 Lake St",
+      "1610974"
+     ],
+     [
+      "12",
+      "CO",
+      "Boulder",
+      "9335 Pine St",
+      "844932"
+     ],
+     [
+      "13",
+      "ID",
+      "Boise",
+      "5086 Main St",
+      "320448"
+     ],
+     [
+      "14",
+      "CA",
+      "Santa Clara",
+      "4607 Pine St",
+      "1246188"
+     ],
+     [
+      "15",
+      "CA",
+      "San Jose",
+      "5877 Elm St",
+      "980897"
+     ],
+     [
+      "16",
+      "ID",
+      "Boise",
+      "3969 Lake St",
+      "356975"
+     ],
+     [
+      "17",
+      "CA",
+      "Santa Clara",
+      "9064 Lake St",
+      "1308077"
+     ],
+     [
+      "18",
+      "TX",
+      "Austin",
+      "6098 Oak St",
+      "577530"
+     ],
+     [
+      "19",
+      "CA",
+      "Mountain View",
+      "8413 Pine St",
+      "1216114"
+     ],
+     [
+      "20",
+      "CA",
+      "Santa Clara",
+      "9084 Oak St",
+      "1198171"
+     ],
+     [
+      "21",
+      "WA",
+      "Seattle",
+      "319 Main St",
+      "1070099"
+     ],
+     [
+      "22",
+      "WA",
+      "Spokane",
+      "4551 Pine St",
+      "334396"
+     ],
+     [
+      "23",
+      "FL",
+      "Miami",
+      "866 Lake St",
+      "657047"
+     ],
+     [
+      "24",
+      "WA",
+      "Seattle",
+      "7568 Main St",
+      "643372"
+     ],
+     [
+      "25",
+      "CO",
+      "Boulder",
+      "8169 Lake St",
+      "757313"
+     ],
+     [
+      "26",
+      "FL",
+      "Miami",
+      "5149 Oak St",
+      "677509"
+     ],
+     [
+      "27",
+      "FL",
+      "Tampa",
+      "4850 Oak St",
+      "388485"
+     ],
+     [
+      "28",
+      "TX",
+      "Austin",
+      "9556 Oak St",
+      "439580"
+     ],
+     [
+      "29",
+      "TX",
+      "Dallas",
+      "7788 Elm St",
+      "375571"
+     ],
+     [
+      "30",
+      "CA",
+      "San Jose",
+      "6807 Oak St",
+      "1252739"
+     ],
+     [
+      "31",
+      "WA",
+      "Spokane",
+      "2566 Elm St",
+      "297545"
+     ],
+     [
+      "32",
+      "ID",
+      "Boise",
+      "4412 Main St",
+      "462805"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT city\nFROM zillow_transactions\nGROUP BY city\nHAVING AVG(mkt_price) > (SELECT AVG(mkt_price) FROM zillow_transactions)\nORDER BY city;",
+  "url": "https://platform.stratascratch.com/coding/10315"
+ },
+ {
+  "n": 2005,
+  "difficulty": "Medium",
+  "companies": [
+   "Meta"
+  ],
+  "title": "Share of Active Users",
+  "prompt": "What percentage of all users are <b>both</b> in the USA (<code>country = 'USA'</code>) and have status <code>'open'</code>? Round to 2 decimals.",
+  "cols": "us_active_share",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "fb_active_users",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "status",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "country",
+      "type": "VARCHAR(20)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "Amanda Silva",
+      "open",
+      "USA"
+     ],
+     [
+      "2",
+      "Jessica Farrell",
+      "open",
+      "USA"
+     ],
+     [
+      "3",
+      "Wanda Miller",
+      "open",
+      "USA"
+     ],
+     [
+      "4",
+      "Samuel Ito",
+      "open",
+      "USA"
+     ],
+     [
+      "5",
+      "Jacob Miller",
+      "open",
+      "USA"
+     ],
+     [
+      "6",
+      "Ruth Khan",
+      "open",
+      "USA"
+     ],
+     [
+      "7",
+      "Omar Farrell",
+      "open",
+      "Australia"
+     ],
+     [
+      "8",
+      "Lena Farrell",
+      "open",
+      "Australia"
+     ],
+     [
+      "9",
+      "Pablo York",
+      "open",
+      "Brazil"
+     ],
+     [
+      "10",
+      "Mei Ito",
+      "open",
+      "Brazil"
+     ],
+     [
+      "11",
+      "Tariq Leon",
+      "open",
+      "Brazil"
+     ],
+     [
+      "12",
+      "Sofia Silva",
+      "open",
+      "Mali"
+     ],
+     [
+      "13",
+      "Ivan Silva",
+      "open",
+      "Mali"
+     ],
+     [
+      "14",
+      "Kofi Farrell",
+      "open",
+      "China"
+     ],
+     [
+      "15",
+      "Hana York",
+      "open",
+      "China"
+     ],
+     [
+      "16",
+      "Liam Khan",
+      "open",
+      "Denmark"
+     ],
+     [
+      "17",
+      "Zoe Silva",
+      "closed",
+      "Luxembourg"
+     ],
+     [
+      "18",
+      "Arjun Khan",
+      "open",
+      "Turkey"
+     ],
+     [
+      "19",
+      "Nora Ito",
+      "open",
+      "Turkey"
+     ],
+     [
+      "20",
+      "Eli Silva",
+      "open",
+      "USA"
+     ],
+     [
+      "21",
+      "Maya Khan",
+      "open",
+      "Brazil"
+     ],
+     [
+      "22",
+      "Theo Miller",
+      "open",
+      null
+     ],
+     [
+      "23",
+      "Iris Ramirez",
+      "closed",
+      "Mali"
+     ],
+     [
+      "24",
+      "Hugo Khan",
+      "closed",
+      "China"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT ROUND(100 * SUM(CASE WHEN country = 'USA' AND status = 'open' THEN 1 ELSE 0 END) / COUNT(*), 2) AS us_active_share\nFROM fb_active_users;",
+  "url": "https://platform.stratascratch.com/coding/2005"
+ },
+ {
+  "n": 2007,
+  "difficulty": "Hard",
+  "companies": [
+   "Meta"
+  ],
+  "title": "Rank Variance Per Country",
+  "prompt": "Add up <code>number_of_comments</code> per country, separately for <b>December 2019</b> and <b>January 2020</b> (the country is the commenting user's; users without a country are left out). In each month, rank the countries by their total, highest first; equal totals share a rank and the next rank follows without a gap. Return the countries whose rank <b>improved</b> (became a smaller number) from December to January. A country with comments in January but none in December counts as improved.",
+  "cols": "country",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "fb_active_users",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "status",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "country",
+      "type": "VARCHAR(20)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "Amanda Silva",
+      "open",
+      "USA"
+     ],
+     [
+      "2",
+      "Jessica Farrell",
+      "open",
+      "USA"
+     ],
+     [
+      "3",
+      "Wanda Miller",
+      "open",
+      "USA"
+     ],
+     [
+      "4",
+      "Samuel Ito",
+      "open",
+      "USA"
+     ],
+     [
+      "5",
+      "Jacob Miller",
+      "open",
+      "USA"
+     ],
+     [
+      "6",
+      "Ruth Khan",
+      "open",
+      "USA"
+     ],
+     [
+      "7",
+      "Omar Farrell",
+      "open",
+      "Australia"
+     ],
+     [
+      "8",
+      "Lena Farrell",
+      "open",
+      "Australia"
+     ],
+     [
+      "9",
+      "Pablo York",
+      "open",
+      "Brazil"
+     ],
+     [
+      "10",
+      "Mei Ito",
+      "open",
+      "Brazil"
+     ],
+     [
+      "11",
+      "Tariq Leon",
+      "open",
+      "Brazil"
+     ],
+     [
+      "12",
+      "Sofia Silva",
+      "open",
+      "Mali"
+     ],
+     [
+      "13",
+      "Ivan Silva",
+      "open",
+      "Mali"
+     ],
+     [
+      "14",
+      "Kofi Farrell",
+      "open",
+      "China"
+     ],
+     [
+      "15",
+      "Hana York",
+      "open",
+      "China"
+     ],
+     [
+      "16",
+      "Liam Khan",
+      "open",
+      "Denmark"
+     ],
+     [
+      "17",
+      "Zoe Silva",
+      "closed",
+      "Luxembourg"
+     ],
+     [
+      "18",
+      "Arjun Khan",
+      "open",
+      "Turkey"
+     ],
+     [
+      "19",
+      "Nora Ito",
+      "open",
+      "Turkey"
+     ],
+     [
+      "20",
+      "Eli Silva",
+      "open",
+      "USA"
+     ],
+     [
+      "21",
+      "Maya Khan",
+      "open",
+      "Brazil"
+     ],
+     [
+      "22",
+      "Theo Miller",
+      "open",
+      null
+     ],
+     [
+      "23",
+      "Iris Ramirez",
+      "closed",
+      "Mali"
+     ],
+     [
+      "24",
+      "Hugo Khan",
+      "closed",
+      "China"
+     ]
+    ]
+   },
+   {
+    "name": "fb_comments_count",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "created_at",
+      "type": "DATE"
+     },
+     {
+      "name": "number_of_comments",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "15",
+      "2019-12-16",
+      "3"
+     ],
+     [
+      "9",
+      "2020-01-09",
+      "3"
+     ],
+     [
+      "2",
+      "2019-12-18",
+      "4"
+     ],
+     [
+      "10",
+      "2020-01-16",
+      "5"
+     ],
+     [
+      "13",
+      "2019-12-25",
+      "6"
+     ],
+     [
+      "23",
+      "2019-12-02",
+      "4"
+     ],
+     [
+      "21",
+      "2019-12-28",
+      "1"
+     ],
+     [
+      "7",
+      "2019-12-09",
+      "1"
+     ],
+     [
+      "15",
+      "2020-01-24",
+      "1"
+     ],
+     [
+      "21",
+      "2020-01-01",
+      "4"
+     ],
+     [
+      "9",
+      "2019-12-05",
+      "6"
+     ],
+     [
+      "13",
+      "2020-01-31",
+      "4"
+     ],
+     [
+      "13",
+      "2020-01-27",
+      "5"
+     ],
+     [
+      "5",
+      "2019-12-24",
+      "3"
+     ],
+     [
+      "22",
+      "2020-01-10",
+      "50"
+     ],
+     [
+      "17",
+      "2019-11-28",
+      "30"
+     ],
+     [
+      "23",
+      "2019-12-08",
+      "2"
+     ],
+     [
+      "14",
+      "2020-01-03",
+      "2"
+     ],
+     [
+      "15",
+      "2020-01-06",
+      "2"
+     ],
+     [
+      "14",
+      "2020-01-15",
+      "5"
+     ],
+     [
+      "8",
+      "2020-01-30",
+      "3"
+     ],
+     [
+      "20",
+      "2019-12-06",
+      "6"
+     ],
+     [
+      "20",
+      "2019-12-01",
+      "2"
+     ],
+     [
+      "21",
+      "2019-12-08",
+      "6"
+     ],
+     [
+      "16",
+      "2020-01-28",
+      "1"
+     ],
+     [
+      "17",
+      "2020-01-22",
+      "2"
+     ],
+     [
+      "9",
+      "2020-01-20",
+      "1"
+     ],
+     [
+      "14",
+      "2019-12-25",
+      "2"
+     ],
+     [
+      "2",
+      "2020-01-04",
+      "3"
+     ],
+     [
+      "8",
+      "2020-01-24",
+      "4"
+     ],
+     [
+      "21",
+      "2020-01-24",
+      "6"
+     ],
+     [
+      "18",
+      "2020-02-03",
+      "40"
+     ],
+     [
+      "16",
+      "2020-01-30",
+      "6"
+     ],
+     [
+      "12",
+      "2019-12-14",
+      "2"
+     ],
+     [
+      "24",
+      "2020-01-09",
+      "2"
+     ],
+     [
+      "9",
+      "2019-12-29",
+      "2"
+     ],
+     [
+      "9",
+      "2020-01-30",
+      "2"
+     ],
+     [
+      "9",
+      "2019-12-27",
+      "4"
+     ],
+     [
+      "14",
+      "2020-01-22",
+      "3"
+     ],
+     [
+      "3",
+      "2020-01-26",
+      "3"
+     ],
+     [
+      "20",
+      "2019-12-07",
+      "2"
+     ],
+     [
+      "8",
+      "2020-01-06",
+      "2"
+     ],
+     [
+      "9",
+      "2020-01-12",
+      "1"
+     ],
+     [
+      "14",
+      "2020-01-16",
+      "5"
+     ],
+     [
+      "24",
+      "2019-12-19",
+      "6"
+     ],
+     [
+      "21",
+      "2020-01-18",
+      "3"
+     ],
+     [
+      "15",
+      "2019-12-25",
+      "2"
+     ],
+     [
+      "18",
+      "2019-12-29",
+      "4"
+     ],
+     [
+      "15",
+      "2019-12-16",
+      "2"
+     ],
+     [
+      "8",
+      "2019-12-08",
+      "2"
+     ],
+     [
+      "5",
+      "2019-12-07",
+      "2"
+     ],
+     [
+      "23",
+      "2019-12-04",
+      "2"
+     ],
+     [
+      "9",
+      "2020-01-25",
+      "4"
+     ],
+     [
+      "2",
+      "2020-01-01",
+      "4"
+     ],
+     [
+      "21",
+      "2020-01-20",
+      "4"
+     ],
+     [
+      "4",
+      "2020-01-07",
+      "4"
+     ],
+     [
+      "2",
+      "2020-01-20",
+      "5"
+     ],
+     [
+      "17",
+      "2020-01-20",
+      "1"
+     ],
+     [
+      "4",
+      "2019-12-04",
+      "5"
+     ],
+     [
+      "8",
+      "2019-12-24",
+      "6"
+     ],
+     [
+      "16",
+      "2020-01-19",
+      "5"
+     ],
+     [
+      "23",
+      "2019-12-11",
+      "6"
+     ],
+     [
+      "24",
+      "2020-01-10",
+      "5"
+     ],
+     [
+      "10",
+      "2019-12-05",
+      "3"
+     ],
+     [
+      "12",
+      "2020-01-06",
+      "1"
+     ],
+     [
+      "5",
+      "2020-01-01",
+      "6"
+     ],
+     [
+      "11",
+      "2020-01-03",
+      "2"
+     ],
+     [
+      "3",
+      "2019-12-12",
+      "6"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH totals AS (\n  SELECT u.country, DATE_FORMAT(c.created_at, '%Y-%m') AS ym, SUM(c.number_of_comments) AS comments\n  FROM fb_comments_count c\n  JOIN fb_active_users u ON u.user_id = c.user_id\n  WHERE u.country IS NOT NULL AND c.created_at BETWEEN '2019-12-01' AND '2020-01-31'\n  GROUP BY u.country, ym\n), ranked AS (\n  SELECT country, ym, DENSE_RANK() OVER (PARTITION BY ym ORDER BY comments DESC) AS rnk\n  FROM totals\n)\nSELECT j.country\nFROM ranked j\nLEFT JOIN ranked d ON d.country = j.country AND d.ym = '2019-12'\nWHERE j.ym = '2020-01' AND (d.rnk IS NULL OR j.rnk < d.rnk);",
+  "url": "https://platform.stratascratch.com/coding/2007"
+ },
+ {
+  "n": 2066,
+  "difficulty": "Medium",
+  "companies": [
+   "Deloitte"
+  ],
+  "title": "Fastest Hometowns",
+  "prompt": "For each hometown, work out the average <code>net_time</code> of its runners (lower is faster). Return the hometowns with the <b>three fastest</b> averages; hometowns with the same average share a place, so keep them all. Round the average to 2 decimals.",
+  "cols": "hometown, avg_net_time",
+  "ordered": "Sort by <code>avg_net_time</code> fastest first, then <code>hometown</code>.",
+  "tables": [
+   {
+    "name": "marathon_male",
+    "columns": [
+     {
+      "name": "runner_id",
+      "type": "INT"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "age",
+      "type": "INT"
+     },
+     {
+      "name": "hometown",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "gun_time",
+      "type": "INT"
+     },
+     {
+      "name": "net_time",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "Ken Kim",
+      "35",
+      "Oxon Hill MD",
+      "1924",
+      "1878"
+     ],
+     [
+      "2",
+      "Paul Kim",
+      "26",
+      "Leesburg VA",
+      "1950",
+      "1940"
+     ],
+     [
+      "3",
+      "Tom Smith",
+      "35",
+      "Reston VA",
+      "2034",
+      "2010"
+     ],
+     [
+      "4",
+      "John Kim",
+      "47",
+      "Nairobi, Kenya",
+      "1828",
+      "1801"
+     ],
+     [
+      "5",
+      "John Diaz",
+      "47",
+      "Nairobi, Kenya",
+      "1807",
+      "1788"
+     ],
+     [
+      "6",
+      "Luis Smith",
+      "20",
+      "Fairfax VA",
+      "2103",
+      "2050"
+     ],
+     [
+      "7",
+      "Ali Diaz",
+      "28",
+      "Reston VA",
+      "2050",
+      "1990"
+     ],
+     [
+      "8",
+      "Ali Diaz",
+      "52",
+      "Ardmore PA",
+      "1914",
+      "1870"
+     ],
+     [
+      "9",
+      "Ken Smith",
+      "43",
+      "Boston MA",
+      "1921",
+      "1890"
+     ],
+     [
+      "10",
+      "Tom Kim",
+      "51",
+      "Leesburg VA",
+      "2224",
+      "2200"
+     ],
+     [
+      "11",
+      "Luis Kim",
+      "34",
+      "Ardmore PA",
+      "1935",
+      "1886"
+     ],
+     [
+      "12",
+      "Luis Kim",
+      "33",
+      "Oakton VA",
+      "1884",
+      "1828"
+     ],
+     [
+      "13",
+      "Tom Kim",
+      "45",
+      "Boston MA",
+      "1955",
+      "1950"
+     ],
+     [
+      "14",
+      "Tom Otieno",
+      "31",
+      "Boston MA",
+      "2116",
+      "2100"
+     ],
+     [
+      "15",
+      "Paul Brown",
+      "31",
+      "Nairobi, Kenya",
+      "1809",
+      "1780"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH a AS (\n  SELECT hometown, AVG(net_time) AS avg_t, DENSE_RANK() OVER (ORDER BY AVG(net_time)) AS rnk\n  FROM marathon_male\n  GROUP BY hometown\n)\nSELECT hometown, ROUND(avg_t, 2) AS avg_net_time\nFROM a\nWHERE rnk <= 3\nORDER BY avg_t, hometown;",
+  "url": "https://platform.stratascratch.com/coding/2066"
+ },
+ {
+  "n": 9813,
+  "difficulty": "Medium",
+  "companies": [
+   "Google"
+  ],
+  "title": "Make the Friends Network Symmetric",
+  "prompt": "Friendship goes both ways, but the table stores each pair in only one direction (sometimes in both). Return every friendship in <b>both directions</b>: if 0 and 1 are friends, both (0, 1) and (1, 0) appear. No pair may appear twice.",
+  "cols": "user_id, friend_id",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "google_friends_network",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "friend_id",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "2"
+     ],
+     [
+      "0",
+      "3"
+     ],
+     [
+      "1",
+      "2"
+     ],
+     [
+      "1",
+      "3"
+     ],
+     [
+      "2",
+      "0"
+     ],
+     [
+      "3",
+      "4"
+     ],
+     [
+      "4",
+      "5"
+     ],
+     [
+      "5",
+      "6"
+     ],
+     [
+      "5",
+      "7"
+     ],
+     [
+      "6",
+      "7"
+     ],
+     [
+      "7",
+      "5"
+     ],
+     [
+      "8",
+      "9"
+     ],
+     [
+      "8",
+      "10"
+     ],
+     [
+      "9",
+      "10"
+     ],
+     [
+      "10",
+      "11"
+     ],
+     [
+      "30",
+      "7"
+     ],
+     [
+      "3",
+      "30"
+     ],
+     [
+      "30",
+      "3"
+     ],
+     [
+      "12",
+      "13"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT user_id, friend_id FROM google_friends_network\nUNION\nSELECT friend_id, user_id FROM google_friends_network;",
+  "url": "https://platform.stratascratch.com/coding/9813"
+ },
+ {
+  "n": 9821,
+  "difficulty": "Hard",
+  "companies": [
+   "Google"
+  ],
+  "title": "Common Friends Friend",
+  "prompt": "Friendship goes both ways (a pair may be stored in one or both directions). For each user, count their friends who are <b>also friends with another of the user's friends</b>. Only list users with a count above 0.",
+  "cols": "user_id, n_friends",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "google_friends_network",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "friend_id",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "2"
+     ],
+     [
+      "0",
+      "3"
+     ],
+     [
+      "1",
+      "2"
+     ],
+     [
+      "1",
+      "3"
+     ],
+     [
+      "2",
+      "0"
+     ],
+     [
+      "3",
+      "4"
+     ],
+     [
+      "4",
+      "5"
+     ],
+     [
+      "5",
+      "6"
+     ],
+     [
+      "5",
+      "7"
+     ],
+     [
+      "6",
+      "7"
+     ],
+     [
+      "7",
+      "5"
+     ],
+     [
+      "8",
+      "9"
+     ],
+     [
+      "8",
+      "10"
+     ],
+     [
+      "9",
+      "10"
+     ],
+     [
+      "10",
+      "11"
+     ],
+     [
+      "30",
+      "7"
+     ],
+     [
+      "3",
+      "30"
+     ],
+     [
+      "30",
+      "3"
+     ],
+     [
+      "12",
+      "13"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH f AS (\n  SELECT user_id AS u, friend_id AS v FROM google_friends_network\n  UNION\n  SELECT friend_id, user_id FROM google_friends_network\n)\nSELECT a.u AS user_id, COUNT(DISTINCT a.v) AS n_friends\nFROM f a\nJOIN f b ON b.u = a.v          -- a friend of my friend ...\nJOIN f c ON c.u = a.u AND c.v = b.v   -- ... who is my friend too\nWHERE b.v <> a.u\nGROUP BY a.u;",
+  "url": "https://platform.stratascratch.com/coding/9821"
+ },
+ {
+  "n": 9750,
+  "difficulty": "Medium",
+  "companies": [
+   "Netflix"
+  ],
+  "title": "Find the nominee who has won the most Oscars",
+  "prompt": "Find the nominee with the <b>most Oscar wins</b> (<code>winner = 1</code>) and how many they won. If several nominees share the top number, return all of them.",
+  "cols": "nominee, n_wins",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "oscar_nominees",
+    "columns": [
+     {
+      "name": "year",
+      "type": "INT"
+     },
+     {
+      "name": "category",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "nominee",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "movie",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "winner",
+      "type": "TINYINT"
+     },
+     {
+      "name": "id",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "2001",
+      "costume design",
+      "Amy Adams",
+      "Fatal Attraction",
+      "0",
+      "1"
+     ],
+     [
+      "2012",
+      "actor in a supporting role",
+      "Glenn Close",
+      "Lincoln",
+      "0",
+      "2"
+     ],
+     [
+      "1955",
+      "short film",
+      "Katharine Hepburn",
+      "The Iron Lady",
+      "1",
+      "3"
+     ],
+     [
+      "2009",
+      "actress in a leading role",
+      "Meryl Streep",
+      "Lincoln",
+      "1",
+      "4"
+     ],
+     [
+      "2016",
+      "short film",
+      "Peter O'Toole",
+      "Anastasia",
+      "0",
+      "5"
+     ],
+     [
+      "2015",
+      "actress in a leading role",
+      "Meryl Streep",
+      "The Iron Lady",
+      "0",
+      "6"
+     ],
+     [
+      "1981",
+      "costume design",
+      "Peter O'Toole",
+      "Anastasia",
+      "0",
+      "7"
+     ],
+     [
+      "1971",
+      "actor in a leading role",
+      "Walt Disney",
+      "Fatal Attraction",
+      "0",
+      "8"
+     ],
+     [
+      "1996",
+      "actor in a leading role",
+      "Ingrid Bergman",
+      "Fatal Attraction",
+      "1",
+      "9"
+     ],
+     [
+      "2015",
+      "costume design",
+      "Edith Head",
+      "The Iron Lady",
+      "1",
+      "10"
+     ],
+     [
+      "1947",
+      "actor in a leading role",
+      "Walt Disney",
+      "The Lion King",
+      "0",
+      "11"
+     ],
+     [
+      "1966",
+      "costume design",
+      "Amy Adams",
+      "The Lion King",
+      "0",
+      "12"
+     ],
+     [
+      "1945",
+      "actress in a leading role",
+      "Jack Nicholson",
+      "Sophie's Choice",
+      "1",
+      "13"
+     ],
+     [
+      "1951",
+      "costume design",
+      "Walt Disney",
+      "Lincoln",
+      "1",
+      "14"
+     ],
+     [
+      "1999",
+      "actress in a leading role",
+      "Katharine Hepburn",
+      "The Lion King",
+      "1",
+      "15"
+     ],
+     [
+      "1981",
+      "actor in a leading role",
+      "Jack Nicholson",
+      "The Iron Lady",
+      "0",
+      "16"
+     ],
+     [
+      "1966",
+      "actor in a leading role",
+      "Glenn Close",
+      "The Lion King",
+      "0",
+      "17"
+     ],
+     [
+      "1957",
+      "actor in a supporting role",
+      "Jack Nicholson",
+      "The Lion King",
+      "1",
+      "18"
+     ],
+     [
+      "1964",
+      "actor in a supporting role",
+      "Daniel Day-Lewis",
+      "Lincoln",
+      "1",
+      "19"
+     ],
+     [
+      "1966",
+      "actor in a supporting role",
+      "Amy Adams",
+      "Sophie's Choice",
+      "0",
+      "20"
+     ],
+     [
+      "1994",
+      "costume design",
+      "Daniel Day-Lewis",
+      "Fatal Attraction",
+      "1",
+      "21"
+     ],
+     [
+      "1994",
+      "short film",
+      "Peter O'Toole",
+      "The Iron Lady",
+      "0",
+      "22"
+     ],
+     [
+      "2018",
+      "costume design",
+      "Glenn Close",
+      "Anastasia",
+      "0",
+      "23"
+     ],
+     [
+      "1946",
+      "short film",
+      "Katharine Hepburn",
+      "The Lion King",
+      "1",
+      "24"
+     ],
+     [
+      "1943",
+      "actor in a leading role",
+      "Peter O'Toole",
+      "Sophie's Choice",
+      "0",
+      "25"
+     ],
+     [
+      "2011",
+      "actress in a leading role",
+      "Edith Head",
+      "The Lion King",
+      "1",
+      "26"
+     ],
+     [
+      "1997",
+      "costume design",
+      "Edith Head",
+      "Fatal Attraction",
+      "1",
+      "27"
+     ],
+     [
+      "1940",
+      "actress in a leading role",
+      "Walt Disney",
+      "Sophie's Choice",
+      "1",
+      "28"
+     ],
+     [
+      "1990",
+      "actress in a leading role",
+      "Edith Head",
+      "The Iron Lady",
+      "1",
+      "29"
+     ],
+     [
+      "2013",
+      "short film",
+      "Meryl Streep",
+      "The Iron Lady",
+      "1",
+      "30"
+     ],
+     [
+      "1952",
+      "actor in a supporting role",
+      "Walt Disney",
+      "Fatal Attraction",
+      "1",
+      "31"
+     ],
+     [
+      "1989",
+      "actress in a leading role",
+      "Daniel Day-Lewis",
+      "The Lion King",
+      "1",
+      "32"
+     ],
+     [
+      "1958",
+      "short film",
+      "Walt Disney",
+      "The Lion King",
+      "1",
+      "33"
+     ],
+     [
+      "1971",
+      "actor in a leading role",
+      "Edith Head",
+      "Lincoln",
+      "1",
+      "34"
+     ],
+     [
+      "1949",
+      "actress in a leading role",
+      "Glenn Close",
+      "Gaslight",
+      "0",
+      "35"
+     ],
+     [
+      "1991",
+      "actor in a leading role",
+      "Ingrid Bergman",
+      "Sophie's Choice",
+      "1",
+      "36"
+     ],
+     [
+      "1988",
+      "costume design",
+      "Peter O'Toole",
+      "Lincoln",
+      "0",
+      "37"
+     ],
+     [
+      "1965",
+      "costume design",
+      "Jack Nicholson",
+      "Anastasia",
+      "1",
+      "38"
+     ],
+     [
+      "2017",
+      "actor in a supporting role",
+      "Glenn Close",
+      "The Iron Lady",
+      "0",
+      "39"
+     ],
+     [
+      "2008",
+      "actor in a supporting role",
+      "Meryl Streep",
+      "On Golden Pond",
+      "0",
+      "40"
+     ],
+     [
+      "1953",
+      "actor in a leading role",
+      "Jack Nicholson",
+      "The Iron Lady",
+      "0",
+      "41"
+     ],
+     [
+      "1958",
+      "actress in a leading role",
+      "Jack Nicholson",
+      "Gaslight",
+      "0",
+      "42"
+     ],
+     [
+      "1961",
+      "actor in a leading role",
+      "Katharine Hepburn",
+      "Anastasia",
+      "1",
+      "43"
+     ],
+     [
+      "2016",
+      "actor in a supporting role",
+      "Amy Adams",
+      "Anastasia",
+      "0",
+      "44"
+     ],
+     [
+      "1991",
+      "actor in a leading role",
+      "Meryl Streep",
+      "Anastasia",
+      "0",
+      "45"
+     ],
+     [
+      "1966",
+      "costume design",
+      "Ingrid Bergman",
+      "Fatal Attraction",
+      "1",
+      "46"
+     ],
+     [
+      "1958",
+      "actor in a supporting role",
+      "Meryl Streep",
+      "Gaslight",
+      "0",
+      "47"
+     ],
+     [
+      "1949",
+      "actor in a leading role",
+      "Meryl Streep",
+      "Sophie's Choice",
+      "0",
+      "48"
+     ],
+     [
+      "1974",
+      "actor in a supporting role",
+      "Meryl Streep",
+      "The Lion King",
+      "1",
+      "49"
+     ],
+     [
+      "1989",
+      "actor in a supporting role",
+      "Meryl Streep",
+      "The Lion King",
+      "0",
+      "50"
+     ],
+     [
+      "1960",
+      "actor in a supporting role",
+      "Meryl Streep",
+      "The Lion King",
+      "0",
+      "51"
+     ],
+     [
+      "2019",
+      "costume design",
+      "Jack Nicholson",
+      "Sophie's Choice",
+      "0",
+      "52"
+     ],
+     [
+      "1942",
+      "costume design",
+      "Glenn Close",
+      "Lincoln",
+      "0",
+      "53"
+     ],
+     [
+      "2010",
+      "actress in a leading role",
+      "Walt Disney",
+      "Anastasia",
+      "1",
+      "54"
+     ],
+     [
+      "2007",
+      "actress in a leading role",
+      "Meryl Streep",
+      "Anastasia",
+      "0",
+      "55"
+     ],
+     [
+      "1961",
+      "costume design",
+      "Meryl Streep",
+      "Anastasia",
+      "0",
+      "56"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH w AS (\n  SELECT nominee, COUNT(*) AS n_wins, RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk\n  FROM oscar_nominees\n  WHERE winner = 1\n  GROUP BY nominee\n)\nSELECT nominee, n_wins FROM w WHERE rnk = 1;",
+  "url": "https://platform.stratascratch.com/coding/9750"
+ },
+ {
+  "n": 9743,
+  "difficulty": "Medium",
+  "companies": [
+   "Spotify"
+  ],
+  "title": "Top 10 Songs",
+  "prompt": "For each artist, count how many <b>different songs</b> reached the <b>top 10</b> (<code>year_rank</code> 1 to 10) of a year-end chart. A song in the top 10 in several years counts once. Only artists with at least one such song.",
+  "cols": "artist, top10_songs",
+  "ordered": "Sort by <code>top10_songs</code> highest first, then <code>artist</code>.",
+  "tables": [
+   {
+    "name": "billboard_top_100_year_end",
+    "columns": [
+     {
+      "name": "year",
+      "type": "INT"
+     },
+     {
+      "name": "year_rank",
+      "type": "INT"
+     },
+     {
+      "name": "group_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "artist",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "song_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "id",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1962",
+      "4",
+      "Elvis Presley",
+      "Elvis Presley",
+      "Jailhouse Rock",
+      "1"
+     ],
+     [
+      "1962",
+      "20",
+      "Whitney Houston",
+      "Whitney Houston",
+      "I Will Always Love You",
+      "2"
+     ],
+     [
+      "1966",
+      "27",
+      "Whitney Houston",
+      "Whitney Houston",
+      "Greatest Love",
+      "3"
+     ],
+     [
+      "1967",
+      "1",
+      "Elvis Presley",
+      "Elvis Presley",
+      "Hound Dog",
+      "4"
+     ],
+     [
+      "1967",
+      "10",
+      "Madonna",
+      "Madonna",
+      "Frozen",
+      "5"
+     ],
+     [
+      "1968",
+      "3",
+      "Whitney Houston",
+      "Whitney Houston",
+      "I Will Always Love You",
+      "6"
+     ],
+     [
+      "1969",
+      "13",
+      "Madonna",
+      "Madonna",
+      "Like a Prayer",
+      "7"
+     ],
+     [
+      "1969",
+      "24",
+      "TLC",
+      "TLC",
+      "No Scrubs",
+      "8"
+     ],
+     [
+      "1970",
+      "7",
+      "Usher",
+      "Usher",
+      "Confessions",
+      "9"
+     ],
+     [
+      "1974",
+      "28",
+      "Usher",
+      "Usher",
+      "Confessions",
+      "10"
+     ],
+     [
+      "1977",
+      "1",
+      "Elvis Presley",
+      "Elvis Presley",
+      "Hound Dog",
+      "11"
+     ],
+     [
+      "1977",
+      "8",
+      "TLC",
+      "TLC",
+      "Waterfalls",
+      "12"
+     ],
+     [
+      "1978",
+      "7",
+      "Mariah Carey",
+      "Mariah Carey",
+      "Fantasy",
+      "13"
+     ],
+     [
+      "1984",
+      "1",
+      "Elvis Presley",
+      "Elvis Presley",
+      "Jailhouse Rock",
+      "14"
+     ],
+     [
+      "1988",
+      "5",
+      "Mariah Carey",
+      "Mariah Carey",
+      "Dreamlover",
+      "15"
+     ],
+     [
+      "1990",
+      "23",
+      "Usher",
+      "Usher",
+      "Burn",
+      "16"
+     ],
+     [
+      "1991",
+      "1",
+      "Usher",
+      "Usher",
+      "Yeah!",
+      "17"
+     ],
+     [
+      "1992",
+      "25",
+      "TLC",
+      "TLC",
+      "Waterfalls",
+      "18"
+     ],
+     [
+      "1994",
+      "18",
+      "Mariah Carey",
+      "Mariah Carey",
+      "Always Be My Love",
+      "19"
+     ],
+     [
+      "1994",
+      "23",
+      "Toni Braxton",
+      "Toni Braxton",
+      "Breathe Again",
+      "20"
+     ],
+     [
+      "1995",
+      "23",
+      "Madonna",
+      "Madonna",
+      "Vogue",
+      "21"
+     ],
+     [
+      "1996",
+      "6",
+      "Mariah Carey",
+      "Mariah Carey",
+      "Hero",
+      "22"
+     ],
+     [
+      "1999",
+      "23",
+      "Elvis Presley",
+      "Elvis Presley",
+      "Don't Be Cruel",
+      "23"
+     ],
+     [
+      "1999",
+      "28",
+      "TLC",
+      "TLC",
+      "Unpretty",
+      "24"
+     ],
+     [
+      "2000",
+      "8",
+      "Mariah Carey",
+      "Mariah Carey",
+      "Dreamlover",
+      "25"
+     ],
+     [
+      "2000",
+      "21",
+      "Toni Braxton",
+      "Toni Braxton",
+      "Un-Break My Heart",
+      "26"
+     ],
+     [
+      "2000",
+      "30",
+      "Elvis Presley",
+      "Elvis Presley",
+      "Love Me Tender",
+      "27"
+     ],
+     [
+      "2004",
+      "9",
+      "Usher",
+      "Usher",
+      "Caught Up",
+      "28"
+     ],
+     [
+      "2004",
+      "28",
+      "Toni Braxton",
+      "Toni Braxton",
+      "Un-Break My Heart",
+      "29"
+     ],
+     [
+      "2005",
+      "8",
+      "Madonna",
+      "Madonna",
+      "Like a Prayer",
+      "30"
+     ],
+     [
+      "2005",
+      "30",
+      "TLC",
+      "TLC",
+      "Creep",
+      "31"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT artist, COUNT(DISTINCT song_name) AS top10_songs\nFROM billboard_top_100_year_end\nWHERE year_rank <= 10\nGROUP BY artist\nORDER BY top10_songs DESC, artist;",
+  "url": "https://platform.stratascratch.com/coding/9743"
+ },
+ {
+  "n": 514,
+  "difficulty": "Hard",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Marketing Campaign Success [Advanced]",
+  "prompt": "A marketing campaign starts for each user the day after their <b>first purchase day</b>. Count the users the campaign worked for: users who, on a later day, bought at least one product they did <b>not</b> buy on their first day. Users who only bought on one day, or who later bought only products from their first day, do not count.",
+  "cols": "campaign_users",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "marketing_campaign",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "created_at",
+      "type": "DATE"
+     },
+     {
+      "name": "product_id",
+      "type": "INT"
+     },
+     {
+      "name": "quantity",
+      "type": "INT"
+     },
+     {
+      "name": "price",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "12",
+      "2019-01-03",
+      "104",
+      "3",
+      "40"
+     ],
+     [
+      "17",
+      "2019-01-09",
+      "113",
+      "2",
+      "40"
+     ],
+     [
+      "16",
+      "2019-01-06",
+      "111",
+      "3",
+      "10"
+     ],
+     [
+      "14",
+      "2019-01-05",
+      "101",
+      "4",
+      "25"
+     ],
+     [
+      "12",
+      "2019-01-03",
+      "105",
+      "3",
+      "60"
+     ],
+     [
+      "17",
+      "2019-01-10",
+      "101",
+      "4",
+      "25"
+     ],
+     [
+      "15",
+      "2019-01-06",
+      "108",
+      "2",
+      "99"
+     ],
+     [
+      "16",
+      "2019-01-06",
+      "110",
+      "2",
+      "25"
+     ],
+     [
+      "13",
+      "2019-01-07",
+      "106",
+      "1",
+      "10"
+     ],
+     [
+      "10",
+      "2019-01-01",
+      "101",
+      "3",
+      "10"
+     ],
+     [
+      "15",
+      "2019-01-08",
+      "108",
+      "1",
+      "25"
+     ],
+     [
+      "15",
+      "2019-01-06",
+      "109",
+      "4",
+      "99"
+     ],
+     [
+      "15",
+      "2019-01-08",
+      "109",
+      "4",
+      "99"
+     ],
+     [
+      "13",
+      "2019-01-04",
+      "106",
+      "3",
+      "10"
+     ],
+     [
+      "10",
+      "2019-01-01",
+      "102",
+      "2",
+      "25"
+     ],
+     [
+      "16",
+      "2019-02-02",
+      "112",
+      "2",
+      "25"
+     ],
+     [
+      "16",
+      "2019-02-01",
+      "111",
+      "4",
+      "40"
+     ],
+     [
+      "11",
+      "2019-01-02",
+      "101",
+      "3",
+      "60"
+     ],
+     [
+      "13",
+      "2019-01-20",
+      "107",
+      "3",
+      "40"
+     ],
+     [
+      "18",
+      "2019-01-09",
+      "101",
+      "1",
+      "60"
+     ],
+     [
+      "18",
+      "2019-01-09",
+      "101",
+      "2",
+      "25"
+     ],
+     [
+      "11",
+      "2019-01-09",
+      "101",
+      "3",
+      "99"
+     ],
+     [
+      "10",
+      "2019-01-05",
+      "103",
+      "4",
+      "60"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH first_day AS (\n  SELECT user_id, MIN(created_at) AS d0 FROM marketing_campaign GROUP BY user_id\n), first_products AS (\n  SELECT DISTINCT m.user_id, m.product_id\n  FROM marketing_campaign m\n  JOIN first_day f ON f.user_id = m.user_id AND m.created_at = f.d0\n)\nSELECT COUNT(DISTINCT m.user_id) AS campaign_users\nFROM marketing_campaign m\nJOIN first_day f ON f.user_id = m.user_id\nWHERE m.created_at > f.d0\n  AND NOT EXISTS (SELECT 1 FROM first_products p WHERE p.user_id = m.user_id AND p.product_id = m.product_id);",
+  "url": "https://platform.stratascratch.com/coding/514"
+ },
+ {
+  "n": 10319,
+  "difficulty": "Hard",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Monthly Percentage Difference",
+  "prompt": "For each month, work out the revenue (sum of <code>value</code>) and its change from the month before in percent: 100 * (this month - last month) / last month, rounded to 2 decimals. The first month has no change (NULL). Show the month as <code>'YYYY-MM'</code>.",
+  "cols": "month, revenue_diff_pct",
+  "ordered": "Sort by <code>month</code>.",
+  "tables": [
+   {
+    "name": "sf_transactions",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "created_at",
+      "type": "DATETIME"
+     },
+     {
+      "name": "value",
+      "type": "INT"
+     },
+     {
+      "name": "purchase_id",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "2019-01-15 13:21:00",
+      "76710",
+      "11"
+     ],
+     [
+      "2",
+      "2019-01-22 10:06:00",
+      "139061",
+      "22"
+     ],
+     [
+      "3",
+      "2019-01-22 20:30:00",
+      "56177",
+      "21"
+     ],
+     [
+      "4",
+      "2019-02-14 07:29:00",
+      "28070",
+      "2"
+     ],
+     [
+      "5",
+      "2019-02-16 16:23:00",
+      "118894",
+      "19"
+     ],
+     [
+      "6",
+      "2019-02-20 13:37:00",
+      "133679",
+      "5"
+     ],
+     [
+      "7",
+      "2019-03-05 14:48:00",
+      "126126",
+      "26"
+     ],
+     [
+      "8",
+      "2019-03-05 17:12:00",
+      "175384",
+      "60"
+     ],
+     [
+      "9",
+      "2019-03-13 03:43:00",
+      "168621",
+      "16"
+     ],
+     [
+      "10",
+      "2019-03-20 17:06:00",
+      "112426",
+      "55"
+     ],
+     [
+      "11",
+      "2019-04-05 21:28:00",
+      "43214",
+      "55"
+     ],
+     [
+      "12",
+      "2019-04-08 02:20:00",
+      "18426",
+      "45"
+     ],
+     [
+      "13",
+      "2019-04-15 07:29:00",
+      "163797",
+      "33"
+     ],
+     [
+      "14",
+      "2019-04-22 05:34:00",
+      "153963",
+      "51"
+     ],
+     [
+      "15",
+      "2019-05-10 16:17:00",
+      "174322",
+      "26"
+     ],
+     [
+      "16",
+      "2019-05-11 03:27:00",
+      "76269",
+      "30"
+     ],
+     [
+      "17",
+      "2019-05-15 07:48:00",
+      "53107",
+      "12"
+     ],
+     [
+      "18",
+      "2019-05-21 08:56:00",
+      "171880",
+      "40"
+     ],
+     [
+      "19",
+      "2019-06-18 04:44:00",
+      "38324",
+      "24"
+     ],
+     [
+      "20",
+      "2019-06-23 19:07:00",
+      "102376",
+      "46"
+     ],
+     [
+      "21",
+      "2019-06-26 17:05:00",
+      "58588",
+      "39"
+     ],
+     [
+      "22",
+      "2019-07-11 02:17:00",
+      "72943",
+      "4"
+     ],
+     [
+      "23",
+      "2019-07-17 19:08:00",
+      "75707",
+      "49"
+     ],
+     [
+      "24",
+      "2019-07-19 00:02:00",
+      "140524",
+      "32"
+     ],
+     [
+      "25",
+      "2019-07-27 02:47:00",
+      "79342",
+      "13"
+     ],
+     [
+      "26",
+      "2019-08-06 01:51:00",
+      "137161",
+      "12"
+     ],
+     [
+      "27",
+      "2019-08-13 22:23:00",
+      "121980",
+      "45"
+     ],
+     [
+      "28",
+      "2019-08-16 18:48:00",
+      "179831",
+      "7"
+     ],
+     [
+      "29",
+      "2019-08-21 06:32:00",
+      "177450",
+      "53"
+     ],
+     [
+      "30",
+      "2019-09-09 01:03:00",
+      "60398",
+      "26"
+     ],
+     [
+      "31",
+      "2019-09-13 03:09:00",
+      "168867",
+      "28"
+     ],
+     [
+      "32",
+      "2019-09-16 07:38:00",
+      "88981",
+      "40"
+     ],
+     [
+      "33",
+      "2019-09-19 15:06:00",
+      "150043",
+      "43"
+     ],
+     [
+      "34",
+      "2019-09-26 01:57:00",
+      "150027",
+      "14"
+     ],
+     [
+      "35",
+      "2019-10-07 20:50:00",
+      "97000",
+      "26"
+     ],
+     [
+      "36",
+      "2019-10-12 12:20:00",
+      "53031",
+      "26"
+     ],
+     [
+      "37",
+      "2019-10-22 05:13:00",
+      "145668",
+      "39"
+     ],
+     [
+      "38",
+      "2019-11-07 00:51:00",
+      "73891",
+      "60"
+     ],
+     [
+      "39",
+      "2019-11-07 10:08:00",
+      "97514",
+      "47"
+     ],
+     [
+      "40",
+      "2019-11-13 00:56:00",
+      "11658",
+      "21"
+     ],
+     [
+      "41",
+      "2019-11-23 04:08:00",
+      "163514",
+      "1"
+     ],
+     [
+      "42",
+      "2019-11-26 07:52:00",
+      "116777",
+      "36"
+     ],
+     [
+      "43",
+      "2019-12-12 18:02:00",
+      "92690",
+      "9"
+     ],
+     [
+      "44",
+      "2019-12-20 15:30:00",
+      "144408",
+      "10"
+     ],
+     [
+      "45",
+      "2019-12-26 13:21:00",
+      "82412",
+      "33"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH m AS (\n  SELECT DATE_FORMAT(created_at, '%Y-%m') AS ym, SUM(value) AS revenue\n  FROM sf_transactions\n  GROUP BY ym\n)\nSELECT ym AS month,\n       ROUND(100 * (revenue - LAG(revenue) OVER (ORDER BY ym)) / LAG(revenue) OVER (ORDER BY ym), 2) AS revenue_diff_pct\nFROM m\nORDER BY ym;",
+  "url": "https://platform.stratascratch.com/coding/10319"
+ },
+ {
+  "n": 9608,
+  "difficulty": "Hard",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Exclusive Amazon Products",
+  "prompt": "Find the products sold <b>only on Amazon</b>: products in <code>innerwear_amazon_com</code> that are not sold at Macy's or Topshop. A product counts as the same product only when both <code>product_name</code> and <code>mrp</code> match.",
+  "cols": "product_name, brand_name, price, rating",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "innerwear_amazon_com",
+    "columns": [
+     {
+      "name": "product_name",
+      "type": "VARCHAR(80)"
+     },
+     {
+      "name": "mrp",
+      "type": "DECIMAL(8,2)"
+     },
+     {
+      "name": "price",
+      "type": "DECIMAL(8,2)"
+     },
+     {
+      "name": "brand_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "rating",
+      "type": "DECIMAL(3,1)"
+     }
+    ],
+    "rows": [
+     [
+      "Basic Beauty Underwire Bra",
+      "50",
+      "50",
+      "Wacoal",
+      "4.2"
+     ],
+     [
+      "Bottoms Up Hipster Panty",
+      "12",
+      "11",
+      "Calvin-Klein",
+      "4.5"
+     ],
+     [
+      "Retro Chic Contour Bra",
+      "60",
+      "60",
+      "Wacoal",
+      "4.4"
+     ],
+     [
+      "Carousel 3 Pack Thong",
+      "33",
+      "19.99",
+      "Calvin-Klein",
+      "4.0"
+     ],
+     [
+      "Lace Kiss Bralette",
+      "18",
+      "11.65",
+      "b-temptd",
+      "4.0"
+     ],
+     [
+      "Sporty Branded Thong",
+      "12",
+      "9.5",
+      "Topshop",
+      null
+     ],
+     [
+      "Modern Cotton Bralette",
+      "22",
+      "22",
+      "Calvin-Klein",
+      "4.7"
+     ],
+     [
+      "Body Bliss Brief",
+      "15",
+      "12",
+      "Wacoal",
+      "3.9"
+     ]
+    ]
+   },
+   {
+    "name": "innerwear_macys_com",
+    "columns": [
+     {
+      "name": "product_name",
+      "type": "VARCHAR(80)"
+     },
+     {
+      "name": "mrp",
+      "type": "DECIMAL(8,2)"
+     },
+     {
+      "name": "price",
+      "type": "DECIMAL(8,2)"
+     },
+     {
+      "name": "brand_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "rating",
+      "type": "DECIMAL(3,1)"
+     }
+    ],
+    "rows": [
+     [
+      "Retro Chic Contour Bra",
+      "65",
+      "45.5",
+      "Wacoal",
+      "5.0"
+     ],
+     [
+      "Icon Modern T-Shirt Bra",
+      "42",
+      "42",
+      "Calvin Klein",
+      "4.6"
+     ],
+     [
+      "Seamless Hipster",
+      "13",
+      "13",
+      "b.tempt'd",
+      null
+     ],
+     [
+      "Lace Kiss Bralette",
+      "18",
+      "14.4",
+      "b.tempt'd",
+      "4.1"
+     ],
+     [
+      "Bottoms Up Hipster Panty",
+      "12",
+      "12",
+      "Calvin Klein",
+      null
+     ]
+    ]
+   },
+   {
+    "name": "innerwear_topshop_com",
+    "columns": [
+     {
+      "name": "product_name",
+      "type": "VARCHAR(80)"
+     },
+     {
+      "name": "mrp",
+      "type": "DECIMAL(8,2)"
+     },
+     {
+      "name": "price",
+      "type": "DECIMAL(8,2)"
+     },
+     {
+      "name": "brand_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "rating",
+      "type": "DECIMAL(3,1)"
+     }
+    ],
+    "rows": [
+     [
+      "Cotton Triangle Bra",
+      "40",
+      "40",
+      "Topshop",
+      null
+     ],
+     [
+      "Lace Triangle Bra",
+      "30",
+      "30",
+      "Topshop",
+      "5.0"
+     ],
+     [
+      "Sporty Branded Thong",
+      "10",
+      "10",
+      "Topshop",
+      null
+     ],
+     [
+      "Basic Beauty Underwire Bra",
+      "50",
+      "45",
+      "Wacoal",
+      "4.0"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT a.product_name, a.brand_name, a.price, a.rating\nFROM innerwear_amazon_com a\nWHERE NOT EXISTS (SELECT 1 FROM innerwear_macys_com m   WHERE m.product_name = a.product_name AND m.mrp = a.mrp)\n  AND NOT EXISTS (SELECT 1 FROM innerwear_topshop_com t WHERE t.product_name = a.product_name AND t.mrp = a.mrp);",
+  "url": "https://platform.stratascratch.com/coding/9608"
+ },
+ {
+  "n": 2090,
+  "difficulty": "Hard",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "First Day Retention Rate",
+  "prompt": "A player is <b>retained</b> when they logged in again exactly <b>one day after their first login day</b>. Return the share of retained players among all players (a number between 0 and 1), rounded to 2 decimals.",
+  "cols": "retention_rate",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "players_logins",
+    "columns": [
+     {
+      "name": "player_id",
+      "type": "INT"
+     },
+     {
+      "name": "login_date",
+      "type": "DATE"
+     }
+    ],
+    "rows": [
+     [
+      "107",
+      "2021-12-01"
+     ],
+     [
+      "105",
+      "2021-12-05"
+     ],
+     [
+      "106",
+      "2021-12-10"
+     ],
+     [
+      "106",
+      "2021-12-09"
+     ],
+     [
+      "102",
+      "2022-01-01"
+     ],
+     [
+      "108",
+      "2021-12-03"
+     ],
+     [
+      "103",
+      "2021-12-10"
+     ],
+     [
+      "108",
+      "2021-12-03"
+     ],
+     [
+      "104",
+      "2021-12-21"
+     ],
+     [
+      "102",
+      "2021-12-31"
+     ],
+     [
+      "101",
+      "2021-12-15"
+     ],
+     [
+      "103",
+      "2021-12-12"
+     ],
+     [
+      "101",
+      "2021-12-18"
+     ],
+     [
+      "101",
+      "2021-12-14"
+     ],
+     [
+      "104",
+      "2021-12-20"
+     ],
+     [
+      "107",
+      "2021-12-02"
+     ],
+     [
+      "106",
+      "2021-12-07"
+     ],
+     [
+      "104",
+      "2021-12-20"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT ROUND(COUNT(DISTINCT p.player_id) / (SELECT COUNT(DISTINCT player_id) FROM players_logins), 2) AS retention_rate\nFROM players_logins p\nJOIN (SELECT player_id, MIN(login_date) AS d0 FROM players_logins GROUP BY player_id) f\n  ON f.player_id = p.player_id AND p.login_date = f.d0 + INTERVAL 1 DAY;",
+  "url": "https://platform.stratascratch.com/coding/2090"
+ },
+ {
+  "n": 10173,
+  "difficulty": "Hard",
+  "companies": [
+   "Spotify"
+  ],
+  "title": "Days at Number One",
+  "prompt": "For each track, count the days on which it was <b>number 1 in the US</b> ranking (<code>spotify_daily_rankings_2017_us</code>) <b>and</b> number 1 in the worldwide ranking for <code>region = 'global'</code> on the same date. Only tracks with at least one such day.",
+  "cols": "trackname, n_days",
+  "ordered": "Sort by <code>trackname</code>.",
+  "tables": [
+   {
+    "name": "spotify_daily_rankings_2017_us",
+    "columns": [
+     {
+      "name": "position",
+      "type": "INT"
+     },
+     {
+      "name": "trackname",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "artist",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "streams",
+      "type": "INT"
+     },
+     {
+      "name": "date",
+      "type": "DATE"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "512961",
+      "2017-04-01"
+     ],
+     [
+      "2",
+      "Shape of You",
+      "Ed Sheeran",
+      "393964",
+      "2017-04-01"
+     ],
+     [
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "258374",
+      "2017-04-01"
+     ],
+     [
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "618042",
+      "2017-04-02"
+     ],
+     [
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "844603",
+      "2017-04-02"
+     ],
+     [
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "855221",
+      "2017-04-02"
+     ],
+     [
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "422246",
+      "2017-04-03"
+     ],
+     [
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "484749",
+      "2017-04-03"
+     ],
+     [
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "267501",
+      "2017-04-03"
+     ],
+     [
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "801482",
+      "2017-04-04"
+     ],
+     [
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "700121",
+      "2017-04-04"
+     ],
+     [
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "703376",
+      "2017-04-04"
+     ],
+     [
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "430497",
+      "2017-04-05"
+     ],
+     [
+      "2",
+      "Believer",
+      "Imagine Dragons",
+      "590439",
+      "2017-04-05"
+     ],
+     [
+      "3",
+      "Bad and Boujee",
+      "Migos",
+      "780453",
+      "2017-04-05"
+     ],
+     [
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "516501",
+      "2017-04-06"
+     ],
+     [
+      "2",
+      "Shape of You",
+      "Ed Sheeran",
+      "483595",
+      "2017-04-06"
+     ],
+     [
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "316851",
+      "2017-04-06"
+     ],
+     [
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "673098",
+      "2017-04-07"
+     ],
+     [
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "350078",
+      "2017-04-07"
+     ],
+     [
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "203630",
+      "2017-04-07"
+     ],
+     [
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "842616",
+      "2017-04-08"
+     ],
+     [
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "680732",
+      "2017-04-08"
+     ],
+     [
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "544868",
+      "2017-04-08"
+     ],
+     [
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "668742",
+      "2017-04-09"
+     ],
+     [
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "810474",
+      "2017-04-09"
+     ],
+     [
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "626068",
+      "2017-04-09"
+     ],
+     [
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "496672",
+      "2017-04-10"
+     ],
+     [
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "309476",
+      "2017-04-10"
+     ],
+     [
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "494494",
+      "2017-04-10"
+     ],
+     [
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "732603",
+      "2017-04-11"
+     ],
+     [
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "643074",
+      "2017-04-11"
+     ],
+     [
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "756494",
+      "2017-04-11"
+     ],
+     [
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "369223",
+      "2017-04-12"
+     ],
+     [
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "262445",
+      "2017-04-12"
+     ],
+     [
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "260901",
+      "2017-04-12"
+     ],
+     [
+      "1",
+      "Believer",
+      "Imagine Dragons",
+      "654440",
+      "2017-04-13"
+     ],
+     [
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "811490",
+      "2017-04-13"
+     ],
+     [
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "713836",
+      "2017-04-13"
+     ],
+     [
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "773958",
+      "2017-04-14"
+     ],
+     [
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "583559",
+      "2017-04-14"
+     ],
+     [
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "341156",
+      "2017-04-14"
+     ]
+    ]
+   },
+   {
+    "name": "spotify_worldwide_daily_song_ranking",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "position",
+      "type": "INT"
+     },
+     {
+      "name": "trackname",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "artist",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "streams",
+      "type": "INT"
+     },
+     {
+      "name": "date",
+      "type": "DATE"
+     },
+     {
+      "name": "region",
+      "type": "VARCHAR(10)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "214539",
+      "2017-04-01",
+      "global"
+     ],
+     [
+      "2",
+      "2",
+      "Shape of You",
+      "Ed Sheeran",
+      "1980045",
+      "2017-04-01",
+      "global"
+     ],
+     [
+      "3",
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "1832702",
+      "2017-04-01",
+      "global"
+     ],
+     [
+      "4",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "1522201",
+      "2017-04-01",
+      "us"
+     ],
+     [
+      "5",
+      "2",
+      "Shape of You",
+      "Ed Sheeran",
+      "1703679",
+      "2017-04-01",
+      "us"
+     ],
+     [
+      "6",
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "3536819",
+      "2017-04-01",
+      "us"
+     ],
+     [
+      "7",
+      "1",
+      "Despacito",
+      "Luis Fonsi",
+      "3046197",
+      "2017-04-01",
+      "gb"
+     ],
+     [
+      "8",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "1683384",
+      "2017-04-01",
+      "gb"
+     ],
+     [
+      "9",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "2500080",
+      "2017-04-01",
+      "gb"
+     ],
+     [
+      "10",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "1705452",
+      "2017-04-02",
+      "global"
+     ],
+     [
+      "11",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "769659",
+      "2017-04-02",
+      "global"
+     ],
+     [
+      "12",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "431300",
+      "2017-04-02",
+      "global"
+     ],
+     [
+      "13",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "3936947",
+      "2017-04-02",
+      "us"
+     ],
+     [
+      "14",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "1853641",
+      "2017-04-02",
+      "us"
+     ],
+     [
+      "15",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "4192867",
+      "2017-04-02",
+      "us"
+     ],
+     [
+      "16",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "4444508",
+      "2017-04-02",
+      "gb"
+     ],
+     [
+      "17",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "2708520",
+      "2017-04-02",
+      "gb"
+     ],
+     [
+      "18",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "2417728",
+      "2017-04-02",
+      "gb"
+     ],
+     [
+      "19",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "1513508",
+      "2017-04-03",
+      "global"
+     ],
+     [
+      "20",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "1079586",
+      "2017-04-03",
+      "global"
+     ],
+     [
+      "21",
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2519855",
+      "2017-04-03",
+      "global"
+     ],
+     [
+      "22",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "1139954",
+      "2017-04-03",
+      "us"
+     ],
+     [
+      "23",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "1642091",
+      "2017-04-03",
+      "us"
+     ],
+     [
+      "24",
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "4468770",
+      "2017-04-03",
+      "us"
+     ],
+     [
+      "25",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "2110748",
+      "2017-04-03",
+      "gb"
+     ],
+     [
+      "26",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "3548459",
+      "2017-04-03",
+      "gb"
+     ],
+     [
+      "27",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "775309",
+      "2017-04-03",
+      "gb"
+     ],
+     [
+      "28",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "1896487",
+      "2017-04-04",
+      "global"
+     ],
+     [
+      "29",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "1371618",
+      "2017-04-04",
+      "global"
+     ],
+     [
+      "30",
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "3044936",
+      "2017-04-04",
+      "global"
+     ],
+     [
+      "31",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "3034421",
+      "2017-04-04",
+      "us"
+     ],
+     [
+      "32",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "2731461",
+      "2017-04-04",
+      "us"
+     ],
+     [
+      "33",
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2375940",
+      "2017-04-04",
+      "us"
+     ],
+     [
+      "34",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "2336801",
+      "2017-04-04",
+      "gb"
+     ],
+     [
+      "35",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "3013038",
+      "2017-04-04",
+      "gb"
+     ],
+     [
+      "36",
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "3258933",
+      "2017-04-04",
+      "gb"
+     ],
+     [
+      "37",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "1382003",
+      "2017-04-05",
+      "global"
+     ],
+     [
+      "38",
+      "2",
+      "Believer",
+      "Imagine Dragons",
+      "3882071",
+      "2017-04-05",
+      "global"
+     ],
+     [
+      "39",
+      "3",
+      "Bad and Boujee",
+      "Migos",
+      "1217680",
+      "2017-04-05",
+      "global"
+     ],
+     [
+      "40",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "4091583",
+      "2017-04-05",
+      "us"
+     ],
+     [
+      "41",
+      "2",
+      "Believer",
+      "Imagine Dragons",
+      "3062375",
+      "2017-04-05",
+      "us"
+     ],
+     [
+      "42",
+      "3",
+      "Bad and Boujee",
+      "Migos",
+      "3674226",
+      "2017-04-05",
+      "us"
+     ],
+     [
+      "43",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2865783",
+      "2017-04-05",
+      "gb"
+     ],
+     [
+      "44",
+      "2",
+      "Believer",
+      "Imagine Dragons",
+      "486345",
+      "2017-04-05",
+      "gb"
+     ],
+     [
+      "45",
+      "3",
+      "Bad and Boujee",
+      "Migos",
+      "3275624",
+      "2017-04-05",
+      "gb"
+     ],
+     [
+      "46",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "2465181",
+      "2017-04-06",
+      "global"
+     ],
+     [
+      "47",
+      "2",
+      "Shape of You",
+      "Ed Sheeran",
+      "621833",
+      "2017-04-06",
+      "global"
+     ],
+     [
+      "48",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "2566946",
+      "2017-04-06",
+      "global"
+     ],
+     [
+      "49",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "3860808",
+      "2017-04-06",
+      "us"
+     ],
+     [
+      "50",
+      "2",
+      "Shape of You",
+      "Ed Sheeran",
+      "3255065",
+      "2017-04-06",
+      "us"
+     ],
+     [
+      "51",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "3463254",
+      "2017-04-06",
+      "us"
+     ],
+     [
+      "52",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "2731786",
+      "2017-04-06",
+      "gb"
+     ],
+     [
+      "53",
+      "2",
+      "Shape of You",
+      "Ed Sheeran",
+      "3373510",
+      "2017-04-06",
+      "gb"
+     ],
+     [
+      "54",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "2660676",
+      "2017-04-06",
+      "gb"
+     ],
+     [
+      "55",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "413211",
+      "2017-04-07",
+      "global"
+     ],
+     [
+      "56",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "2386662",
+      "2017-04-07",
+      "global"
+     ],
+     [
+      "57",
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2153517",
+      "2017-04-07",
+      "global"
+     ],
+     [
+      "58",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "1851506",
+      "2017-04-07",
+      "us"
+     ],
+     [
+      "59",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "2443198",
+      "2017-04-07",
+      "us"
+     ],
+     [
+      "60",
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "3192819",
+      "2017-04-07",
+      "us"
+     ],
+     [
+      "61",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "2985063",
+      "2017-04-07",
+      "gb"
+     ],
+     [
+      "62",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "1858479",
+      "2017-04-07",
+      "gb"
+     ],
+     [
+      "63",
+      "3",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "472478",
+      "2017-04-07",
+      "gb"
+     ],
+     [
+      "64",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "3714872",
+      "2017-04-08",
+      "global"
+     ],
+     [
+      "65",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "3440351",
+      "2017-04-08",
+      "global"
+     ],
+     [
+      "66",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "1760663",
+      "2017-04-08",
+      "global"
+     ],
+     [
+      "67",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "4721640",
+      "2017-04-08",
+      "us"
+     ],
+     [
+      "68",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "3132813",
+      "2017-04-08",
+      "us"
+     ],
+     [
+      "69",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "3718313",
+      "2017-04-08",
+      "us"
+     ],
+     [
+      "70",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "2102002",
+      "2017-04-08",
+      "gb"
+     ],
+     [
+      "71",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "3355806",
+      "2017-04-08",
+      "gb"
+     ],
+     [
+      "72",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "823828",
+      "2017-04-08",
+      "gb"
+     ],
+     [
+      "73",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "1509006",
+      "2017-04-09",
+      "global"
+     ],
+     [
+      "74",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "3059998",
+      "2017-04-09",
+      "global"
+     ],
+     [
+      "75",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "4077536",
+      "2017-04-09",
+      "global"
+     ],
+     [
+      "76",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2081926",
+      "2017-04-09",
+      "us"
+     ],
+     [
+      "77",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "2661769",
+      "2017-04-09",
+      "us"
+     ],
+     [
+      "78",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "2705004",
+      "2017-04-09",
+      "us"
+     ],
+     [
+      "79",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "4452239",
+      "2017-04-09",
+      "gb"
+     ],
+     [
+      "80",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "1108859",
+      "2017-04-09",
+      "gb"
+     ],
+     [
+      "81",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "2973619",
+      "2017-04-09",
+      "gb"
+     ],
+     [
+      "82",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "2500694",
+      "2017-04-10",
+      "global"
+     ],
+     [
+      "83",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2302965",
+      "2017-04-10",
+      "global"
+     ],
+     [
+      "84",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "2705241",
+      "2017-04-10",
+      "global"
+     ],
+     [
+      "85",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "4008733",
+      "2017-04-10",
+      "us"
+     ],
+     [
+      "86",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2971611",
+      "2017-04-10",
+      "us"
+     ],
+     [
+      "87",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "3294143",
+      "2017-04-10",
+      "us"
+     ],
+     [
+      "88",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "4126379",
+      "2017-04-10",
+      "gb"
+     ],
+     [
+      "89",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "1460302",
+      "2017-04-10",
+      "gb"
+     ],
+     [
+      "90",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "1026010",
+      "2017-04-10",
+      "gb"
+     ],
+     [
+      "91",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "2667959",
+      "2017-04-11",
+      "global"
+     ],
+     [
+      "92",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "4378531",
+      "2017-04-11",
+      "global"
+     ],
+     [
+      "93",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "715428",
+      "2017-04-11",
+      "global"
+     ],
+     [
+      "94",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "1936050",
+      "2017-04-11",
+      "us"
+     ],
+     [
+      "95",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "802014",
+      "2017-04-11",
+      "us"
+     ],
+     [
+      "96",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "4572296",
+      "2017-04-11",
+      "us"
+     ],
+     [
+      "97",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "820818",
+      "2017-04-11",
+      "gb"
+     ],
+     [
+      "98",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "4663003",
+      "2017-04-11",
+      "gb"
+     ],
+     [
+      "99",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "2967947",
+      "2017-04-11",
+      "gb"
+     ],
+     [
+      "100",
+      "1",
+      "Despacito",
+      "Luis Fonsi",
+      "4693746",
+      "2017-04-12",
+      "global"
+     ],
+     [
+      "101",
+      "2",
+      "Shape of You",
+      "Ed Sheeran",
+      "2763718",
+      "2017-04-12",
+      "global"
+     ],
+     [
+      "102",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "254491",
+      "2017-04-12",
+      "global"
+     ],
+     [
+      "103",
+      "1",
+      "Shape of You",
+      "Ed Sheeran",
+      "768668",
+      "2017-04-12",
+      "us"
+     ],
+     [
+      "104",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "3527518",
+      "2017-04-12",
+      "us"
+     ],
+     [
+      "105",
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "4233889",
+      "2017-04-12",
+      "us"
+     ],
+     [
+      "106",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "4621807",
+      "2017-04-12",
+      "gb"
+     ],
+     [
+      "107",
+      "2",
+      "Despacito",
+      "Luis Fonsi",
+      "4708897",
+      "2017-04-12",
+      "gb"
+     ],
+     [
+      "108",
+      "3",
+      "Believer",
+      "Imagine Dragons",
+      "2176074",
+      "2017-04-12",
+      "gb"
+     ],
+     [
+      "109",
+      "1",
+      "Believer",
+      "Imagine Dragons",
+      "2893062",
+      "2017-04-13",
+      "global"
+     ],
+     [
+      "110",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "1818829",
+      "2017-04-13",
+      "global"
+     ],
+     [
+      "111",
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "3909744",
+      "2017-04-13",
+      "global"
+     ],
+     [
+      "112",
+      "1",
+      "Believer",
+      "Imagine Dragons",
+      "1523007",
+      "2017-04-13",
+      "us"
+     ],
+     [
+      "113",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2743180",
+      "2017-04-13",
+      "us"
+     ],
+     [
+      "114",
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "3544931",
+      "2017-04-13",
+      "us"
+     ],
+     [
+      "115",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2191029",
+      "2017-04-13",
+      "gb"
+     ],
+     [
+      "116",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "4163805",
+      "2017-04-13",
+      "gb"
+     ],
+     [
+      "117",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "2585892",
+      "2017-04-13",
+      "gb"
+     ],
+     [
+      "118",
+      "1",
+      "Bad and Boujee",
+      "Migos",
+      "252565",
+      "2017-04-14",
+      "global"
+     ],
+     [
+      "119",
+      "2",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "2480530",
+      "2017-04-14",
+      "global"
+     ],
+     [
+      "120",
+      "3",
+      "Shape of You",
+      "Ed Sheeran",
+      "4867694",
+      "2017-04-14",
+      "global"
+     ],
+     [
+      "121",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "3621333",
+      "2017-04-14",
+      "us"
+     ],
+     [
+      "122",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "3043943",
+      "2017-04-14",
+      "us"
+     ],
+     [
+      "123",
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "276553",
+      "2017-04-14",
+      "us"
+     ],
+     [
+      "124",
+      "1",
+      "HUMBLE.",
+      "Kendrick Lamar",
+      "212474",
+      "2017-04-14",
+      "gb"
+     ],
+     [
+      "125",
+      "2",
+      "Bad and Boujee",
+      "Migos",
+      "1619475",
+      "2017-04-14",
+      "gb"
+     ],
+     [
+      "126",
+      "3",
+      "Despacito",
+      "Luis Fonsi",
+      "4216437",
+      "2017-04-14",
+      "gb"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT us.trackname, COUNT(DISTINCT us.date) AS n_days\nFROM spotify_daily_rankings_2017_us us\nJOIN spotify_worldwide_daily_song_ranking w\n  ON w.date = us.date AND w.trackname = us.trackname AND w.position = 1 AND w.region = 'global'\nWHERE us.position = 1\nGROUP BY us.trackname\nORDER BY us.trackname;",
+  "url": "https://platform.stratascratch.com/coding/10173"
+ },
+ {
+  "n": 10041,
+  "difficulty": "Hard",
+  "companies": [
+   "Wine Magazine"
+  ],
+  "title": "Most Expensive and Cheapest Wine",
+  "prompt": "A wine belongs to the region in <code>region_1</code> and, when it is filled in, also to the region in <code>region_2</code>. For every region, find the variety of its <b>most expensive</b> wine and of its <b>cheapest</b> wine. Wines without a price are ignored. (No two wines of a region have the same price.)",
+  "cols": "region, most_expensive_variety, cheapest_variety",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "winemag_p1",
+    "columns": [
+     {
+      "name": "id",
+      "type": "INT"
+     },
+     {
+      "name": "country",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "region_1",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "region_2",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "variety",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "price",
+      "type": "INT"
+     },
+     {
+      "name": "points",
+      "type": "INT"
+     },
+     {
+      "name": "winery",
+      "type": "VARCHAR(40)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "US",
+      "Alexander Valley",
+      "Sonoma",
+      "Riesling",
+      "93",
+      "97",
+      "Blue Ridge"
+     ],
+     [
+      "2",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Merlot",
+      "65",
+      "90",
+      "Blue Ridge"
+     ],
+     [
+      "3",
+      "US",
+      "Napa Valley",
+      "Napa",
+      "Pinot Noir",
+      "109",
+      "82",
+      "Blue Ridge"
+     ],
+     [
+      "4",
+      "US",
+      "Napa Valley",
+      "Napa",
+      "Zinfandel",
+      "52",
+      "94",
+      "Rosewood"
+     ],
+     [
+      "5",
+      "US",
+      "Alexander Valley",
+      "Sonoma",
+      "Zinfandel",
+      "64",
+      "94",
+      "Stone Creek"
+     ],
+     [
+      "6",
+      "US",
+      "Paso Robles",
+      "Central Coast",
+      "Pinot Noir",
+      "19",
+      "94",
+      "Stone Creek"
+     ],
+     [
+      "7",
+      "US",
+      "Napa Valley",
+      "Napa",
+      "Pinot Noir",
+      "48",
+      "93",
+      "Oak Hill"
+     ],
+     [
+      "8",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Merlot",
+      "57",
+      "86",
+      "Stone Creek"
+     ],
+     [
+      "9",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Cabernet Sauvignon",
+      null,
+      "95",
+      "Stone Creek"
+     ],
+     [
+      "10",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Riesling",
+      "25",
+      "88",
+      "Blue Ridge"
+     ],
+     [
+      "11",
+      "US",
+      "Columbia Valley (WA)",
+      null,
+      "Riesling",
+      "16",
+      "92",
+      "Blue Ridge"
+     ],
+     [
+      "12",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Syrah",
+      "68",
+      "93",
+      "Rosewood"
+     ],
+     [
+      "13",
+      "US",
+      "Alexander Valley",
+      "Sonoma",
+      "Riesling",
+      "82",
+      "89",
+      "Rosewood"
+     ],
+     [
+      "14",
+      "US",
+      "Paso Robles",
+      "Central Coast",
+      "Cabernet Sauvignon",
+      "138",
+      "93",
+      "Blue Ridge"
+     ],
+     [
+      "15",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Chardonnay",
+      "73",
+      "93",
+      "Blue Ridge"
+     ],
+     [
+      "16",
+      "US",
+      "Napa Valley",
+      "Napa",
+      "Riesling",
+      "90",
+      "86",
+      "Stone Creek"
+     ],
+     [
+      "17",
+      "US",
+      "Columbia Valley (WA)",
+      null,
+      "Zinfandel",
+      "109",
+      "93",
+      "Oak Hill"
+     ],
+     [
+      "18",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Pinot Noir",
+      "42",
+      "85",
+      "Stone Creek"
+     ],
+     [
+      "19",
+      "US",
+      "Paso Robles",
+      "Central Coast",
+      "Cabernet Sauvignon",
+      "104",
+      "97",
+      "Rosewood"
+     ],
+     [
+      "20",
+      "US",
+      "Columbia Valley (WA)",
+      null,
+      "Zinfandel",
+      "129",
+      "96",
+      "Blue Ridge"
+     ],
+     [
+      "21",
+      "US",
+      "Willamette Valley",
+      null,
+      "Syrah",
+      "20",
+      "89",
+      "Stone Creek"
+     ],
+     [
+      "22",
+      "US",
+      "Napa Valley",
+      "Napa",
+      "Merlot",
+      "125",
+      "86",
+      "Stone Creek"
+     ],
+     [
+      "23",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Syrah",
+      "89",
+      "85",
+      "Stone Creek"
+     ],
+     [
+      "24",
+      "US",
+      "Alexander Valley",
+      "Sonoma",
+      "Riesling",
+      "19",
+      "91",
+      "Stone Creek"
+     ],
+     [
+      "25",
+      "US",
+      "Paso Robles",
+      "Central Coast",
+      "Chardonnay",
+      "80",
+      "96",
+      "Oak Hill"
+     ],
+     [
+      "26",
+      "US",
+      "Napa Valley",
+      "Napa",
+      "Pinot Noir",
+      "29",
+      "83",
+      "Stone Creek"
+     ],
+     [
+      "27",
+      "US",
+      "Columbia Valley (WA)",
+      null,
+      "Chardonnay",
+      "34",
+      "88",
+      "Blue Ridge"
+     ],
+     [
+      "28",
+      "US",
+      "Paso Robles",
+      "Central Coast",
+      "Merlot",
+      "17",
+      "84",
+      "Blue Ridge"
+     ],
+     [
+      "29",
+      "US",
+      "Alexander Valley",
+      "Sonoma",
+      "Pinot Noir",
+      "95",
+      "87",
+      "Rosewood"
+     ],
+     [
+      "30",
+      "US",
+      "Paso Robles",
+      "Central Coast",
+      "Chardonnay",
+      "66",
+      "87",
+      "Oak Hill"
+     ],
+     [
+      "31",
+      "US",
+      "Alexander Valley",
+      "Sonoma",
+      "Cabernet Sauvignon",
+      "127",
+      "86",
+      "Rosewood"
+     ],
+     [
+      "32",
+      "US",
+      "Napa Valley",
+      "Napa",
+      "Merlot",
+      "98",
+      "94",
+      "Oak Hill"
+     ],
+     [
+      "33",
+      "US",
+      "Sonoma Coast",
+      "Sonoma",
+      "Zinfandel",
+      "51",
+      "82",
+      "Rosewood"
+     ],
+     [
+      "34",
+      "US",
+      "Columbia Valley (WA)",
+      null,
+      "Merlot",
+      "43",
+      "95",
+      "Oak Hill"
+     ],
+     [
+      "35",
+      "US",
+      null,
+      null,
+      "Merlot",
+      "15",
+      "85",
+      "Nowhere Cellars"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH r AS (\n  SELECT region_1 AS region, variety, price FROM winemag_p1 WHERE region_1 IS NOT NULL AND price IS NOT NULL\n  UNION ALL\n  SELECT region_2, variety, price FROM winemag_p1 WHERE region_2 IS NOT NULL AND price IS NOT NULL\n), k AS (\n  SELECT region, variety,\n         ROW_NUMBER() OVER (PARTITION BY region ORDER BY price DESC) AS hi,\n         ROW_NUMBER() OVER (PARTITION BY region ORDER BY price)      AS lo\n  FROM r\n)\nSELECT region,\n       MAX(CASE WHEN hi = 1 THEN variety END) AS most_expensive_variety,\n       MAX(CASE WHEN lo = 1 THEN variety END) AS cheapest_variety\nFROM k\nGROUP BY region;",
+  "url": "https://platform.stratascratch.com/coding/10041"
+ },
+ {
+  "n": 10313,
+  "difficulty": "Hard",
+  "companies": [
+   "Uber"
+  ],
+  "title": "Naive Forecasting",
+  "prompt": "Work out \"distance per dollar\" for each month: total <code>distance_to_travel</code> divided by total <code>monetary_cost</code> of all requests that month (every status counts). A naive forecast predicts each month's value with the previous month's value. Return the forecast's root mean squared error over the months that have a forecast: the square root of the average of (actual - forecast)<sup>2</sup>, rounded to 2 decimals.",
+  "cols": "rmse",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "uber_request_logs",
+    "columns": [
+     {
+      "name": "request_id",
+      "type": "INT"
+     },
+     {
+      "name": "request_date",
+      "type": "DATE"
+     },
+     {
+      "name": "request_status",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "distance_to_travel",
+      "type": "DECIMAL(8,2)"
+     },
+     {
+      "name": "monetary_cost",
+      "type": "DECIMAL(8,2)"
+     },
+     {
+      "name": "driver_to_client_distance",
+      "type": "DECIMAL(8,2)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "2020-01-03",
+      "success",
+      "19.31",
+      "20.31",
+      "4.19"
+     ],
+     [
+      "2",
+      "2020-01-08",
+      "fail",
+      "26.66",
+      "34.63",
+      "2.29"
+     ],
+     [
+      "3",
+      "2020-01-11",
+      "cancel",
+      "18.27",
+      "19.93",
+      "2.86"
+     ],
+     [
+      "4",
+      "2020-01-12",
+      "success",
+      "38.49",
+      "62.87",
+      "5.25"
+     ],
+     [
+      "5",
+      "2020-01-19",
+      "success",
+      "11.69",
+      "24.36",
+      "3.01"
+     ],
+     [
+      "6",
+      "2020-01-25",
+      "success",
+      "14.45",
+      "16.18",
+      "3.71"
+     ],
+     [
+      "7",
+      "2020-01-28",
+      "cancel",
+      "16.36",
+      "48.75",
+      "2.11"
+     ],
+     [
+      "8",
+      "2020-02-01",
+      "success",
+      "28.26",
+      "81.05",
+      "1.66"
+     ],
+     [
+      "9",
+      "2020-02-06",
+      "fail",
+      "22.14",
+      "52.59",
+      "1.6"
+     ],
+     [
+      "10",
+      "2020-02-13",
+      "cancel",
+      "6.64",
+      "5.47",
+      "0.55"
+     ],
+     [
+      "11",
+      "2020-02-24",
+      "cancel",
+      "28.56",
+      "49.17",
+      "1.02"
+     ],
+     [
+      "12",
+      "2020-03-02",
+      "fail",
+      "4.05",
+      "5.82",
+      "4.06"
+     ],
+     [
+      "13",
+      "2020-03-08",
+      "success",
+      "27.25",
+      "30.11",
+      "3.3"
+     ],
+     [
+      "14",
+      "2020-03-09",
+      "success",
+      "25.71",
+      "53.2",
+      "0.83"
+     ],
+     [
+      "15",
+      "2020-03-10",
+      "fail",
+      "22.95",
+      "31.9",
+      "3.02"
+     ],
+     [
+      "16",
+      "2020-03-13",
+      "success",
+      "12.56",
+      "36.09",
+      "4.34"
+     ],
+     [
+      "17",
+      "2020-03-13",
+      "success",
+      "32.63",
+      "31.12",
+      "3.92"
+     ],
+     [
+      "18",
+      "2020-03-16",
+      "success",
+      "32.11",
+      "102.57",
+      "4.06"
+     ],
+     [
+      "19",
+      "2020-04-04",
+      "success",
+      "37.97",
+      "113.64",
+      "5.91"
+     ],
+     [
+      "20",
+      "2020-04-06",
+      "fail",
+      "19.61",
+      "45.1",
+      "2.91"
+     ],
+     [
+      "21",
+      "2020-04-13",
+      "cancel",
+      "7.12",
+      "8.13",
+      "1.74"
+     ],
+     [
+      "22",
+      "2020-04-22",
+      "fail",
+      "12.11",
+      "18.57",
+      "3.47"
+     ],
+     [
+      "23",
+      "2020-05-07",
+      "success",
+      "37.51",
+      "94.54",
+      "1.02"
+     ],
+     [
+      "24",
+      "2020-05-22",
+      "cancel",
+      "6.75",
+      "13.12",
+      "5.09"
+     ],
+     [
+      "25",
+      "2020-05-27",
+      "success",
+      "32.89",
+      "75.83",
+      "0.28"
+     ],
+     [
+      "26",
+      "2020-05-28",
+      "success",
+      "5.82",
+      "15.78",
+      "3.69"
+     ],
+     [
+      "27",
+      "2020-06-06",
+      "success",
+      "33.92",
+      "29.05",
+      "4.86"
+     ],
+     [
+      "28",
+      "2020-06-07",
+      "cancel",
+      "9.08",
+      "7.64",
+      "3.78"
+     ],
+     [
+      "29",
+      "2020-06-09",
+      "success",
+      "39.81",
+      "63.97",
+      "3.89"
+     ],
+     [
+      "30",
+      "2020-06-20",
+      "cancel",
+      "19.36",
+      "28.29",
+      "0.89"
+     ],
+     [
+      "31",
+      "2020-07-06",
+      "success",
+      "8.03",
+      "13.95",
+      "0.11"
+     ],
+     [
+      "32",
+      "2020-07-08",
+      "success",
+      "27.94",
+      "60.19",
+      "5.64"
+     ],
+     [
+      "33",
+      "2020-07-14",
+      "success",
+      "20.9",
+      "30.59",
+      "0.68"
+     ],
+     [
+      "34",
+      "2020-07-18",
+      "success",
+      "10.31",
+      "28.21",
+      "5.1"
+     ],
+     [
+      "35",
+      "2020-07-19",
+      "success",
+      "25.66",
+      "23.82",
+      "4.74"
+     ],
+     [
+      "36",
+      "2020-07-27",
+      "success",
+      "38.43",
+      "99.87",
+      "3.88"
+     ],
+     [
+      "37",
+      "2020-07-28",
+      "fail",
+      "5.05",
+      "7.66",
+      "1.5"
+     ],
+     [
+      "38",
+      "2020-08-02",
+      "cancel",
+      "38.55",
+      "121.69",
+      "1.53"
+     ],
+     [
+      "39",
+      "2020-08-10",
+      "success",
+      "25.8",
+      "81.29",
+      "0.15"
+     ],
+     [
+      "40",
+      "2020-08-16",
+      "success",
+      "21.82",
+      "45.46",
+      "0.44"
+     ],
+     [
+      "41",
+      "2020-08-16",
+      "success",
+      "24.45",
+      "55.26",
+      "4.65"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH m AS (\n  SELECT DATE_FORMAT(request_date, '%Y-%m') AS ym, SUM(distance_to_travel) / SUM(monetary_cost) AS dpd\n  FROM uber_request_logs\n  GROUP BY ym\n), f AS (\n  SELECT dpd, LAG(dpd) OVER (ORDER BY ym) AS forecast FROM m\n)\nSELECT ROUND(SQRT(AVG(POW(dpd - forecast, 2))), 2) AS rmse\nFROM f\nWHERE forecast IS NOT NULL;",
+  "url": "https://platform.stratascratch.com/coding/10313"
+ },
+ {
+  "n": 10314,
+  "difficulty": "Hard",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Revenue Over Time",
+  "prompt": "Work out the revenue of each month (sum of <code>purchase_amt</code>, leaving out returns, which have a negative amount). Then, for each month, the <b>3-month rolling average</b>: the average revenue of that month and the two months before it (fewer for the first two months). Round to 2 decimals and show the month as <code>'YYYY-MM'</code>.",
+  "cols": "month, avg_revenue",
+  "ordered": "Sort by <code>month</code>.",
+  "tables": [
+   {
+    "name": "amazon_purchases",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "created_at",
+      "type": "DATE"
+     },
+     {
+      "name": "purchase_amt",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "102",
+      "2020-01-03",
+      "345"
+     ],
+     [
+      "118",
+      "2020-01-03",
+      "301"
+     ],
+     [
+      "103",
+      "2020-01-08",
+      "486"
+     ],
+     [
+      "121",
+      "2020-01-19",
+      "534"
+     ],
+     [
+      "122",
+      "2020-01-20",
+      "112"
+     ],
+     [
+      "110",
+      "2020-01-21",
+      "-238"
+     ],
+     [
+      "109",
+      "2020-01-25",
+      "566"
+     ],
+     [
+      "113",
+      "2020-02-05",
+      "416"
+     ],
+     [
+      "106",
+      "2020-02-08",
+      "-266"
+     ],
+     [
+      "117",
+      "2020-02-10",
+      "135"
+     ],
+     [
+      "111",
+      "2020-02-23",
+      "598"
+     ],
+     [
+      "128",
+      "2020-03-08",
+      "498"
+     ],
+     [
+      "125",
+      "2020-03-10",
+      "-106"
+     ],
+     [
+      "128",
+      "2020-03-24",
+      "535"
+     ],
+     [
+      "107",
+      "2020-03-26",
+      "275"
+     ],
+     [
+      "128",
+      "2020-04-08",
+      "95"
+     ],
+     [
+      "112",
+      "2020-04-16",
+      "524"
+     ],
+     [
+      "104",
+      "2020-04-17",
+      "-84"
+     ],
+     [
+      "129",
+      "2020-04-22",
+      "427"
+     ],
+     [
+      "111",
+      "2020-04-26",
+      "308"
+     ],
+     [
+      "128",
+      "2020-04-28",
+      "69"
+     ],
+     [
+      "108",
+      "2020-05-06",
+      "-100"
+     ],
+     [
+      "116",
+      "2020-05-07",
+      "102"
+     ],
+     [
+      "127",
+      "2020-05-13",
+      "420"
+     ],
+     [
+      "109",
+      "2020-05-25",
+      "74"
+     ],
+     [
+      "109",
+      "2020-06-09",
+      "448"
+     ],
+     [
+      "119",
+      "2020-06-10",
+      "228"
+     ],
+     [
+      "123",
+      "2020-06-10",
+      "195"
+     ],
+     [
+      "120",
+      "2020-06-12",
+      "66"
+     ],
+     [
+      "110",
+      "2020-06-13",
+      "-204"
+     ],
+     [
+      "109",
+      "2020-07-02",
+      "116"
+     ],
+     [
+      "111",
+      "2020-07-05",
+      "197"
+     ],
+     [
+      "110",
+      "2020-07-13",
+      "505"
+     ],
+     [
+      "110",
+      "2020-07-16",
+      "569"
+     ],
+     [
+      "118",
+      "2020-07-23",
+      "-195"
+     ],
+     [
+      "113",
+      "2020-08-12",
+      "340"
+     ],
+     [
+      "119",
+      "2020-08-13",
+      "140"
+     ],
+     [
+      "100",
+      "2020-08-18",
+      "134"
+     ],
+     [
+      "128",
+      "2020-08-19",
+      "225"
+     ],
+     [
+      "103",
+      "2020-08-21",
+      "-136"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH m AS (\n  SELECT DATE_FORMAT(created_at, '%Y-%m') AS ym, SUM(purchase_amt) AS revenue\n  FROM amazon_purchases\n  WHERE purchase_amt >= 0\n  GROUP BY ym\n)\nSELECT ym AS month,\n       ROUND(AVG(revenue) OVER (ORDER BY ym ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS avg_revenue\nFROM m\nORDER BY ym;",
+  "url": "https://platform.stratascratch.com/coding/10314"
+ }
+]

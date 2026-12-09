@@ -1,0 +1,5444 @@
+[
+ {
+  "n": 1,
+  "difficulty": "Medium",
+  "companies": [
+   "Uber"
+  ],
+  "title": "User's Third Transaction",
+  "prompt": "Return each user's <b>third</b> transaction (by <code>transaction_date</code>). Users with fewer than three transactions are left out.",
+  "cols": "user_id, spend, transaction_date",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "transactions",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "spend",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "transaction_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "111",
+      "75.74",
+      "2022-01-18 14:45:00"
+     ],
+     [
+      "162",
+      "31.96",
+      "2022-01-02 19:30:00"
+     ],
+     [
+      "145",
+      "37.15",
+      "2022-01-22 15:45:00"
+     ],
+     [
+      "145",
+      "9.44",
+      "2022-01-06 08:00:00"
+     ],
+     [
+      "171",
+      "80.54",
+      "2022-01-08 14:30:00"
+     ],
+     [
+      "171",
+      "68.65",
+      "2022-01-05 16:00:00"
+     ],
+     [
+      "162",
+      "74.63",
+      "2022-01-19 19:45:00"
+     ],
+     [
+      "150",
+      "55.13",
+      "2022-01-04 18:15:00"
+     ],
+     [
+      "111",
+      "99.48",
+      "2022-01-16 20:15:00"
+     ],
+     [
+      "145",
+      "104.54",
+      "2022-01-13 14:00:00"
+     ],
+     [
+      "162",
+      "46.2",
+      "2022-01-18 15:45:00"
+     ],
+     [
+      "162",
+      "125.36",
+      "2022-01-13 18:15:00"
+     ],
+     [
+      "150",
+      "143.08",
+      "2022-01-12 08:45:00"
+     ],
+     [
+      "162",
+      "112.76",
+      "2022-01-04 19:45:00"
+     ],
+     [
+      "121",
+      "43.62",
+      "2022-01-08 20:15:00"
+     ],
+     [
+      "111",
+      "22.1",
+      "2022-01-08 20:45:00"
+     ],
+     [
+      "171",
+      "58.23",
+      "2022-01-03 19:30:00"
+     ],
+     [
+      "111",
+      "87.53",
+      "2022-01-03 20:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH t AS (\n  SELECT user_id, spend, transaction_date,\n         ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY transaction_date) AS n\n  FROM transactions\n)\nSELECT user_id, spend, transaction_date FROM t WHERE n = 3;",
+  "url": "https://datalemur.com/questions/sql-third-transaction"
+ },
+ {
+  "n": 2,
+  "difficulty": "Medium",
+  "companies": [
+   "Snapchat"
+  ],
+  "title": "Sending vs. Opening Snaps",
+  "prompt": "For each age group, split the time spent on <b>sending</b> and <b>opening</b> snaps into percentages of the two together: send time / (send + open time) and open time / (send + open time), times 100, rounded to 2 decimals. Chat time is not part of it; an age group with no send or open activity is left out.",
+  "cols": "age_bucket, send_perc, open_perc",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "activities",
+    "columns": [
+     {
+      "name": "activity_id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "activity_type",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "time_spent",
+      "type": "DECIMAL(6,2)"
+     },
+     {
+      "name": "activity_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "1000",
+      "456",
+      "send",
+      "10.19",
+      "2022-06-30 12:00:00"
+     ],
+     [
+      "1001",
+      "456",
+      "open",
+      "3.77",
+      "2022-06-23 12:00:00"
+     ],
+     [
+      "1002",
+      "345",
+      "chat",
+      "4.98",
+      "2022-06-27 12:00:00"
+     ],
+     [
+      "1003",
+      "890",
+      "open",
+      "9.76",
+      "2022-06-28 12:00:00"
+     ],
+     [
+      "1004",
+      "789",
+      "send",
+      "5.33",
+      "2022-06-28 12:00:00"
+     ],
+     [
+      "1005",
+      "567",
+      "send",
+      "2.95",
+      "2022-06-23 12:00:00"
+     ],
+     [
+      "1006",
+      "456",
+      "chat",
+      "1.39",
+      "2022-06-30 12:00:00"
+     ],
+     [
+      "1007",
+      "567",
+      "send",
+      "1.26",
+      "2022-06-25 12:00:00"
+     ],
+     [
+      "1008",
+      "456",
+      "chat",
+      "2.74",
+      "2022-06-26 12:00:00"
+     ],
+     [
+      "1009",
+      "234",
+      "open",
+      "5.66",
+      "2022-06-28 12:00:00"
+     ],
+     [
+      "1010",
+      "234",
+      "send",
+      "6.11",
+      "2022-06-25 12:00:00"
+     ],
+     [
+      "1011",
+      "890",
+      "chat",
+      "9.69",
+      "2022-06-25 12:00:00"
+     ],
+     [
+      "1012",
+      "890",
+      "send",
+      "6.61",
+      "2022-06-28 12:00:00"
+     ],
+     [
+      "1013",
+      "789",
+      "open",
+      "6.52",
+      "2022-06-20 12:00:00"
+     ],
+     [
+      "1014",
+      "890",
+      "send",
+      "8.42",
+      "2022-06-22 12:00:00"
+     ],
+     [
+      "1015",
+      "789",
+      "send",
+      "11.44",
+      "2022-06-28 12:00:00"
+     ]
+    ]
+   },
+   {
+    "name": "age_breakdown",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "age_bucket",
+      "type": "VARCHAR(10)"
+     }
+    ],
+    "rows": [
+     [
+      "123",
+      "31-35"
+     ],
+     [
+      "456",
+      "26-30"
+     ],
+     [
+      "789",
+      "21-25"
+     ],
+     [
+      "234",
+      "26-30"
+     ],
+     [
+      "567",
+      "31-35"
+     ],
+     [
+      "890",
+      "21-25"
+     ],
+     [
+      "345",
+      "36-40"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT b.age_bucket,\n       ROUND(100.0 * SUM(CASE WHEN a.activity_type = 'send' THEN a.time_spent ELSE 0 END) / SUM(a.time_spent), 2) AS send_perc,\n       ROUND(100.0 * SUM(CASE WHEN a.activity_type = 'open' THEN a.time_spent ELSE 0 END) / SUM(a.time_spent), 2) AS open_perc\nFROM activities a\nJOIN age_breakdown b ON b.user_id = a.user_id\nWHERE a.activity_type IN ('send', 'open')\nGROUP BY b.age_bucket;",
+  "url": "https://datalemur.com/questions/time-spent-snaps"
+ },
+ {
+  "n": 3,
+  "difficulty": "Medium",
+  "companies": [
+   "Twitter"
+  ],
+  "title": "Tweets' Rolling Averages",
+  "prompt": "Each row is one user's tweet count for one day (every user has a row for every day in their range). For every row, compute the user's <b>3-day rolling average</b>: the average of that day and the user's two days before it (fewer at the start of a user's range), rounded to 2 decimals.",
+  "cols": "user_id, tweet_date, rolling_avg_3d",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "tweets",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "tweet_date",
+      "type": "DATETIME"
+     },
+     {
+      "name": "tweet_count",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "111",
+      "2022-06-01 00:00:00",
+      "1"
+     ],
+     [
+      "111",
+      "2022-06-02 00:00:00",
+      "4"
+     ],
+     [
+      "111",
+      "2022-06-03 00:00:00",
+      "4"
+     ],
+     [
+      "111",
+      "2022-06-04 00:00:00",
+      "1"
+     ],
+     [
+      "111",
+      "2022-06-05 00:00:00",
+      "2"
+     ],
+     [
+      "111",
+      "2022-06-06 00:00:00",
+      "4"
+     ],
+     [
+      "199",
+      "2022-06-03 00:00:00",
+      "3"
+     ],
+     [
+      "199",
+      "2022-06-04 00:00:00",
+      "5"
+     ],
+     [
+      "199",
+      "2022-06-05 00:00:00",
+      "4"
+     ],
+     [
+      "199",
+      "2022-06-06 00:00:00",
+      "0"
+     ],
+     [
+      "254",
+      "2022-06-02 00:00:00",
+      "4"
+     ],
+     [
+      "254",
+      "2022-06-03 00:00:00",
+      "0"
+     ],
+     [
+      "312",
+      "2022-06-01 00:00:00",
+      "6"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT user_id, tweet_date,\n       ROUND(AVG(tweet_count) OVER (PARTITION BY user_id ORDER BY tweet_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS rolling_avg_3d\nFROM tweets;",
+  "url": "https://datalemur.com/questions/rolling-average-tweets"
+ },
+ {
+  "n": 4,
+  "difficulty": "Medium",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Highest-Grossing Items",
+  "prompt": "For every category, find the <b>two products</b> with the highest total spend in <b>2022</b>, with that total.",
+  "cols": "category, product, total_spend",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "product_spend",
+    "columns": [
+     {
+      "name": "category",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "product",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "spend",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "transaction_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "electronics",
+      "vacuum",
+      "125",
+      "39.73",
+      "2022-08-21 12:00:00"
+     ],
+     [
+      "appliance",
+      "washing machine",
+      "127",
+      "82.69",
+      "2022-09-12 12:00:00"
+     ],
+     [
+      "appliance",
+      "microwave",
+      "167",
+      "41.45",
+      "2022-10-11 12:00:00"
+     ],
+     [
+      "electronics",
+      "vacuum",
+      "163",
+      "59.24",
+      "2022-11-07 12:00:00"
+     ],
+     [
+      "electronics",
+      "smart watch",
+      "149",
+      "99.63",
+      "2022-10-20 12:00:00"
+     ],
+     [
+      "kitchen",
+      "blender",
+      "178",
+      "22.83",
+      "2022-06-23 12:00:00"
+     ],
+     [
+      "kitchen",
+      "pan set",
+      "129",
+      "104.49",
+      "2022-04-15 12:00:00"
+     ],
+     [
+      "appliance",
+      "washing machine",
+      "155",
+      "252.82",
+      "2022-02-09 12:00:00"
+     ],
+     [
+      "appliance",
+      "microwave",
+      "169",
+      "169.32",
+      "2022-03-08 12:00:00"
+     ],
+     [
+      "kitchen",
+      "blender",
+      "135",
+      "115.98",
+      "2022-03-10 12:00:00"
+     ],
+     [
+      "kitchen",
+      "pan set",
+      "150",
+      "1999.99",
+      "2023-01-02 12:00:00"
+     ],
+     [
+      "appliance",
+      "toaster",
+      "130",
+      "2500.0",
+      "2021-12-26 12:00:00"
+     ],
+     [
+      "electronics",
+      "wireless headset",
+      "172",
+      "293.63",
+      "2022-11-21 12:00:00"
+     ],
+     [
+      "electronics",
+      "smart watch",
+      "155",
+      "71.03",
+      "2022-07-24 12:00:00"
+     ],
+     [
+      "kitchen",
+      "pan set",
+      "172",
+      "277.72",
+      "2022-10-22 12:00:00"
+     ],
+     [
+      "kitchen",
+      "pan set",
+      "156",
+      "113.11",
+      "2022-03-25 12:00:00"
+     ],
+     [
+      "kitchen",
+      "kettle",
+      "156",
+      "239.14",
+      "2022-06-01 12:00:00"
+     ],
+     [
+      "electronics",
+      "vacuum",
+      "155",
+      "173.26",
+      "2022-11-16 12:00:00"
+     ],
+     [
+      "appliance",
+      "refrigerator",
+      "139",
+      "42.48",
+      "2022-01-13 12:00:00"
+     ],
+     [
+      "appliance",
+      "toaster",
+      "172",
+      "144.24",
+      "2022-05-14 12:00:00"
+     ],
+     [
+      "appliance",
+      "refrigerator",
+      "158",
+      "46.47",
+      "2022-07-16 12:00:00"
+     ],
+     [
+      "electronics",
+      "smart watch",
+      "195",
+      "112.8",
+      "2022-09-07 12:00:00"
+     ],
+     [
+      "appliance",
+      "toaster",
+      "159",
+      "273.65",
+      "2022-09-07 12:00:00"
+     ],
+     [
+      "appliance",
+      "microwave",
+      "154",
+      "74.0",
+      "2022-05-10 12:00:00"
+     ],
+     [
+      "electronics",
+      "smart watch",
+      "161",
+      "45.8",
+      "2022-01-23 12:00:00"
+     ],
+     [
+      "electronics",
+      "vacuum",
+      "140",
+      "86.13",
+      "2022-05-27 12:00:00"
+     ],
+     [
+      "appliance",
+      "toaster",
+      "155",
+      "42.25",
+      "2022-09-27 12:00:00"
+     ],
+     [
+      "appliance",
+      "washing machine",
+      "147",
+      "302.6",
+      "2022-01-27 12:00:00"
+     ],
+     [
+      "appliance",
+      "toaster",
+      "158",
+      "17.2",
+      "2022-05-19 12:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH t AS (\n  SELECT category, product, SUM(spend) AS total_spend,\n         RANK() OVER (PARTITION BY category ORDER BY SUM(spend) DESC) AS rnk\n  FROM product_spend\n  WHERE YEAR(transaction_date) = 2022\n  GROUP BY category, product\n)\nSELECT category, product, total_spend FROM t WHERE rnk <= 2;",
+  "url": "https://datalemur.com/questions/sql-highest-grossing"
+ },
+ {
+  "n": 5,
+  "difficulty": "Medium",
+  "companies": [
+   "Spotify"
+  ],
+  "title": "Top 5 Artists",
+  "prompt": "Count, for each artist, how many times their songs appear in the <b>top 10</b> (<code>rank</code> 1 to 10) of <code>global_song_rank</code>. Rank the artists by that count, highest first; equal counts share a rank and the next rank follows without a gap (1, 2, 2, 3 ...). Return the artists ranked 1 to 5.",
+  "cols": "artist_name, artist_rank",
+  "ordered": "Sort by <code>artist_rank</code>, then <code>artist_name</code>.",
+  "tables": [
+   {
+    "name": "artists",
+    "columns": [
+     {
+      "name": "artist_id",
+      "type": "INT"
+     },
+     {
+      "name": "artist_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "label_owner",
+      "type": "VARCHAR(40)"
+     }
+    ],
+    "rows": [
+     [
+      "101",
+      "Ed Sheeran",
+      "Warner Music Group"
+     ],
+     [
+      "120",
+      "Drake",
+      "Warner Music Group"
+     ],
+     [
+      "125",
+      "Bad Bunny",
+      "Rimas Entertainment"
+     ],
+     [
+      "130",
+      "Adele",
+      "Sony Music"
+     ],
+     [
+      "135",
+      "Taylor Swift",
+      "Universal Music"
+     ],
+     [
+      "140",
+      "The Weeknd",
+      "Universal Music"
+     ],
+     [
+      "145",
+      "Dua Lipa",
+      "Warner Music Group"
+     ],
+     [
+      "150",
+      "SZA",
+      "Sony Music"
+     ]
+    ]
+   },
+   {
+    "name": "songs",
+    "columns": [
+     {
+      "name": "song_id",
+      "type": "INT"
+     },
+     {
+      "name": "artist_id",
+      "type": "INT"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(40)"
+     }
+    ],
+    "rows": [
+     [
+      "55511",
+      "101",
+      "Perfect"
+     ],
+     [
+      "45202",
+      "101",
+      "Shape of You"
+     ],
+     [
+      "22222",
+      "120",
+      "One Dance"
+     ],
+     [
+      "19960",
+      "120",
+      "Hotline Bling"
+     ],
+     [
+      "33301",
+      "125",
+      "Titi Me Pregunto"
+     ],
+     [
+      "33302",
+      "130",
+      "Hello"
+     ],
+     [
+      "33303",
+      "135",
+      "Anti-Hero"
+     ],
+     [
+      "33304",
+      "135",
+      "Cruel Summer"
+     ],
+     [
+      "33305",
+      "140",
+      "Blinding Lights"
+     ],
+     [
+      "33306",
+      "145",
+      "Levitating"
+     ],
+     [
+      "33307",
+      "150",
+      "Kill Bill"
+     ]
+    ]
+   },
+   {
+    "name": "global_song_rank",
+    "columns": [
+     {
+      "name": "day",
+      "type": "INT"
+     },
+     {
+      "name": "song_id",
+      "type": "INT"
+     },
+     {
+      "name": "rank",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "13",
+      "33302",
+      "4"
+     ],
+     [
+      "7",
+      "22222",
+      "4"
+     ],
+     [
+      "12",
+      "19960",
+      "3"
+     ],
+     [
+      "29",
+      "33301",
+      "3"
+     ],
+     [
+      "48",
+      "45202",
+      "8"
+     ],
+     [
+      "1",
+      "33305",
+      "44"
+     ],
+     [
+      "25",
+      "19960",
+      "82"
+     ],
+     [
+      "20",
+      "33306",
+      "105"
+     ],
+     [
+      "24",
+      "33303",
+      "146"
+     ],
+     [
+      "45",
+      "45202",
+      "343"
+     ],
+     [
+      "38",
+      "33305",
+      "6"
+     ],
+     [
+      "35",
+      "22222",
+      "1"
+     ],
+     [
+      "5",
+      "33304",
+      "165"
+     ],
+     [
+      "14",
+      "33301",
+      "171"
+     ],
+     [
+      "16",
+      "22222",
+      "154"
+     ],
+     [
+      "24",
+      "55511",
+      "205"
+     ],
+     [
+      "22",
+      "33304",
+      "319"
+     ],
+     [
+      "46",
+      "33307",
+      "40"
+     ],
+     [
+      "37",
+      "22222",
+      "219"
+     ],
+     [
+      "2",
+      "33303",
+      "85"
+     ],
+     [
+      "8",
+      "55511",
+      "137"
+     ],
+     [
+      "23",
+      "45202",
+      "4"
+     ],
+     [
+      "11",
+      "55511",
+      "8"
+     ],
+     [
+      "1",
+      "33301",
+      "159"
+     ],
+     [
+      "42",
+      "45202",
+      "37"
+     ],
+     [
+      "31",
+      "33306",
+      "257"
+     ],
+     [
+      "23",
+      "33306",
+      "6"
+     ],
+     [
+      "50",
+      "19960",
+      "47"
+     ],
+     [
+      "40",
+      "45202",
+      "9"
+     ],
+     [
+      "39",
+      "33305",
+      "169"
+     ],
+     [
+      "9",
+      "33301",
+      "3"
+     ],
+     [
+      "41",
+      "33302",
+      "111"
+     ],
+     [
+      "44",
+      "33302",
+      "364"
+     ],
+     [
+      "20",
+      "33303",
+      "3"
+     ],
+     [
+      "31",
+      "33307",
+      "101"
+     ],
+     [
+      "25",
+      "33303",
+      "7"
+     ],
+     [
+      "35",
+      "33302",
+      "3"
+     ],
+     [
+      "17",
+      "45202",
+      "1"
+     ],
+     [
+      "40",
+      "33301",
+      "4"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH c AS (\n  SELECT a.artist_name, COUNT(*) AS appearances,\n         DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) AS artist_rank\n  FROM global_song_rank g\n  JOIN songs s   ON s.song_id = g.song_id\n  JOIN artists a ON a.artist_id = s.artist_id\n  WHERE g.`rank` <= 10\n  GROUP BY a.artist_name\n)\nSELECT artist_name, artist_rank FROM c WHERE artist_rank <= 5\nORDER BY artist_rank, artist_name;",
+  "url": "https://datalemur.com/questions/top-fans-rank"
+ },
+ {
+  "n": 6,
+  "difficulty": "Medium",
+  "companies": [
+   "TikTok"
+  ],
+  "title": "Signup Activation Rate",
+  "prompt": "A signup (a row in <code>emails</code>) is <b>activated</b> when at least one of its texts says <code>'Confirmed'</code>. What share of the signups in <code>emails</code> are activated? Texts for emails that are not in <code>emails</code> do not count. Round to 2 decimals (a number between 0 and 1).",
+  "cols": "confirm_rate",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "emails",
+    "columns": [
+     {
+      "name": "email_id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "signup_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "125",
+      "7771",
+      "2022-06-14 00:00:00"
+     ],
+     [
+      "236",
+      "6950",
+      "2022-07-01 00:00:00"
+     ],
+     [
+      "433",
+      "1052",
+      "2022-07-09 00:00:00"
+     ],
+     [
+      "450",
+      "8784",
+      "2022-07-12 00:00:00"
+     ],
+     [
+      "555",
+      "8411",
+      "2022-07-15 00:00:00"
+     ],
+     [
+      "612",
+      "3421",
+      "2022-07-20 00:00:00"
+     ],
+     [
+      "700",
+      "4410",
+      "2022-07-21 00:00:00"
+     ],
+     [
+      "742",
+      "6633",
+      "2022-07-25 00:00:00"
+     ]
+    ]
+   },
+   {
+    "name": "texts",
+    "columns": [
+     {
+      "name": "text_id",
+      "type": "INT"
+     },
+     {
+      "name": "email_id",
+      "type": "INT"
+     },
+     {
+      "name": "signup_action",
+      "type": "VARCHAR(20)"
+     }
+    ],
+    "rows": [
+     [
+      "6878",
+      "125",
+      "Confirmed"
+     ],
+     [
+      "6920",
+      "236",
+      "Not Confirmed"
+     ],
+     [
+      "6994",
+      "236",
+      "Confirmed"
+     ],
+     [
+      "7001",
+      "450",
+      "Not Confirmed"
+     ],
+     [
+      "7002",
+      "450",
+      "Not Confirmed"
+     ],
+     [
+      "7100",
+      "555",
+      "Confirmed"
+     ],
+     [
+      "7101",
+      "555",
+      "Confirmed"
+     ],
+     [
+      "7200",
+      "612",
+      "Not Confirmed"
+     ],
+     [
+      "7300",
+      "999",
+      "Confirmed"
+     ],
+     [
+      "7301",
+      "998",
+      "Confirmed"
+     ],
+     [
+      "7400",
+      "742",
+      "Confirmed"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT ROUND(COUNT(DISTINCT t.email_id) / (SELECT COUNT(*) FROM emails), 2) AS confirm_rate\nFROM emails e\nJOIN texts t ON t.email_id = e.email_id AND t.signup_action = 'Confirmed';",
+  "url": "https://datalemur.com/questions/signup-confirmation-rate"
+ },
+ {
+  "n": 7,
+  "difficulty": "Medium",
+  "companies": [
+   "Microsoft"
+  ],
+  "title": "Supercloud Customer",
+  "prompt": "A <b>supercloud</b> customer has bought at least one product from <b>every</b> product category in <code>products</code>. Return their ids.",
+  "cols": "customer_id",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "customer_contracts",
+    "columns": [
+     {
+      "name": "customer_id",
+      "type": "INT"
+     },
+     {
+      "name": "product_id",
+      "type": "INT"
+     },
+     {
+      "name": "amount",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "1000"
+     ],
+     [
+      "1",
+      "3",
+      "2000"
+     ],
+     [
+      "1",
+      "6",
+      "1500"
+     ],
+     [
+      "1",
+      "8",
+      "900"
+     ],
+     [
+      "2",
+      "2",
+      "3000"
+     ],
+     [
+      "2",
+      "6",
+      "2000"
+     ],
+     [
+      "2",
+      "4",
+      "500"
+     ],
+     [
+      "3",
+      "1",
+      "100"
+     ],
+     [
+      "3",
+      "2",
+      "200"
+     ],
+     [
+      "3",
+      "4",
+      "300"
+     ],
+     [
+      "3",
+      "7",
+      "400"
+     ],
+     [
+      "3",
+      "8",
+      "50"
+     ],
+     [
+      "3",
+      "8",
+      "60"
+     ],
+     [
+      "4",
+      "8",
+      "5000"
+     ],
+     [
+      "4",
+      "8",
+      "4000"
+     ],
+     [
+      "4",
+      "6",
+      "100"
+     ],
+     [
+      "4",
+      "5",
+      "100"
+     ],
+     [
+      "5",
+      "1",
+      "10"
+     ],
+     [
+      "5",
+      "5",
+      "10"
+     ],
+     [
+      "5",
+      "7",
+      "10"
+     ],
+     [
+      "5",
+      "8",
+      "10"
+     ]
+    ]
+   },
+   {
+    "name": "products",
+    "columns": [
+     {
+      "name": "product_id",
+      "type": "INT"
+     },
+     {
+      "name": "product_category",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "product_name",
+      "type": "VARCHAR(40)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "Analytics",
+      "Azure Databricks"
+     ],
+     [
+      "2",
+      "Analytics",
+      "Azure Stream Analytics"
+     ],
+     [
+      "3",
+      "Containers",
+      "Azure Container Apps"
+     ],
+     [
+      "4",
+      "Containers",
+      "Azure Kubernetes Service"
+     ],
+     [
+      "5",
+      "Containers",
+      "Azure Service Fabric"
+     ],
+     [
+      "6",
+      "Compute",
+      "Virtual Machines"
+     ],
+     [
+      "7",
+      "Compute",
+      "Azure Functions"
+     ],
+     [
+      "8",
+      "Storage",
+      "Blob Storage"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT c.customer_id\nFROM customer_contracts c\nJOIN products p ON p.product_id = c.product_id\nGROUP BY c.customer_id\nHAVING COUNT(DISTINCT p.product_category) = (SELECT COUNT(DISTINCT product_category) FROM products);",
+  "url": "https://datalemur.com/questions/supercloud-customer"
+ },
+ {
+  "n": 8,
+  "difficulty": "Medium",
+  "companies": [
+   "Google"
+  ],
+  "title": "Odd and Even Measurements",
+  "prompt": "Within each day, number the measurements by time: 1st, 2nd, 3rd ... For each day, add up the values of the odd-numbered measurements (1st, 3rd, 5th ...) and of the even-numbered ones (2nd, 4th ...), in two columns (0 when there are none).",
+  "cols": "measurement_day, odd_sum, even_sum",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "measurements",
+    "columns": [
+     {
+      "name": "measurement_id",
+      "type": "INT"
+     },
+     {
+      "name": "measurement_value",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "measurement_time",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "167441",
+      "1236.91",
+      "2022-07-12 17:45:00"
+     ],
+     [
+      "203049",
+      "1317.19",
+      "2022-07-10 17:15:00"
+     ],
+     [
+      "176752",
+      "1630.96",
+      "2022-07-13 22:45:00"
+     ],
+     [
+      "185852",
+      "1021.21",
+      "2022-07-10 13:15:00"
+     ],
+     [
+      "147691",
+      "1531.32",
+      "2022-07-11 18:45:00"
+     ],
+     [
+      "150748",
+      "1075.41",
+      "2022-07-12 14:00:00"
+     ],
+     [
+      "208815",
+      "1062.7",
+      "2022-07-11 12:00:00"
+     ],
+     [
+      "142794",
+      "1464.07",
+      "2022-07-12 07:00:00"
+     ],
+     [
+      "199705",
+      "1493.37",
+      "2022-07-10 08:00:00"
+     ],
+     [
+      "220463",
+      "1694.12",
+      "2022-07-12 12:00:00"
+     ],
+     [
+      "171128",
+      "1095.79",
+      "2022-07-10 09:45:00"
+     ],
+     [
+      "222031",
+      "1270.46",
+      "2022-07-12 13:15:00"
+     ],
+     [
+      "176796",
+      "1146.58",
+      "2022-07-10 12:45:00"
+     ],
+     [
+      "214398",
+      "1060.24",
+      "2022-07-12 19:45:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH m AS (\n  SELECT DATE(measurement_time) AS measurement_day, measurement_value,\n         ROW_NUMBER() OVER (PARTITION BY DATE(measurement_time) ORDER BY measurement_time) AS n\n  FROM measurements\n)\nSELECT measurement_day,\n       SUM(CASE WHEN n % 2 = 1 THEN measurement_value ELSE 0 END) AS odd_sum,\n       SUM(CASE WHEN n % 2 = 0 THEN measurement_value ELSE 0 END) AS even_sum\nFROM m\nGROUP BY measurement_day;",
+  "url": "https://datalemur.com/questions/odd-even-measurements"
+ },
+ {
+  "n": 9,
+  "difficulty": "Medium",
+  "companies": [
+   "Walmart"
+  ],
+  "title": "Histogram of Users and Purchases",
+  "prompt": "For every user, take their <b>most recent</b> transaction date and count the products they bought on it.",
+  "cols": "transaction_date, user_id, purchase_count",
+  "ordered": "Sort by <code>transaction_date</code>, then <code>user_id</code>.",
+  "tables": [
+   {
+    "name": "user_transactions",
+    "columns": [
+     {
+      "name": "product_id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "spend",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "transaction_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "7285",
+      "123",
+      "237.93",
+      "2022-07-11 12:00:00"
+     ],
+     [
+      "7910",
+      "159",
+      "267.42",
+      "2022-07-08 12:00:00"
+     ],
+     [
+      "5370",
+      "159",
+      "273.86",
+      "2022-07-08 12:00:00"
+     ],
+     [
+      "1841",
+      "123",
+      "37.73",
+      "2022-07-03 12:00:00"
+     ],
+     [
+      "2368",
+      "194",
+      "44.29",
+      "2022-07-11 12:00:00"
+     ],
+     [
+      "7923",
+      "123",
+      "51.36",
+      "2022-07-02 12:00:00"
+     ],
+     [
+      "9056",
+      "170",
+      "46.05",
+      "2022-07-07 12:00:00"
+     ],
+     [
+      "4238",
+      "182",
+      "269.11",
+      "2022-07-14 12:00:00"
+     ],
+     [
+      "7496",
+      "159",
+      "87.95",
+      "2022-07-08 12:00:00"
+     ],
+     [
+      "1897",
+      "170",
+      "269.26",
+      "2022-07-07 12:00:00"
+     ],
+     [
+      "1086",
+      "170",
+      "264.42",
+      "2022-07-07 12:00:00"
+     ],
+     [
+      "6543",
+      "115",
+      "153.32",
+      "2022-07-12 12:00:00"
+     ],
+     [
+      "2037",
+      "123",
+      "233.39",
+      "2022-07-11 12:00:00"
+     ],
+     [
+      "8405",
+      "123",
+      "285.63",
+      "2022-07-02 12:00:00"
+     ],
+     [
+      "2665",
+      "123",
+      "276.09",
+      "2022-07-11 12:00:00"
+     ],
+     [
+      "2835",
+      "182",
+      "289.38",
+      "2022-07-14 12:00:00"
+     ],
+     [
+      "7209",
+      "123",
+      "54.98",
+      "2022-07-02 12:00:00"
+     ],
+     [
+      "1063",
+      "182",
+      "40.76",
+      "2022-07-14 12:00:00"
+     ],
+     [
+      "4049",
+      "115",
+      "260.64",
+      "2022-07-09 12:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH t AS (\n  SELECT transaction_date, user_id, product_id,\n         RANK() OVER (PARTITION BY user_id ORDER BY transaction_date DESC) AS rnk\n  FROM user_transactions\n)\nSELECT transaction_date, user_id, COUNT(product_id) AS purchase_count\nFROM t\nWHERE rnk = 1\nGROUP BY transaction_date, user_id\nORDER BY transaction_date, user_id;",
+  "url": "https://datalemur.com/questions/histogram-users-purchases"
+ },
+ {
+  "n": 10,
+  "difficulty": "Medium",
+  "companies": [
+   "Alibaba"
+  ],
+  "title": "Compressed Mode",
+  "prompt": "Each row says how many orders (<code>order_occurrences</code>) had a given number of items (<code>item_count</code>). Find the <b>mode</b>: the item count(s) with the most orders. If several item counts tie, return them all.",
+  "cols": "mode",
+  "ordered": "Sort by <code>mode</code>.",
+  "tables": [
+   {
+    "name": "items_per_order",
+    "columns": [
+     {
+      "name": "item_count",
+      "type": "INT"
+     },
+     {
+      "name": "order_occurrences",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "500"
+     ],
+     [
+      "2",
+      "1000"
+     ],
+     [
+      "3",
+      "800"
+     ],
+     [
+      "4",
+      "1000"
+     ],
+     [
+      "5",
+      "120"
+     ],
+     [
+      "6",
+      "999"
+     ],
+     [
+      "7",
+      "30"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT item_count AS mode\nFROM items_per_order\nWHERE order_occurrences = (SELECT MAX(order_occurrences) FROM items_per_order)\nORDER BY item_count;",
+  "url": "https://datalemur.com/questions/alibaba-compressed-mode"
+ },
+ {
+  "n": 11,
+  "difficulty": "Medium",
+  "companies": [
+   "JPMorgan Chase"
+  ],
+  "title": "Card Launch Success",
+  "prompt": "A card's <b>launch month</b> is its earliest month in <code>monthly_cards_issued</code> (mind the year). For every card, return how many cards were issued in its launch month.",
+  "cols": "card_name, issued_amount",
+  "ordered": "Sort by <code>issued_amount</code> highest first.",
+  "tables": [
+   {
+    "name": "monthly_cards_issued",
+    "columns": [
+     {
+      "name": "issue_month",
+      "type": "INT"
+     },
+     {
+      "name": "issue_year",
+      "type": "INT"
+     },
+     {
+      "name": "card_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "issued_amount",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "3",
+      "2021",
+      "Chase Slate Edge",
+      "89000"
+     ],
+     [
+      "5",
+      "2021",
+      "Amazon Prime Rewards Visa",
+      "112000"
+     ],
+     [
+      "3",
+      "2021",
+      "Amazon Prime Rewards Visa",
+      "104000"
+     ],
+     [
+      "4",
+      "2021",
+      "Chase Sapphire Reserve",
+      "207000"
+     ],
+     [
+      "3",
+      "2021",
+      "Chase Freedom Unlimited",
+      "126000"
+     ],
+     [
+      "6",
+      "2021",
+      "Chase Freedom Flex",
+      "102000"
+     ],
+     [
+      "1",
+      "2021",
+      "Chase Sapphire Reserve",
+      "170000"
+     ],
+     [
+      "1",
+      "2021",
+      "Chase Slate Edge",
+      "81000"
+     ],
+     [
+      "5",
+      "2021",
+      "Chase Sapphire Reserve",
+      "186000"
+     ],
+     [
+      "5",
+      "2021",
+      "Chase Freedom Flex",
+      "73000"
+     ],
+     [
+      "2",
+      "2021",
+      "Chase Sapphire Reserve",
+      "199000"
+     ],
+     [
+      "3",
+      "2021",
+      "Chase Sapphire Reserve",
+      "178000"
+     ],
+     [
+      "2",
+      "2021",
+      "Chase Slate Edge",
+      "60000"
+     ],
+     [
+      "7",
+      "2021",
+      "Chase Freedom Flex",
+      "81000"
+     ],
+     [
+      "12",
+      "2020",
+      "Chase Slate Edge",
+      "52000"
+     ],
+     [
+      "11",
+      "2020",
+      "Chase Freedom Unlimited",
+      "110000"
+     ],
+     [
+      "2",
+      "2021",
+      "Amazon Prime Rewards Visa",
+      "75000"
+     ],
+     [
+      "3",
+      "2021",
+      "Chase Freedom Flex",
+      "65000"
+     ],
+     [
+      "4",
+      "2021",
+      "Chase Freedom Flex",
+      "94000"
+     ],
+     [
+      "2",
+      "2021",
+      "Chase Freedom Unlimited",
+      "147000"
+     ],
+     [
+      "12",
+      "2020",
+      "Chase Freedom Unlimited",
+      "139000"
+     ],
+     [
+      "4",
+      "2021",
+      "Amazon Prime Rewards Visa",
+      "83000"
+     ],
+     [
+      "6",
+      "2021",
+      "Amazon Prime Rewards Visa",
+      "91000"
+     ],
+     [
+      "1",
+      "2021",
+      "Chase Freedom Unlimited",
+      "118000"
+     ],
+     [
+      "4",
+      "2021",
+      "Chase Slate Edge",
+      "68000"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH c AS (\n  SELECT card_name, issued_amount,\n         ROW_NUMBER() OVER (PARTITION BY card_name ORDER BY issue_year, issue_month) AS n\n  FROM monthly_cards_issued\n)\nSELECT card_name, issued_amount FROM c WHERE n = 1\nORDER BY issued_amount DESC;",
+  "url": "https://datalemur.com/questions/card-launch-success"
+ },
+ {
+  "n": 12,
+  "difficulty": "Medium",
+  "companies": [
+   "Verizon"
+  ],
+  "title": "International Call Percentage",
+  "prompt": "A call is <b>international</b> when the caller and the receiver are in different countries (both are in <code>phone_info</code>, by <code>caller_id</code>). What percentage of all calls are international? Round to 1 decimal.",
+  "cols": "international_calls_pct",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "phone_calls",
+    "columns": [
+     {
+      "name": "caller_id",
+      "type": "INT"
+     },
+     {
+      "name": "receiver_id",
+      "type": "INT"
+     },
+     {
+      "name": "call_time",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "2022-08-09 21:33:42"
+     ],
+     [
+      "1",
+      "5",
+      "2022-06-05 12:00:23"
+     ],
+     [
+      "5",
+      "1",
+      "2022-08-09 20:51:29"
+     ],
+     [
+      "5",
+      "6",
+      "2022-12-28 19:14:35"
+     ],
+     [
+      "3",
+      "7",
+      "2022-01-22 19:09:28"
+     ],
+     [
+      "7",
+      "8",
+      "2022-06-06 10:57:13"
+     ],
+     [
+      "2",
+      "4",
+      "2022-01-19 06:04:32"
+     ],
+     [
+      "8",
+      "8",
+      "2022-11-27 10:43:25"
+     ],
+     [
+      "6",
+      "1",
+      "2022-02-01 01:52:58"
+     ],
+     [
+      "4",
+      "3",
+      "2022-11-17 07:05:27"
+     ],
+     [
+      "2",
+      "7",
+      "2022-08-04 21:27:08"
+     ],
+     [
+      "5",
+      "5",
+      "2022-09-11 19:35:10"
+     ]
+    ]
+   },
+   {
+    "name": "phone_info",
+    "columns": [
+     {
+      "name": "caller_id",
+      "type": "INT"
+     },
+     {
+      "name": "country_id",
+      "type": "VARCHAR(2)"
+     },
+     {
+      "name": "network",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "phone_number",
+      "type": "VARCHAR(20)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "US",
+      "Verizon",
+      "+1-212-897-1964"
+     ],
+     [
+      "2",
+      "US",
+      "Verizon",
+      "+1-703-346-9529"
+     ],
+     [
+      "3",
+      "US",
+      "AT&T",
+      "+1-650-828-4774"
+     ],
+     [
+      "4",
+      "US",
+      "Verizon",
+      "+1-415-224-6663"
+     ],
+     [
+      "5",
+      "IN",
+      "Vodafone",
+      "+91 7503-907302"
+     ],
+     [
+      "6",
+      "IN",
+      "Vodafone",
+      "+91 2287-664895"
+     ],
+     [
+      "7",
+      "GB",
+      "EE",
+      "+44 20 7946 0958"
+     ],
+     [
+      "8",
+      "DE",
+      "Telekom",
+      "+49 30 901820"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT ROUND(100.0 * SUM(CASE WHEN c1.country_id <> c2.country_id THEN 1 ELSE 0 END) / COUNT(*), 1) AS international_calls_pct\nFROM phone_calls p\nJOIN phone_info c1 ON c1.caller_id = p.caller_id\nJOIN phone_info c2 ON c2.caller_id = p.receiver_id;",
+  "url": "https://datalemur.com/questions/international-call-percentage"
+ },
+ {
+  "n": 13,
+  "difficulty": "Medium",
+  "companies": [
+   "UnitedHealth"
+  ],
+  "title": "Patient Support Analysis (Part 2)",
+  "prompt": "A call is <b>uncategorised</b> when <code>call_category</code> is empty (NULL) or <code>'n/a'</code>. What percentage of calls are uncategorised? Round to 1 decimal.",
+  "cols": "uncategorised_call_pct",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "callers",
+    "columns": [
+     {
+      "name": "policy_holder_id",
+      "type": "INT"
+     },
+     {
+      "name": "case_id",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "call_category",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "call_date",
+      "type": "DATETIME"
+     },
+     {
+      "name": "call_duration_secs",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "5",
+      "case-1000",
+      "n/a",
+      "2023-06-22 05:41:00",
+      "502"
+     ],
+     [
+      "4",
+      "case-1001",
+      "benefits",
+      "2023-06-24 05:08:00",
+      "175"
+     ],
+     [
+      "5",
+      "case-1002",
+      "claims",
+      "2023-01-14 04:53:00",
+      "1431"
+     ],
+     [
+      "5",
+      "case-1003",
+      "emergency assistance",
+      "2023-02-03 08:52:00",
+      "953"
+     ],
+     [
+      "3",
+      "case-1004",
+      "benefits",
+      "2023-03-12 07:31:00",
+      "1155"
+     ],
+     [
+      "6",
+      "case-1005",
+      "benefits",
+      "2023-04-21 10:41:00",
+      "270"
+     ],
+     [
+      "5",
+      "case-1006",
+      null,
+      "2023-06-15 17:39:00",
+      "306"
+     ],
+     [
+      "8",
+      "case-1007",
+      "claims",
+      "2023-05-06 09:12:00",
+      "397"
+     ],
+     [
+      "5",
+      "case-1008",
+      null,
+      "2023-03-15 08:38:00",
+      "603"
+     ],
+     [
+      "3",
+      "case-1009",
+      "benefits",
+      "2023-05-16 17:15:00",
+      "1187"
+     ],
+     [
+      "4",
+      "case-1010",
+      "claims",
+      "2023-06-12 04:04:00",
+      "911"
+     ],
+     [
+      "7",
+      "case-1011",
+      "claims",
+      "2023-01-24 13:59:00",
+      "118"
+     ],
+     [
+      "3",
+      "case-1012",
+      "claims",
+      "2023-04-26 22:53:00",
+      "941"
+     ],
+     [
+      "3",
+      "case-1013",
+      "n/a",
+      "2023-06-14 23:55:00",
+      "544"
+     ],
+     [
+      "4",
+      "case-1014",
+      null,
+      "2023-06-28 20:23:00",
+      "1095"
+     ],
+     [
+      "4",
+      "case-1015",
+      "benefits",
+      "2023-06-16 06:55:00",
+      "1294"
+     ],
+     [
+      "1",
+      "case-1016",
+      "emergency assistance",
+      "2023-03-19 23:36:00",
+      "729"
+     ],
+     [
+      "5",
+      "case-1017",
+      "benefits",
+      "2023-02-06 21:35:00",
+      "259"
+     ],
+     [
+      "3",
+      "case-1018",
+      "claims",
+      "2023-01-14 20:38:00",
+      "1169"
+     ],
+     [
+      "8",
+      "case-1019",
+      "emergency assistance",
+      "2023-03-21 02:33:00",
+      "36"
+     ],
+     [
+      "5",
+      "case-1020",
+      "benefits",
+      "2023-01-14 09:58:00",
+      "580"
+     ],
+     [
+      "8",
+      "case-1021",
+      "authorisation",
+      "2023-05-12 01:00:00",
+      "684"
+     ],
+     [
+      "3",
+      "case-1022",
+      null,
+      "2023-04-18 17:33:00",
+      "1001"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT ROUND(100.0 * SUM(CASE WHEN call_category IS NULL OR call_category = 'n/a' THEN 1 ELSE 0 END) / COUNT(*), 1) AS uncategorised_call_pct\nFROM callers;",
+  "url": "https://datalemur.com/questions/uncategorized-calls-percentage"
+ },
+ {
+  "n": 14,
+  "difficulty": "Medium",
+  "companies": [
+   "Bloomberg"
+  ],
+  "title": "FAANG Stock Min-Max (Part 1)",
+  "prompt": "For each ticker, find the month with the <b>highest</b> <code>open</code> price and the month with the <b>lowest</b>, with those prices. Show months as <code>'Mon-YYYY'</code> (for example <code>'May-2023'</code>).",
+  "cols": "ticker, highest_mth, highest_open, lowest_mth, lowest_open",
+  "ordered": "Sort by <code>ticker</code>.",
+  "tables": [
+   {
+    "name": "stock_prices",
+    "columns": [
+     {
+      "name": "date",
+      "type": "DATETIME"
+     },
+     {
+      "name": "ticker",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "open",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "high",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "low",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "close",
+      "type": "DECIMAL(10,2)"
+     }
+    ],
+    "rows": [
+     [
+      "2023-01-28 00:00:00",
+      "AAPL",
+      "127.23",
+      "129.77",
+      "123.41",
+      "129.15"
+     ],
+     [
+      "2023-02-28 00:00:00",
+      "AAPL",
+      "169.21",
+      "172.59",
+      "164.13",
+      "173.78"
+     ],
+     [
+      "2023-03-28 00:00:00",
+      "AAPL",
+      "139.88",
+      "142.68",
+      "135.68",
+      "138.87"
+     ],
+     [
+      "2023-04-28 00:00:00",
+      "AAPL",
+      "175.52",
+      "179.03",
+      "170.25",
+      "177.79"
+     ],
+     [
+      "2023-05-28 00:00:00",
+      "AAPL",
+      "142.33",
+      "145.18",
+      "138.06",
+      "144.35"
+     ],
+     [
+      "2023-06-28 00:00:00",
+      "AAPL",
+      "149.54",
+      "152.53",
+      "145.05",
+      "152.36"
+     ],
+     [
+      "2023-07-28 00:00:00",
+      "AAPL",
+      "128.12",
+      "130.68",
+      "124.28",
+      "126.99"
+     ],
+     [
+      "2023-08-28 00:00:00",
+      "AAPL",
+      "188.41",
+      "192.18",
+      "182.76",
+      "188.01"
+     ],
+     [
+      "2023-09-28 00:00:00",
+      "AAPL",
+      "139.05",
+      "141.83",
+      "134.88",
+      "141.86"
+     ],
+     [
+      "2023-10-28 00:00:00",
+      "AAPL",
+      "167.64",
+      "170.99",
+      "162.61",
+      "165.54"
+     ],
+     [
+      "2023-11-28 00:00:00",
+      "AAPL",
+      "161.45",
+      "164.68",
+      "156.61",
+      "163.58"
+     ],
+     [
+      "2023-12-28 00:00:00",
+      "AAPL",
+      "131.7",
+      "134.33",
+      "127.75",
+      "133.36"
+     ],
+     [
+      "2023-01-28 00:00:00",
+      "AMZN",
+      "87.18",
+      "88.92",
+      "84.56",
+      "86.91"
+     ],
+     [
+      "2023-02-28 00:00:00",
+      "AMZN",
+      "85.1",
+      "86.8",
+      "82.55",
+      "84.27"
+     ],
+     [
+      "2023-03-28 00:00:00",
+      "AMZN",
+      "131.85",
+      "134.49",
+      "127.89",
+      "131.87"
+     ],
+     [
+      "2023-04-28 00:00:00",
+      "AMZN",
+      "132.5",
+      "135.15",
+      "128.53",
+      "132.76"
+     ],
+     [
+      "2023-05-28 00:00:00",
+      "AMZN",
+      "112.49",
+      "114.74",
+      "109.12",
+      "115.15"
+     ],
+     [
+      "2023-06-28 00:00:00",
+      "AMZN",
+      "116.64",
+      "118.97",
+      "113.14",
+      "114.96"
+     ],
+     [
+      "2023-07-28 00:00:00",
+      "AMZN",
+      "111.53",
+      "113.76",
+      "108.18",
+      "112.83"
+     ],
+     [
+      "2023-08-28 00:00:00",
+      "AMZN",
+      "90.22",
+      "92.02",
+      "87.51",
+      "88.84"
+     ],
+     [
+      "2023-09-28 00:00:00",
+      "AMZN",
+      "126.46",
+      "128.99",
+      "122.67",
+      "127.18"
+     ],
+     [
+      "2023-10-28 00:00:00",
+      "AMZN",
+      "90.88",
+      "92.7",
+      "88.15",
+      "91.12"
+     ],
+     [
+      "2023-11-28 00:00:00",
+      "AMZN",
+      "92.15",
+      "93.99",
+      "89.39",
+      "93.98"
+     ],
+     [
+      "2023-12-28 00:00:00",
+      "AMZN",
+      "106.9",
+      "109.04",
+      "103.69",
+      "105.31"
+     ],
+     [
+      "2023-01-28 00:00:00",
+      "GOOG",
+      "130.0",
+      "132.6",
+      "126.1",
+      "127.98"
+     ],
+     [
+      "2023-02-28 00:00:00",
+      "GOOG",
+      "100.44",
+      "102.45",
+      "97.43",
+      "98.57"
+     ],
+     [
+      "2023-03-28 00:00:00",
+      "GOOG",
+      "125.72",
+      "128.23",
+      "121.95",
+      "123.92"
+     ],
+     [
+      "2023-04-28 00:00:00",
+      "GOOG",
+      "113.92",
+      "116.2",
+      "110.5",
+      "112.17"
+     ],
+     [
+      "2023-05-28 00:00:00",
+      "GOOG",
+      "111.42",
+      "113.65",
+      "108.08",
+      "113.01"
+     ],
+     [
+      "2023-06-28 00:00:00",
+      "GOOG",
+      "114.42",
+      "116.71",
+      "110.99",
+      "114.74"
+     ],
+     [
+      "2023-07-28 00:00:00",
+      "GOOG",
+      "111.67",
+      "113.9",
+      "108.32",
+      "111.88"
+     ],
+     [
+      "2023-08-28 00:00:00",
+      "GOOG",
+      "117.75",
+      "120.11",
+      "114.22",
+      "115.95"
+     ],
+     [
+      "2023-09-28 00:00:00",
+      "GOOG",
+      "111.1",
+      "113.32",
+      "107.77",
+      "110.19"
+     ],
+     [
+      "2023-10-28 00:00:00",
+      "GOOG",
+      "132.6",
+      "135.25",
+      "128.62",
+      "136.17"
+     ],
+     [
+      "2023-11-28 00:00:00",
+      "GOOG",
+      "88.65",
+      "90.42",
+      "85.99",
+      "87.51"
+     ],
+     [
+      "2023-12-28 00:00:00",
+      "GOOG",
+      "123.69",
+      "126.16",
+      "119.98",
+      "124.75"
+     ],
+     [
+      "2023-01-28 00:00:00",
+      "META",
+      "154.89",
+      "157.99",
+      "150.24",
+      "157.25"
+     ],
+     [
+      "2023-02-28 00:00:00",
+      "META",
+      "246.45",
+      "251.38",
+      "239.06",
+      "246.73"
+     ],
+     [
+      "2023-03-28 00:00:00",
+      "META",
+      "187.4",
+      "191.15",
+      "181.78",
+      "188.99"
+     ],
+     [
+      "2023-04-28 00:00:00",
+      "META",
+      "245.97",
+      "250.89",
+      "238.59",
+      "244.29"
+     ],
+     [
+      "2023-05-28 00:00:00",
+      "META",
+      "182.93",
+      "186.59",
+      "177.44",
+      "181.0"
+     ],
+     [
+      "2023-06-28 00:00:00",
+      "META",
+      "215.21",
+      "219.51",
+      "208.75",
+      "215.96"
+     ],
+     [
+      "2023-07-28 00:00:00",
+      "META",
+      "178.35",
+      "181.92",
+      "173.0",
+      "178.24"
+     ],
+     [
+      "2023-08-28 00:00:00",
+      "META",
+      "156.44",
+      "159.57",
+      "151.75",
+      "155.76"
+     ],
+     [
+      "2023-09-28 00:00:00",
+      "META",
+      "250.31",
+      "255.32",
+      "242.8",
+      "252.64"
+     ],
+     [
+      "2023-10-28 00:00:00",
+      "META",
+      "180.98",
+      "184.6",
+      "175.55",
+      "185.83"
+     ],
+     [
+      "2023-11-28 00:00:00",
+      "META",
+      "188.47",
+      "192.24",
+      "182.82",
+      "187.07"
+     ],
+     [
+      "2023-12-28 00:00:00",
+      "META",
+      "156.48",
+      "159.61",
+      "151.79",
+      "154.49"
+     ],
+     [
+      "2023-01-28 00:00:00",
+      "NFLX",
+      "316.63",
+      "322.96",
+      "307.13",
+      "313.94"
+     ],
+     [
+      "2023-02-28 00:00:00",
+      "NFLX",
+      "438.95",
+      "447.73",
+      "425.78",
+      "435.98"
+     ],
+     [
+      "2023-03-28 00:00:00",
+      "NFLX",
+      "325.62",
+      "332.13",
+      "315.85",
+      "328.94"
+     ],
+     [
+      "2023-04-28 00:00:00",
+      "NFLX",
+      "446.96",
+      "455.9",
+      "433.55",
+      "444.53"
+     ],
+     [
+      "2023-05-28 00:00:00",
+      "NFLX",
+      "418.73",
+      "427.1",
+      "406.17",
+      "418.08"
+     ],
+     [
+      "2023-06-28 00:00:00",
+      "NFLX",
+      "382.34",
+      "389.99",
+      "370.87",
+      "386.08"
+     ],
+     [
+      "2023-07-28 00:00:00",
+      "NFLX",
+      "451.53",
+      "460.56",
+      "437.98",
+      "459.6"
+     ],
+     [
+      "2023-08-28 00:00:00",
+      "NFLX",
+      "372.73",
+      "380.18",
+      "361.55",
+      "380.96"
+     ],
+     [
+      "2023-09-28 00:00:00",
+      "NFLX",
+      "347.01",
+      "353.95",
+      "336.6",
+      "346.73"
+     ],
+     [
+      "2023-10-28 00:00:00",
+      "NFLX",
+      "454.74",
+      "463.83",
+      "441.1",
+      "458.06"
+     ],
+     [
+      "2023-11-28 00:00:00",
+      "NFLX",
+      "420.88",
+      "429.3",
+      "408.25",
+      "419.08"
+     ],
+     [
+      "2023-12-28 00:00:00",
+      "NFLX",
+      "446.63",
+      "455.56",
+      "433.23",
+      "451.38"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH r AS (\n  SELECT ticker, DATE_FORMAT(`date`, '%b-%Y') AS mth, `open`,\n         ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY `open` DESC) AS hi,\n         ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY `open`)      AS lo\n  FROM stock_prices\n)\nSELECT h.ticker, h.mth AS highest_mth, h.`open` AS highest_open, l.mth AS lowest_mth, l.`open` AS lowest_open\nFROM r h\nJOIN r l ON l.ticker = h.ticker AND l.lo = 1\nWHERE h.hi = 1\nORDER BY h.ticker;",
+  "url": "https://datalemur.com/questions/sql-bloomberg-stock-min-max-1"
+ },
+ {
+  "n": 15,
+  "difficulty": "Medium",
+  "companies": [
+   "Walmart"
+  ],
+  "title": "Frequently Purchased Pairs",
+  "prompt": "Find the <b>three</b> pairs of products bought together in the same transaction most often, and how many transactions had each pair. Show each pair once, with the two product names in alphabetical order (<code>product1</code> before <code>product2</code>).",
+  "cols": "product1, product2, combo_num",
+  "ordered": "Sort by <code>combo_num</code> highest first, then <code>product1</code>, then <code>product2</code>.",
+  "tables": [
+   {
+    "name": "transactions",
+    "columns": [
+     {
+      "name": "transaction_id",
+      "type": "INT"
+     },
+     {
+      "name": "product_id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "transaction_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "5000",
+      "1",
+      "116",
+      "2022-09-07 08:00:00"
+     ],
+     [
+      "5000",
+      "2",
+      "116",
+      "2022-09-07 08:00:00"
+     ],
+     [
+      "5001",
+      "1",
+      "105",
+      "2022-09-24 08:00:00"
+     ],
+     [
+      "5001",
+      "2",
+      "105",
+      "2022-09-24 08:00:00"
+     ],
+     [
+      "5001",
+      "3",
+      "105",
+      "2022-09-24 08:00:00"
+     ],
+     [
+      "5002",
+      "1",
+      "101",
+      "2022-09-08 08:00:00"
+     ],
+     [
+      "5002",
+      "2",
+      "101",
+      "2022-09-08 08:00:00"
+     ],
+     [
+      "5003",
+      "1",
+      "104",
+      "2022-09-26 18:00:00"
+     ],
+     [
+      "5003",
+      "2",
+      "104",
+      "2022-09-26 18:00:00"
+     ],
+     [
+      "5003",
+      "4",
+      "104",
+      "2022-09-26 18:00:00"
+     ],
+     [
+      "5004",
+      "1",
+      "111",
+      "2022-09-28 19:00:00"
+     ],
+     [
+      "5004",
+      "3",
+      "111",
+      "2022-09-28 19:00:00"
+     ],
+     [
+      "5005",
+      "1",
+      "110",
+      "2022-09-08 09:00:00"
+     ],
+     [
+      "5005",
+      "3",
+      "110",
+      "2022-09-08 09:00:00"
+     ],
+     [
+      "5005",
+      "4",
+      "110",
+      "2022-09-08 09:00:00"
+     ],
+     [
+      "5006",
+      "5",
+      "111",
+      "2022-09-15 19:00:00"
+     ],
+     [
+      "5006",
+      "6",
+      "111",
+      "2022-09-15 19:00:00"
+     ],
+     [
+      "5007",
+      "5",
+      "108",
+      "2022-09-09 14:00:00"
+     ],
+     [
+      "5007",
+      "6",
+      "108",
+      "2022-09-09 14:00:00"
+     ],
+     [
+      "5008",
+      "2",
+      "129",
+      "2022-09-12 11:00:00"
+     ],
+     [
+      "5008",
+      "4",
+      "129",
+      "2022-09-12 11:00:00"
+     ],
+     [
+      "5009",
+      "1",
+      "127",
+      "2022-09-28 11:00:00"
+     ],
+     [
+      "5009",
+      "3",
+      "127",
+      "2022-09-28 11:00:00"
+     ],
+     [
+      "5010",
+      "5",
+      "110",
+      "2022-09-12 20:00:00"
+     ],
+     [
+      "5010",
+      "6",
+      "110",
+      "2022-09-12 20:00:00"
+     ],
+     [
+      "5010",
+      "1",
+      "110",
+      "2022-09-12 20:00:00"
+     ],
+     [
+      "5011",
+      "3",
+      "129",
+      "2022-09-08 12:00:00"
+     ],
+     [
+      "5012",
+      "2",
+      "113",
+      "2022-09-24 16:00:00"
+     ],
+     [
+      "5012",
+      "4",
+      "113",
+      "2022-09-24 16:00:00"
+     ],
+     [
+      "5012",
+      "5",
+      "113",
+      "2022-09-24 16:00:00"
+     ],
+     [
+      "5013",
+      "1",
+      "114",
+      "2022-09-08 17:00:00"
+     ],
+     [
+      "5013",
+      "3",
+      "114",
+      "2022-09-08 17:00:00"
+     ],
+     [
+      "5014",
+      "5",
+      "115",
+      "2022-09-27 14:00:00"
+     ],
+     [
+      "5014",
+      "6",
+      "115",
+      "2022-09-27 14:00:00"
+     ]
+    ]
+   },
+   {
+    "name": "products",
+    "columns": [
+     {
+      "name": "product_id",
+      "type": "INT"
+     },
+     {
+      "name": "product_name",
+      "type": "VARCHAR(20)"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "Milk"
+     ],
+     [
+      "2",
+      "Bread"
+     ],
+     [
+      "3",
+      "Eggs"
+     ],
+     [
+      "4",
+      "Butter"
+     ],
+     [
+      "5",
+      "Coffee"
+     ],
+     [
+      "6",
+      "Sugar"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH t AS (\n  SELECT DISTINCT t.transaction_id, p.product_name\n  FROM transactions t JOIN products p ON p.product_id = t.product_id\n)\nSELECT a.product_name AS product1, b.product_name AS product2, COUNT(*) AS combo_num\nFROM t a\nJOIN t b ON b.transaction_id = a.transaction_id AND a.product_name < b.product_name\nGROUP BY a.product_name, b.product_name\nORDER BY combo_num DESC, product1, product2\nLIMIT 3;",
+  "url": "https://datalemur.com/questions?company=Walmart"
+ },
+ {
+  "n": 16,
+  "difficulty": "Medium",
+  "companies": [
+   "Etsy"
+  ],
+  "title": "First Transaction",
+  "prompt": "How many users spent <b>$50 or more</b> on their <b>first</b> transaction (their earliest <code>transaction_date</code>)?",
+  "cols": "users",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "user_transactions",
+    "columns": [
+     {
+      "name": "transaction_id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "spend",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "transaction_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "162",
+      "254.43",
+      "2022-03-21 15:00:00"
+     ],
+     [
+      "2",
+      "162",
+      "300.0",
+      "2022-03-01 15:00:00"
+     ],
+     [
+      "3",
+      "145",
+      "244.82",
+      "2022-03-06 13:00:00"
+     ],
+     [
+      "4",
+      "121",
+      "96.75",
+      "2022-04-13 12:00:00"
+     ],
+     [
+      "5",
+      "180",
+      "75.5",
+      "2022-02-16 14:00:00"
+     ],
+     [
+      "6",
+      "111",
+      "169.71",
+      "2022-03-03 15:00:00"
+     ],
+     [
+      "7",
+      "171",
+      "20.0",
+      "2022-02-14 20:00:00"
+     ],
+     [
+      "8",
+      "150",
+      "12.5",
+      "2022-01-26 11:00:00"
+     ],
+     [
+      "9",
+      "121",
+      "49.99",
+      "2022-03-23 12:00:00"
+     ],
+     [
+      "10",
+      "145",
+      "50.0",
+      "2022-02-10 13:00:00"
+     ],
+     [
+      "11",
+      "150",
+      "358.48",
+      "2022-01-27 11:00:00"
+     ],
+     [
+      "12",
+      "111",
+      "85.0",
+      "2022-02-16 15:00:00"
+     ],
+     [
+      "13",
+      "162",
+      "394.32",
+      "2022-03-31 15:00:00"
+     ],
+     [
+      "14",
+      "162",
+      "130.82",
+      "2022-04-26 15:00:00"
+     ],
+     [
+      "15",
+      "180",
+      "124.28",
+      "2022-03-07 14:00:00"
+     ],
+     [
+      "16",
+      "150",
+      "246.36",
+      "2022-02-22 11:00:00"
+     ],
+     [
+      "17",
+      "111",
+      "98.39",
+      "2022-03-02 15:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH t AS (\n  SELECT user_id, spend, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY transaction_date) AS n\n  FROM user_transactions\n)\nSELECT COUNT(*) AS users FROM t WHERE n = 1 AND spend >= 50;",
+  "url": "https://datalemur.com/questions?company=Etsy"
+ },
+ {
+  "n": 17,
+  "difficulty": "Medium",
+  "companies": [
+   "LinkedIn"
+  ],
+  "title": "LinkedIn Power Creators (Part 2)",
+  "prompt": "A <b>power creator</b> works for at least one company and has more followers on their personal profile than <b>every</b> company they work for has on its page. Return their profile ids.",
+  "cols": "profile_id",
+  "ordered": "Sort by <code>profile_id</code>.",
+  "tables": [
+   {
+    "name": "personal_profiles",
+    "columns": [
+     {
+      "name": "profile_id",
+      "type": "INT"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "followers",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "Nick Singh",
+      "92000"
+     ],
+     [
+      "2",
+      "Zach Wilson",
+      "199000"
+     ],
+     [
+      "3",
+      "Daliana Liu",
+      "171000"
+     ],
+     [
+      "4",
+      "Ravit Jain",
+      "107000"
+     ],
+     [
+      "5",
+      "Vin Vashishta",
+      "139000"
+     ],
+     [
+      "6",
+      "Susan Wojcicki",
+      "39000"
+     ],
+     [
+      "7",
+      "Kate Strachny",
+      "4000"
+     ]
+    ]
+   },
+   {
+    "name": "employee_company",
+    "columns": [
+     {
+      "name": "personal_profile_id",
+      "type": "INT"
+     },
+     {
+      "name": "company_id",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "1",
+      "9"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "3"
+     ],
+     [
+      "5",
+      "6"
+     ],
+     [
+      "6",
+      "5"
+     ],
+     [
+      "3",
+      "9"
+     ],
+     [
+      "5",
+      "2"
+     ]
+    ]
+   },
+   {
+    "name": "company_pages",
+    "columns": [
+     {
+      "name": "company_id",
+      "type": "INT"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "followers",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "The Data Science Podcast",
+      "8000"
+     ],
+     [
+      "2",
+      "Airbnb",
+      "700000"
+     ],
+     [
+      "3",
+      "The Ravit Show",
+      "6000"
+     ],
+     [
+      "4",
+      "DataLemur",
+      "200"
+     ],
+     [
+      "5",
+      "YouTube",
+      "16000000"
+     ],
+     [
+      "6",
+      "DataScienceVin",
+      "4500"
+     ],
+     [
+      "9",
+      "Ace The Data Science Interview",
+      "4479"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT p.profile_id\nFROM personal_profiles p\nJOIN employee_company e ON e.personal_profile_id = p.profile_id\nJOIN company_pages c    ON c.company_id = e.company_id\nGROUP BY p.profile_id\nHAVING SUM(p.followers <= c.followers) = 0\nORDER BY p.profile_id;",
+  "url": "https://datalemur.com/questions?company=LinkedIn"
+ },
+ {
+  "n": 18,
+  "difficulty": "Medium",
+  "companies": [
+   "Spotify"
+  ],
+  "title": "Spotify Listening History",
+  "prompt": "<code>songs_history</code> holds play counts up to the end of July 2022; <code>songs_weekly</code> has one row per play in the first week of August. Return every user and song with their total plays <b>up to and including 4 August 2022</b>.",
+  "cols": "user_id, song_id, song_plays",
+  "ordered": "Sort by <code>song_plays</code> highest first, then <code>user_id</code>, then <code>song_id</code>.",
+  "tables": [
+   {
+    "name": "songs_history",
+    "columns": [
+     {
+      "name": "history_id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "song_id",
+      "type": "INT"
+     },
+     {
+      "name": "song_plays",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "10011",
+      "777",
+      "1238",
+      "11"
+     ],
+     [
+      "12452",
+      "695",
+      "4520",
+      "1"
+     ],
+     [
+      "10022",
+      "777",
+      "4520",
+      "3"
+     ],
+     [
+      "10033",
+      "125",
+      "9630",
+      "7"
+     ],
+     [
+      "10044",
+      "695",
+      "1238",
+      "2"
+     ]
+    ]
+   },
+   {
+    "name": "songs_weekly",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "song_id",
+      "type": "INT"
+     },
+     {
+      "name": "listen_time",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "777",
+      "1238",
+      "2022-08-01 12:00:00"
+     ],
+     [
+      "777",
+      "1238",
+      "2022-08-04 08:00:00"
+     ],
+     [
+      "777",
+      "1238",
+      "2022-08-04 23:59:00"
+     ],
+     [
+      "777",
+      "1238",
+      "2022-08-05 00:00:00"
+     ],
+     [
+      "695",
+      "4520",
+      "2022-08-04 08:00:00"
+     ],
+     [
+      "125",
+      "9630",
+      "2022-08-04 16:00:00"
+     ],
+     [
+      "695",
+      "9852",
+      "2022-08-07 12:00:00"
+     ],
+     [
+      "303",
+      "1111",
+      "2022-08-02 09:00:00"
+     ],
+     [
+      "303",
+      "1111",
+      "2022-08-03 09:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH plays AS (\n  SELECT user_id, song_id, song_plays FROM songs_history\n  UNION ALL\n  SELECT user_id, song_id, COUNT(*) FROM songs_weekly\n  WHERE listen_time < '2022-08-05'\n  GROUP BY user_id, song_id\n)\nSELECT user_id, song_id, SUM(song_plays) AS song_plays\nFROM plays\nGROUP BY user_id, song_id\nORDER BY song_plays DESC, user_id, song_id;",
+  "url": "https://datalemur.com/questions?company=Spotify"
+ },
+ {
+  "n": 19,
+  "difficulty": "Medium",
+  "companies": [
+   "Accenture"
+  ],
+  "title": "Fill Missing Client Data",
+  "prompt": "When a product's <code>category</code> is NULL, it belongs to the same category as the closest product <b>before</b> it (by <code>product_id</code>) that has a category. Return every product with its category filled in.",
+  "cols": "product_id, category, name",
+  "ordered": "Sort by <code>product_id</code>.",
+  "tables": [
+   {
+    "name": "products",
+    "columns": [
+     {
+      "name": "product_id",
+      "type": "INT"
+     },
+     {
+      "name": "category",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(40)"
+     }
+    ],
+    "rows": [
+     [
+      "10",
+      "Shoes",
+      "Nike Air Max"
+     ],
+     [
+      "6",
+      null,
+      "Chanel Gabrielle"
+     ],
+     [
+      "7",
+      null,
+      "Rolex Datejust"
+     ],
+     [
+      "3",
+      null,
+      "Vans Authentic"
+     ],
+     [
+      "4",
+      "Jewelry",
+      "Pandora Charm Bracelet"
+     ],
+     [
+      "8",
+      "Accessories",
+      "Ray-Ban Aviator"
+     ],
+     [
+      "5",
+      null,
+      "Gucci Guilty Perfume"
+     ],
+     [
+      "2",
+      null,
+      "Adidas Stan Smith"
+     ],
+     [
+      "9",
+      null,
+      "Hermes Belt"
+     ],
+     [
+      "1",
+      "Shoes",
+      "Sperry Boat Shoe"
+     ],
+     [
+      "11",
+      null,
+      "Puma Suede"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH g AS (\n  SELECT product_id, category, name, COUNT(category) OVER (ORDER BY product_id) AS grp\n  FROM products\n)\nSELECT product_id, FIRST_VALUE(category) OVER (PARTITION BY grp ORDER BY product_id) AS category, name\nFROM g\nORDER BY product_id;",
+  "url": "https://datalemur.com/questions?company=Accenture"
+ },
+ {
+  "n": 20,
+  "difficulty": "Medium",
+  "companies": [
+   "Twitter"
+  ],
+  "title": "User Session Activity",
+  "prompt": "Using sessions that started in <b>January 2022</b>, add up each user's session time (<code>duration</code>) per <code>session_type</code>. Within each session type, rank the users by that total, longest first; equal totals share a rank and the next rank follows without a gap.",
+  "cols": "user_id, session_type, ranking",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "sessions",
+    "columns": [
+     {
+      "name": "session_id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "session_type",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "duration",
+      "type": "INT"
+     },
+     {
+      "name": "start_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "444",
+      "like",
+      "15",
+      "2022-01-23 09:00:00"
+     ],
+     [
+      "2",
+      "111",
+      "retweet",
+      "30",
+      "2022-01-29 05:00:00"
+     ],
+     [
+      "3",
+      "111",
+      "like",
+      "500",
+      "2022-02-03 10:00:00"
+     ],
+     [
+      "4",
+      "555",
+      "reply",
+      "45",
+      "2022-01-11 19:00:00"
+     ],
+     [
+      "5",
+      "333",
+      "like",
+      "15",
+      "2022-01-21 21:00:00"
+     ],
+     [
+      "6",
+      "444",
+      "reply",
+      "30",
+      "2022-01-04 00:00:00"
+     ],
+     [
+      "7",
+      "555",
+      "retweet",
+      "10",
+      "2022-01-06 12:00:00"
+     ],
+     [
+      "8",
+      "555",
+      "retweet",
+      "10",
+      "2022-01-30 20:00:00"
+     ],
+     [
+      "9",
+      "111",
+      "retweet",
+      "5",
+      "2022-01-14 13:00:00"
+     ],
+     [
+      "10",
+      "333",
+      "like",
+      "15",
+      "2022-01-11 13:00:00"
+     ],
+     [
+      "11",
+      "555",
+      "reply",
+      "15",
+      "2022-01-05 22:00:00"
+     ],
+     [
+      "12",
+      "333",
+      "retweet",
+      "30",
+      "2022-01-08 01:00:00"
+     ],
+     [
+      "13",
+      "111",
+      "like",
+      "15",
+      "2022-01-22 20:00:00"
+     ],
+     [
+      "14",
+      "333",
+      "retweet",
+      "10",
+      "2022-01-04 02:00:00"
+     ],
+     [
+      "15",
+      "444",
+      "retweet",
+      "30",
+      "2022-01-08 01:00:00"
+     ],
+     [
+      "16",
+      "222",
+      "reply",
+      "400",
+      "2021-12-30 09:00:00"
+     ],
+     [
+      "17",
+      "333",
+      "retweet",
+      "20",
+      "2022-01-03 06:00:00"
+     ],
+     [
+      "18",
+      "444",
+      "reply",
+      "45",
+      "2022-01-09 05:00:00"
+     ],
+     [
+      "19",
+      "444",
+      "retweet",
+      "45",
+      "2022-01-08 07:00:00"
+     ],
+     [
+      "20",
+      "555",
+      "retweet",
+      "15",
+      "2022-01-18 13:00:00"
+     ],
+     [
+      "21",
+      "333",
+      "like",
+      "20",
+      "2022-01-07 06:00:00"
+     ],
+     [
+      "22",
+      "222",
+      "retweet",
+      "15",
+      "2022-01-16 18:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH t AS (\n  SELECT user_id, session_type, SUM(duration) AS total\n  FROM sessions\n  WHERE start_date >= '2022-01-01' AND start_date < '2022-02-01'\n  GROUP BY user_id, session_type\n)\nSELECT user_id, session_type, DENSE_RANK() OVER (PARTITION BY session_type ORDER BY total DESC) AS ranking\nFROM t;",
+  "url": "https://datalemur.com/questions?company=Twitter"
+ },
+ {
+  "n": 21,
+  "difficulty": "Medium",
+  "companies": [
+   "Google"
+  ],
+  "title": "Invalid Search Results",
+  "prompt": "<code>invalid_result_pct</code> is the percentage of a category's searches that gave invalid results. For each country, return the total number of searches and the overall percentage of invalid results, using only rows where both <code>num_search</code> and <code>invalid_result_pct</code> are filled in. Round the percentage to 2 decimals.",
+  "cols": "country, total_search, invalid_result_pct",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "search_category",
+    "columns": [
+     {
+      "name": "country",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "search_cat",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "num_search",
+      "type": "INT"
+     },
+     {
+      "name": "invalid_result_pct",
+      "type": "DECIMAL(5,2)"
+     }
+    ],
+    "rows": [
+     [
+      "UK",
+      "tv",
+      "7",
+      "0.2"
+     ],
+     [
+      "UK",
+      "images",
+      "9",
+      "0.4"
+     ],
+     [
+      "UK",
+      "news",
+      null,
+      "1.5"
+     ],
+     [
+      "UAE",
+      "images",
+      "3",
+      "0.1"
+     ],
+     [
+      "UAE",
+      "luxury",
+      "2",
+      null
+     ],
+     [
+      "UAE",
+      "news",
+      "6",
+      "2.0"
+     ],
+     [
+      "US",
+      "tv",
+      "12",
+      "0.5"
+     ],
+     [
+      "US",
+      "travel",
+      "30",
+      "1.2"
+     ],
+     [
+      "US",
+      "shopping",
+      "21",
+      "0.0"
+     ],
+     [
+      "IN",
+      "cricket",
+      "40",
+      "3.5"
+     ],
+     [
+      "IN",
+      "news",
+      null,
+      null
+     ],
+     [
+      "JP",
+      "anime",
+      null,
+      "1.0"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT country, SUM(num_search) AS total_search,\n       ROUND(100.0 * SUM(num_search * invalid_result_pct / 100) / SUM(num_search), 2) AS invalid_result_pct\nFROM search_category\nWHERE num_search IS NOT NULL AND invalid_result_pct IS NOT NULL\nGROUP BY country;",
+  "url": "https://datalemur.com/questions?company=Google"
+ },
+ {
+  "n": 22,
+  "difficulty": "Medium",
+  "companies": [
+   "Yelp"
+  ],
+  "title": "Top Rated Businesses",
+  "prompt": "Each business has exactly one review here. A business is <b>top-rated</b> when its review has 4 or 5 stars. Return the number of top-rated businesses and their percentage of all businesses, rounded to 2 decimals.",
+  "cols": "business_count, top_rated_pct",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "reviews",
+    "columns": [
+     {
+      "name": "business_id",
+      "type": "INT"
+     },
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "review_text",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "review_stars",
+      "type": "INT"
+     },
+     {
+      "name": "review_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "100",
+      "1017",
+      "Okay",
+      "1",
+      "2022-10-15 00:00:00"
+     ],
+     [
+      "101",
+      "1023",
+      "Slow service",
+      "1",
+      "2022-12-21 00:00:00"
+     ],
+     [
+      "102",
+      "1044",
+      "Great food",
+      "2",
+      "2022-05-02 00:00:00"
+     ],
+     [
+      "103",
+      "1040",
+      "Fine",
+      "2",
+      "2022-09-22 00:00:00"
+     ],
+     [
+      "104",
+      "1093",
+      "Loved it",
+      "5",
+      "2022-01-19 00:00:00"
+     ],
+     [
+      "105",
+      "1002",
+      "Fine",
+      "3",
+      "2022-05-14 00:00:00"
+     ],
+     [
+      "106",
+      "1024",
+      "Okay",
+      "5",
+      "2022-02-19 00:00:00"
+     ],
+     [
+      "107",
+      "1067",
+      "Slow service",
+      "5",
+      "2022-10-02 00:00:00"
+     ],
+     [
+      "108",
+      "1089",
+      "Not again",
+      "4",
+      "2022-06-09 00:00:00"
+     ],
+     [
+      "109",
+      "1023",
+      "Loved it",
+      "3",
+      "2022-11-17 00:00:00"
+     ],
+     [
+      "110",
+      "1018",
+      "Not again",
+      "5",
+      "2022-05-22 00:00:00"
+     ],
+     [
+      "111",
+      "1088",
+      "Okay",
+      "4",
+      "2022-01-11 00:00:00"
+     ],
+     [
+      "112",
+      "1068",
+      "Great food",
+      "4",
+      "2022-05-17 00:00:00"
+     ],
+     [
+      "113",
+      "1036",
+      "Fine",
+      "4",
+      "2022-07-22 00:00:00"
+     ],
+     [
+      "114",
+      "1023",
+      "Not again",
+      "4",
+      "2022-06-13 00:00:00"
+     ],
+     [
+      "115",
+      "1074",
+      "Great food",
+      "3",
+      "2022-10-20 00:00:00"
+     ],
+     [
+      "116",
+      "1071",
+      "Fine",
+      "4",
+      "2022-07-25 00:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT SUM(review_stars >= 4) AS business_count,\n       ROUND(100.0 * SUM(review_stars >= 4) / COUNT(*), 2) AS top_rated_pct\nFROM reviews;",
+  "url": "https://datalemur.com/questions?company=Yelp"
+ },
+ {
+  "n": 23,
+  "difficulty": "Hard",
+  "companies": [
+   "Meta"
+  ],
+  "title": "Active User Retention",
+  "prompt": "A user is a <b>monthly active user</b> in a month when they had at least one action in that month <b>and</b> in the month before. How many monthly active users were there in <b>July 2022</b>? Show the month as a number (7).",
+  "cols": "month, monthly_active_users",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "user_actions",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "event_id",
+      "type": "INT"
+     },
+     {
+      "name": "event_type",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "event_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "891",
+      "7010",
+      "like",
+      "2022-07-09 12:00:00"
+     ],
+     [
+      "901",
+      "7012",
+      "sign-in",
+      "2022-07-15 12:00:00"
+     ],
+     [
+      "333",
+      "7014",
+      "like",
+      "2022-07-31 12:00:00"
+     ],
+     [
+      "742",
+      "7003",
+      "sign-in",
+      "2022-06-30 12:00:00"
+     ],
+     [
+      "572",
+      "7007",
+      "like",
+      "2022-07-01 12:00:00"
+     ],
+     [
+      "445",
+      "7001",
+      "like",
+      "2022-07-03 12:00:00"
+     ],
+     [
+      "333",
+      "7013",
+      "comment",
+      "2022-06-11 12:00:00"
+     ],
+     [
+      "150",
+      "7015",
+      "sign-in",
+      "2022-07-02 12:00:00"
+     ],
+     [
+      "648",
+      "7005",
+      "comment",
+      "2022-07-20 12:00:00"
+     ],
+     [
+      "891",
+      "7008",
+      "sign-in",
+      "2022-06-30 12:00:00"
+     ],
+     [
+      "901",
+      "7011",
+      "comment",
+      "2021-06-15 12:00:00"
+     ],
+     [
+      "572",
+      "7006",
+      "like",
+      "2022-05-31 12:00:00"
+     ],
+     [
+      "648",
+      "7004",
+      "sign-in",
+      "2022-07-18 12:00:00"
+     ],
+     [
+      "150",
+      "7016",
+      "sign-in",
+      "2022-08-02 12:00:00"
+     ],
+     [
+      "445",
+      "7000",
+      "comment",
+      "2022-06-05 12:00:00"
+     ],
+     [
+      "742",
+      "7002",
+      "like",
+      "2022-06-03 12:00:00"
+     ],
+     [
+      "891",
+      "7009",
+      "comment",
+      "2022-07-01 12:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT 7 AS month, COUNT(DISTINCT j.user_id) AS monthly_active_users\nFROM user_actions j\nWHERE j.event_date >= '2022-07-01' AND j.event_date < '2022-08-01'\n  AND EXISTS (SELECT 1 FROM user_actions p\n              WHERE p.user_id = j.user_id AND p.event_date >= '2022-06-01' AND p.event_date < '2022-07-01');",
+  "url": "https://datalemur.com/questions/user-retention"
+ },
+ {
+  "n": 24,
+  "difficulty": "Hard",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Maximize Prime Item Inventory",
+  "prompt": "A warehouse has <b>500,000</b> square feet. All prime items together form one <b>prime batch</b> (one of each <code>prime_eligible</code> item); all non-prime items form one <b>non-prime batch</b>. Batches can't be split. First fit as many whole prime batches as possible, then fill the space left with as many whole non-prime batches as possible. Return, for each item type, the number of <b>items</b> stored (batches times items per batch), prime first.",
+  "cols": "item_type, item_count",
+  "ordered": "<code>prime_eligible</code> first, then <code>not_prime</code>.",
+  "tables": [
+   {
+    "name": "inventory",
+    "columns": [
+     {
+      "name": "item_id",
+      "type": "INT"
+     },
+     {
+      "name": "item_type",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "item_category",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "square_footage",
+      "type": "DECIMAL(10,2)"
+     }
+    ],
+    "rows": [
+     [
+      "1374",
+      "prime_eligible",
+      "mini refrigerator",
+      "68.0"
+     ],
+     [
+      "4245",
+      "not_prime",
+      "standing lamp",
+      "26.4"
+     ],
+     [
+      "2452",
+      "prime_eligible",
+      "television",
+      "85.0"
+     ],
+     [
+      "3255",
+      "not_prime",
+      "side table",
+      "22.6"
+     ],
+     [
+      "1672",
+      "prime_eligible",
+      "laptop",
+      "8.5"
+     ],
+     [
+      "5111",
+      "not_prime",
+      "bookshelf",
+      "47.25"
+     ],
+     [
+      "5112",
+      "prime_eligible",
+      "office chair",
+      "31.7"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH b AS (\n  SELECT item_type, SUM(square_footage) AS area, COUNT(*) AS items\n  FROM inventory\n  GROUP BY item_type\n), p AS (\n  SELECT area, items, FLOOR(500000 / area) AS batches FROM b WHERE item_type = 'prime_eligible'\n)\nSELECT 'prime_eligible' AS item_type, p.batches * p.items AS item_count FROM p\nUNION ALL\nSELECT 'not_prime', FLOOR((500000 - p.batches * p.area) / b.area) * b.items\nFROM b CROSS JOIN p\nWHERE b.item_type = 'not_prime';",
+  "url": "https://datalemur.com/questions/prime-warehouse-storage"
+ },
+ {
+  "n": 25,
+  "difficulty": "Hard",
+  "companies": [
+   "Meta"
+  ],
+  "title": "Advertiser Status",
+  "prompt": "<code>advertiser</code> holds each advertiser's current status; <code>daily_pay</code> lists who paid today. Work out every advertiser's new status: anyone who did <b>not</b> pay today becomes <code>'CHURN'</code>; a <code>'CHURN'</code> advertiser who paid becomes <code>'RESURRECT'</code>; any other advertiser who paid becomes <code>'EXISTING'</code>; someone who paid but is not in <code>advertiser</code> yet is <code>'NEW'</code>.",
+  "cols": "user_id, new_status",
+  "ordered": "Sort by <code>user_id</code>.",
+  "tables": [
+   {
+    "name": "advertiser",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "status",
+      "type": "VARCHAR(10)"
+     }
+    ],
+    "rows": [
+     [
+      "bing",
+      "NEW"
+     ],
+     [
+      "yahoo",
+      "NEW"
+     ],
+     [
+      "alibaba",
+      "EXISTING"
+     ],
+     [
+      "baidu",
+      "EXISTING"
+     ],
+     [
+      "target",
+      "CHURN"
+     ],
+     [
+      "tesla",
+      "CHURN"
+     ],
+     [
+      "morgan",
+      "RESURRECT"
+     ],
+     [
+      "chase",
+      "RESURRECT"
+     ]
+    ]
+   },
+   {
+    "name": "daily_pay",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "VARCHAR(20)"
+     },
+     {
+      "name": "paid",
+      "type": "DECIMAL(10,2)"
+     }
+    ],
+    "rows": [
+     [
+      "yahoo",
+      "45.0"
+     ],
+     [
+      "alibaba",
+      "100.0"
+     ],
+     [
+      "target",
+      "13.0"
+     ],
+     [
+      "morgan",
+      "600.0"
+     ],
+     [
+      "fitdata",
+      "25.0"
+     ],
+     [
+      "plum",
+      "9.99"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT a.user_id,\n       CASE WHEN d.user_id IS NULL     THEN 'CHURN'\n            WHEN a.status = 'CHURN'    THEN 'RESURRECT'\n            ELSE 'EXISTING' END AS new_status\nFROM advertiser a\nLEFT JOIN daily_pay d ON d.user_id = a.user_id\nUNION ALL\nSELECT d.user_id, 'NEW'\nFROM daily_pay d\nWHERE NOT EXISTS (SELECT 1 FROM advertiser a WHERE a.user_id = d.user_id)\nORDER BY user_id;",
+  "url": "https://datalemur.com/questions/updated-status"
+ },
+ {
+  "n": 26,
+  "difficulty": "Hard",
+  "companies": [
+   "McKinsey"
+  ],
+  "title": "3-Topping Pizzas",
+  "prompt": "List every pizza made of <b>three different</b> toppings with its total cost. Name each pizza by its three toppings in alphabetical order, separated by commas without spaces (for example <code>'Chicken,Pepperoni,Sausage'</code>).",
+  "cols": "pizza, total_cost",
+  "ordered": "Sort by <code>total_cost</code> highest first, then <code>pizza</code> alphabetically.",
+  "tables": [
+   {
+    "name": "pizza_toppings",
+    "columns": [
+     {
+      "name": "topping_name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "ingredient_cost",
+      "type": "DECIMAL(10,2)"
+     }
+    ],
+    "rows": [
+     [
+      "Pepperoni",
+      "0.5"
+     ],
+     [
+      "Sausage",
+      "0.7"
+     ],
+     [
+      "Chicken",
+      "0.55"
+     ],
+     [
+      "Extra Cheese",
+      "0.4"
+     ],
+     [
+      "Mushrooms",
+      "0.25"
+     ],
+     [
+      "Onions",
+      "0.15"
+     ],
+     [
+      "Spinach",
+      "0.3"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT CONCAT(a.topping_name, ',', b.topping_name, ',', c.topping_name) AS pizza,\n       a.ingredient_cost + b.ingredient_cost + c.ingredient_cost AS total_cost\nFROM pizza_toppings a\nJOIN pizza_toppings b ON b.topping_name > a.topping_name\nJOIN pizza_toppings c ON c.topping_name > b.topping_name\nORDER BY total_cost DESC, pizza;",
+  "url": "https://datalemur.com/questions/pizzas-topping-cost"
+ },
+ {
+  "n": 27,
+  "difficulty": "Hard",
+  "companies": [
+   "Stripe"
+  ],
+  "title": "Repeated Payments",
+  "prompt": "A payment is a <b>repeat</b> when the same credit card paid the same merchant the same amount at most <b>10 minutes</b> after the previous such payment. The first payment of a series is not a repeat. How many repeated payments are there?",
+  "cols": "payment_count",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "transactions",
+    "columns": [
+     {
+      "name": "transaction_id",
+      "type": "INT"
+     },
+     {
+      "name": "merchant_id",
+      "type": "INT"
+     },
+     {
+      "name": "credit_card_id",
+      "type": "INT"
+     },
+     {
+      "name": "amount",
+      "type": "INT"
+     },
+     {
+      "name": "transaction_timestamp",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "7",
+      "103",
+      "3",
+      "50",
+      "2022-09-26 09:10:00"
+     ],
+     [
+      "9",
+      "104",
+      "4",
+      "75",
+      "2022-09-26 10:00:00"
+     ],
+     [
+      "13",
+      "107",
+      "7",
+      "99",
+      "2022-09-28 08:00:00"
+     ],
+     [
+      "6",
+      "103",
+      "3",
+      "50",
+      "2022-09-26 09:00:00"
+     ],
+     [
+      "10",
+      "105",
+      "4",
+      "75",
+      "2022-09-26 10:02:00"
+     ],
+     [
+      "3",
+      "101",
+      "1",
+      "100",
+      "2022-09-25 12:28:00"
+     ],
+     [
+      "1",
+      "101",
+      "1",
+      "100",
+      "2022-09-25 12:00:00"
+     ],
+     [
+      "2",
+      "101",
+      "1",
+      "100",
+      "2022-09-25 12:08:00"
+     ],
+     [
+      "4",
+      "102",
+      "2",
+      "300",
+      "2022-09-25 12:00:00"
+     ],
+     [
+      "14",
+      "107",
+      "7",
+      "99",
+      "2022-09-28 08:10:01"
+     ],
+     [
+      "5",
+      "102",
+      "2",
+      "400",
+      "2022-09-25 12:05:00"
+     ],
+     [
+      "12",
+      "106",
+      "6",
+      "20",
+      "2022-09-27 18:01:00"
+     ],
+     [
+      "8",
+      "103",
+      "3",
+      "50",
+      "2022-09-26 09:15:00"
+     ],
+     [
+      "11",
+      "106",
+      "5",
+      "20",
+      "2022-09-27 18:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH t AS (\n  SELECT transaction_timestamp,\n         LAG(transaction_timestamp) OVER (PARTITION BY merchant_id, credit_card_id, amount ORDER BY transaction_timestamp) AS prev_ts\n  FROM transactions\n)\nSELECT COUNT(*) AS payment_count\nFROM t\nWHERE prev_ts IS NOT NULL AND TIMESTAMPDIFF(SECOND, prev_ts, transaction_timestamp) <= 600;",
+  "url": "https://datalemur.com/questions/repeated-payments"
+ },
+ {
+  "n": 28,
+  "difficulty": "Hard",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "Server Utilization Time",
+  "prompt": "Every <code>'start'</code> of a server is followed (in time) by its <code>'stop'</code>. Add up the running time of all servers, from each start to the next stop, and return it in <b>full days</b> (whole days, rounded down).",
+  "cols": "total_uptime_days",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "server_utilization",
+    "columns": [
+     {
+      "name": "server_id",
+      "type": "INT"
+     },
+     {
+      "name": "status_time",
+      "type": "DATETIME"
+     },
+     {
+      "name": "session_status",
+      "type": "VARCHAR(10)"
+     }
+    ],
+    "rows": [
+     [
+      "3",
+      "2022-08-01 00:00:00",
+      "start"
+     ],
+     [
+      "3",
+      "2022-08-06 14:30:00",
+      "stop"
+     ],
+     [
+      "1",
+      "2022-08-02 10:00:00",
+      "start"
+     ],
+     [
+      "1",
+      "2022-08-13 19:00:00",
+      "start"
+     ],
+     [
+      "3",
+      "2022-08-01 20:00:00",
+      "stop"
+     ],
+     [
+      "1",
+      "2022-08-21 08:00:00",
+      "stop"
+     ],
+     [
+      "4",
+      "2022-08-19 12:00:00",
+      "stop"
+     ],
+     [
+      "2",
+      "2022-08-24 10:00:00",
+      "stop"
+     ],
+     [
+      "4",
+      "2022-08-10 00:00:00",
+      "start"
+     ],
+     [
+      "3",
+      "2022-08-05 06:00:00",
+      "start"
+     ],
+     [
+      "2",
+      "2022-08-17 10:00:00",
+      "start"
+     ],
+     [
+      "1",
+      "2022-08-04 10:00:00",
+      "stop"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH s AS (\n  SELECT session_status, status_time,\n         LEAD(status_time) OVER (PARTITION BY server_id ORDER BY status_time) AS next_time\n  FROM server_utilization\n)\nSELECT FLOOR(SUM(TIMESTAMPDIFF(SECOND, status_time, next_time)) / 86400) AS total_uptime_days\nFROM s\nWHERE session_status = 'start';",
+  "url": "https://datalemur.com/questions/total-utilization-time"
+ },
+ {
+  "n": 29,
+  "difficulty": "Hard",
+  "companies": [
+   "FAANG"
+  ],
+  "title": "Department vs. Company Salary",
+  "prompt": "For <b>March 2024</b>, compare each department's average salary payment with the average of all payments that month: <code>'higher'</code>, <code>'lower'</code> or <code>'same'</code>. Show the month as <code>'MM-YYYY'</code>. Use the <code>salary</code> table for amounts and <code>employee</code> for departments.",
+  "cols": "department_id, payment_date, comparison",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "employee",
+    "columns": [
+     {
+      "name": "employee_id",
+      "type": "INT"
+     },
+     {
+      "name": "name",
+      "type": "VARCHAR(40)"
+     },
+     {
+      "name": "salary",
+      "type": "INT"
+     },
+     {
+      "name": "department_id",
+      "type": "INT"
+     },
+     {
+      "name": "manager_id",
+      "type": "INT"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "Emma Thompson",
+      "3800",
+      "1",
+      "6"
+     ],
+     [
+      "2",
+      "Daniel Rodriguez",
+      "2230",
+      "1",
+      "7"
+     ],
+     [
+      "3",
+      "Olivia Smith",
+      "7000",
+      "1",
+      "8"
+     ],
+     [
+      "4",
+      "Noah Johnson",
+      "6800",
+      "2",
+      "9"
+     ],
+     [
+      "5",
+      "Sophia Martinez",
+      "1750",
+      "1",
+      "11"
+     ],
+     [
+      "6",
+      "Liam Brown",
+      "13000",
+      "3",
+      null
+     ],
+     [
+      "7",
+      "Ava Garcia",
+      "12500",
+      "3",
+      null
+     ],
+     [
+      "8",
+      "William Davis",
+      "6800",
+      "2",
+      null
+     ],
+     [
+      "9",
+      "Isabella Wilson",
+      "6800",
+      "2",
+      "8"
+     ],
+     [
+      "10",
+      "James Anderson",
+      "4000",
+      "4",
+      "7"
+     ]
+    ]
+   },
+   {
+    "name": "salary",
+    "columns": [
+     {
+      "name": "salary_id",
+      "type": "INT"
+     },
+     {
+      "name": "employee_id",
+      "type": "INT"
+     },
+     {
+      "name": "amount",
+      "type": "INT"
+     },
+     {
+      "name": "payment_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "3800",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "2",
+      "2",
+      "2230",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "3",
+      "3",
+      "7000",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "4",
+      "4",
+      "6800",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "5",
+      "5",
+      "1750",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "6",
+      "6",
+      "13000",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "7",
+      "7",
+      "12500",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "8",
+      "8",
+      "6800",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "9",
+      "9",
+      "6800",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "10",
+      "10",
+      "4000",
+      "2024-01-31 00:00:00"
+     ],
+     [
+      "11",
+      "1",
+      "3800",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "12",
+      "2",
+      "2230",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "13",
+      "3",
+      "7000",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "14",
+      "4",
+      "6800",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "15",
+      "5",
+      "1750",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "16",
+      "6",
+      "13000",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "17",
+      "7",
+      "12500",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "18",
+      "8",
+      "6800",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "19",
+      "9",
+      "6800",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "20",
+      "10",
+      "4000",
+      "2024-02-29 00:00:00"
+     ],
+     [
+      "21",
+      "1",
+      "4300",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "22",
+      "2",
+      "2730",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "23",
+      "3",
+      "7500",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "24",
+      "4",
+      "6800",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "25",
+      "5",
+      "2250",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "26",
+      "6",
+      "13000",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "27",
+      "7",
+      "12500",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "28",
+      "8",
+      "6800",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "29",
+      "9",
+      "6800",
+      "2024-03-31 00:00:00"
+     ],
+     [
+      "30",
+      "1",
+      "3800",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "31",
+      "2",
+      "2230",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "32",
+      "3",
+      "7000",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "33",
+      "4",
+      "6800",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "34",
+      "5",
+      "1750",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "35",
+      "6",
+      "13000",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "36",
+      "7",
+      "12500",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "37",
+      "8",
+      "6800",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "38",
+      "9",
+      "6800",
+      "2024-04-30 00:00:00"
+     ],
+     [
+      "39",
+      "10",
+      "4000",
+      "2024-04-30 00:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH march AS (\n  SELECT e.department_id, s.amount\n  FROM salary s JOIN employee e ON e.employee_id = s.employee_id\n  WHERE s.payment_date >= '2024-03-01' AND s.payment_date < '2024-04-01'\n), company AS (\n  SELECT AVG(amount) AS avg_all FROM march\n)\nSELECT m.department_id, '03-2024' AS payment_date,\n       CASE WHEN AVG(m.amount) > c.avg_all THEN 'higher'\n            WHEN AVG(m.amount) < c.avg_all THEN 'lower'\n            ELSE 'same' END AS comparison\nFROM march m CROSS JOIN company c\nGROUP BY m.department_id, c.avg_all;",
+  "url": "https://datalemur.com/questions/sql-department-company-salary-comparison"
+ },
+ {
+  "n": 30,
+  "difficulty": "Hard",
+  "companies": [
+   "Amazon"
+  ],
+  "title": "User Shopping Sprees",
+  "prompt": "A <b>shopping spree</b> is buying something on at least <b>three days in a row</b>. Return the users who had a shopping spree.",
+  "cols": "user_id",
+  "ordered": "Sort by <code>user_id</code>.",
+  "tables": [
+   {
+    "name": "transactions",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "INT"
+     },
+     {
+      "name": "amount",
+      "type": "DECIMAL(10,2)"
+     },
+     {
+      "name": "transaction_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "2",
+      "82.4",
+      "2022-08-04 14:00:00"
+     ],
+     [
+      "2",
+      "153.96",
+      "2022-08-02 12:00:00"
+     ],
+     [
+      "5",
+      "129.69",
+      "2022-08-01 11:00:00"
+     ],
+     [
+      "4",
+      "61.06",
+      "2022-08-12 14:00:00"
+     ],
+     [
+      "4",
+      "33.68",
+      "2022-08-10 12:00:00"
+     ],
+     [
+      "4",
+      "165.08",
+      "2022-08-13 15:00:00"
+     ],
+     [
+      "7",
+      "141.74",
+      "2022-08-29 15:00:00"
+     ],
+     [
+      "2",
+      "18.08",
+      "2022-08-01 11:00:00"
+     ],
+     [
+      "7",
+      "64.14",
+      "2022-08-30 16:00:00"
+     ],
+     [
+      "7",
+      "184.14",
+      "2022-08-28 14:00:00"
+     ],
+     [
+      "3",
+      "40.61",
+      "2022-08-05 15:00:00"
+     ],
+     [
+      "5",
+      "38.34",
+      "2022-08-03 13:00:00"
+     ],
+     [
+      "1",
+      "195.91",
+      "2022-08-03 13:00:00"
+     ],
+     [
+      "3",
+      "129.36",
+      "2022-08-07 17:00:00"
+     ],
+     [
+      "5",
+      "99.02",
+      "2022-08-07 17:00:00"
+     ],
+     [
+      "4",
+      "47.21",
+      "2022-08-11 13:00:00"
+     ],
+     [
+      "1",
+      "33.89",
+      "2022-08-02 12:00:00"
+     ],
+     [
+      "3",
+      "88.82",
+      "2022-08-06 16:00:00"
+     ],
+     [
+      "2",
+      "89.71",
+      "2022-08-05 15:00:00"
+     ],
+     [
+      "1",
+      "118.32",
+      "2022-08-01 11:00:00"
+     ],
+     [
+      "6",
+      "48.57",
+      "2022-08-20 14:00:00"
+     ],
+     [
+      "3",
+      "88.82",
+      "2022-08-06 16:00:00"
+     ],
+     [
+      "5",
+      "34.17",
+      "2022-08-05 15:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH d AS (\n  SELECT DISTINCT user_id, DATE(transaction_date) AS day FROM transactions\n), g AS (\n  SELECT user_id, day, DATE_SUB(day, INTERVAL ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY day) DAY) AS grp\n  FROM d\n)\nSELECT DISTINCT user_id\nFROM g\nGROUP BY user_id, grp\nHAVING COUNT(*) >= 3\nORDER BY user_id;",
+  "url": "https://datalemur.com/questions?company=Amazon"
+ },
+ {
+  "n": 31,
+  "difficulty": "Hard",
+  "companies": [
+   "Visa"
+  ],
+  "title": "Monthly Merchant Balance",
+  "prompt": "Deposits add to a merchant's balance and withdrawals subtract from it. For every day with transactions, show the balance at the end of that day. The balance <b>starts again from 0 at the start of every month</b>.",
+  "cols": "transaction_day, balance",
+  "ordered": "Sort by <code>transaction_day</code>.",
+  "tables": [
+   {
+    "name": "transactions",
+    "columns": [
+     {
+      "name": "transaction_id",
+      "type": "INT"
+     },
+     {
+      "name": "type",
+      "type": "VARCHAR(10)"
+     },
+     {
+      "name": "amount",
+      "type": "INT"
+     },
+     {
+      "name": "transaction_date",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "19153",
+      "deposit",
+      "325",
+      "2022-01-01 09:30:00"
+     ],
+     [
+      "19154",
+      "deposit",
+      "50",
+      "2022-01-01 10:00:00"
+     ],
+     [
+      "19155",
+      "withdrawal",
+      "170",
+      "2022-01-05 19:00:00"
+     ],
+     [
+      "19156",
+      "deposit",
+      "45",
+      "2022-01-20 18:00:00"
+     ],
+     [
+      "19157",
+      "deposit",
+      "170",
+      "2022-01-31 16:30:00"
+     ],
+     [
+      "19158",
+      "withdrawal",
+      "285",
+      "2022-02-01 11:00:00"
+     ],
+     [
+      "19159",
+      "deposit",
+      "35",
+      "2022-02-03 20:30:00"
+     ],
+     [
+      "19160",
+      "deposit",
+      "150",
+      "2022-02-03 11:30:00"
+     ],
+     [
+      "19161",
+      "deposit",
+      "255",
+      "2022-02-25 17:00:00"
+     ],
+     [
+      "19162",
+      "deposit",
+      "160",
+      "2022-03-02 14:00:00"
+     ],
+     [
+      "19163",
+      "deposit",
+      "140",
+      "2022-03-02 13:00:00"
+     ],
+     [
+      "19164",
+      "deposit",
+      "115",
+      "2022-03-18 20:30:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "WITH daily AS (\n  SELECT DATE(transaction_date) AS transaction_day,\n         SUM(CASE WHEN type = 'deposit' THEN amount ELSE -amount END) AS net\n  FROM transactions\n  GROUP BY DATE(transaction_date)\n)\nSELECT transaction_day,\n       SUM(net) OVER (PARTITION BY YEAR(transaction_day), MONTH(transaction_day) ORDER BY transaction_day) AS balance\nFROM daily\nORDER BY transaction_day;",
+  "url": "https://datalemur.com/questions?company=Visa"
+ },
+ {
+  "n": 32,
+  "difficulty": "Hard",
+  "companies": [
+   "DoorDash"
+  ],
+  "title": "Bad Delivery Rate",
+  "prompt": "Look at customers who signed up in <b>June 2022</b> and their orders placed in their first <b>14 days</b> (order date at most 14 days after the signup date). What percentage of those orders were a bad experience (any status other than <code>'completed successfully'</code>)? Round to 2 decimals.",
+  "cols": "bad_experience_pct",
+  "ordered": null,
+  "tables": [
+   {
+    "name": "customers",
+    "columns": [
+     {
+      "name": "customer_id",
+      "type": "INT"
+     },
+     {
+      "name": "signup_timestamp",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "1",
+      "2022-06-01 10:00:00"
+     ],
+     [
+      "2",
+      "2022-06-15 09:00:00"
+     ],
+     [
+      "3",
+      "2022-06-30 23:00:00"
+     ],
+     [
+      "4",
+      "2022-05-31 08:00:00"
+     ],
+     [
+      "5",
+      "2022-07-01 00:00:00"
+     ],
+     [
+      "6",
+      "2022-06-20 12:00:00"
+     ]
+    ]
+   },
+   {
+    "name": "orders",
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "INT"
+     },
+     {
+      "name": "customer_id",
+      "type": "INT"
+     },
+     {
+      "name": "status",
+      "type": "VARCHAR(30)"
+     },
+     {
+      "name": "order_timestamp",
+      "type": "DATETIME"
+     }
+    ],
+    "rows": [
+     [
+      "101",
+      "1",
+      "completed successfully",
+      "2022-06-02 12:00:00"
+     ],
+     [
+      "102",
+      "1",
+      "completed incorrectly",
+      "2022-06-10 13:00:00"
+     ],
+     [
+      "103",
+      "1",
+      "never received",
+      "2022-06-20 18:00:00"
+     ],
+     [
+      "104",
+      "2",
+      "completed successfully",
+      "2022-06-16 19:00:00"
+     ],
+     [
+      "105",
+      "2",
+      "never received",
+      "2022-06-29 09:00:00"
+     ],
+     [
+      "106",
+      "3",
+      "completed successfully",
+      "2022-07-02 20:00:00"
+     ],
+     [
+      "107",
+      "3",
+      "completed successfully",
+      "2022-07-14 21:00:00"
+     ],
+     [
+      "108",
+      "4",
+      "never received",
+      "2022-06-01 18:00:00"
+     ],
+     [
+      "109",
+      "5",
+      "completed incorrectly",
+      "2022-07-02 12:00:00"
+     ],
+     [
+      "110",
+      "6",
+      "completed successfully",
+      "2022-06-21 12:00:00"
+     ],
+     [
+      "111",
+      "6",
+      "completed successfully",
+      "2022-06-22 12:00:00"
+     ],
+     [
+      "112",
+      "6",
+      "never received",
+      "2022-07-10 12:00:00"
+     ]
+    ]
+   }
+  ],
+  "solution": "SELECT ROUND(100.0 * SUM(CASE WHEN o.status <> 'completed successfully' THEN 1 ELSE 0 END) / COUNT(*), 2) AS bad_experience_pct\nFROM orders o\nJOIN customers c ON c.customer_id = o.customer_id\nWHERE c.signup_timestamp >= '2022-06-01' AND c.signup_timestamp < '2022-07-01'\n  AND DATE(o.order_timestamp) <= DATE(c.signup_timestamp) + INTERVAL 14 DAY;",
+  "url": "https://datalemur.com/questions?company=DoorDash"
+ }
+]

@@ -1,0 +1,197 @@
+
+Search transcript
+
+Chapter 1: INSERT INTO
+0:000 secondsall right my friends so now we're going to learn the commands of the DML data manipulation language it is very simple it is all about how to change the data
+0:088 secondsinside your tables so you want to insert a new rows or update delete rows so let's
+0:1616 secondsgo all right so now what we're going to do we're going to go and modify and manipulate your data inside the database so now sometimes what happens you have a
+0:2525 secondstable inside your database and the table is empty you don't have any rows any data inside the table now in order to add your data to the table what you can
+0:3333 secondsdo you can use the command inserts so insert going to go and add a new rows to your table and of course not always the
+0:4040 secondstable must be emptied to add your data you can add new rows to already existing data and SQL going to go and append it at the end of the table now my friends
+0:4949 secondsin order to insert new data to the Target table there are two methods the first and the classical way in order to insert new data we can use the insert
+0:5858 secondscommand and manually specifying the values that should be inserted to the table so you're going to start specifying in the script the values and
+1:051 minute, 5 secondsthen they're going to be inserted as a new rows to the Target table so in this process you are manually inserting new values to the table using like an SQL
+1:141 minute, 14 secondsscripts so now we're going to focus on this scenario on how to insert data all right now let's check quickly the syntax of the insert commands it start with the
+1:221 minute, 22 secondskeyword insert into and after that we have to specify the table name so where we want to insert and then we make a list of all columns that's we want to
+1:301 minute, 30 secondsinsert and then we specify list of columns where we're going to insert values into them and after that we say values and finally we're going to go now
+1:381 minute, 38 secondsand specify the data that should be inserted to the table and we make it as well as a list like we have done for the columns now in the insert statements
+1:471 minute, 47 secondsspecifying those columns it is totally optional so if you don't specify The Columns of the table then SQL going to
+1:531 minute, 53 secondsexpect you to insert values into each column because sometimes of course we don't want to insert value for each column you can skip few Columns of
+2:022 minutes, 2 secondscourse but if you want to insert a value for each column either you go and specify them as a list or you can skip it now for the insert statements there
+2:102 minutes, 10 secondsis very important rule the number of columns and values must match so if you specify here three columns then you must
+2:172 minutes, 17 secondsinsert as well exactly three values so this must be matching and one last thing about the syntax you can insert multiple
+2:252 minutes, 25 secondsvalues in one go so for each row you can specify a list of values that must be inserted so that's all about the syntax let's go back to SQL in order to
+2:342 minutes, 34 secondspractice insert command okay so now let's go and insert a new customers so it's very simple it start with insert into so we are saying we want to insert
+2:422 minutes, 42 secondsdata into so we have to go and specify the table name customers now after that we have to specify list of columns where we want to insert data into it and what
+2:512 minutes, 51 secondswe can do we can go and check which columns do we have inside our table so we can see we have ID first name country score and we can go and make a list of
+2:592 minutes, 59 secondsThats So we we can say ID first name country and score so we just have a list
+3:063 minutes, 6 secondsof all columns inside our table customers now what we need we need the values so which data should be inserted so we can go and open two parenthesis
+3:153 minutes, 15 secondsand now we have to specify an ID we know the last customer was five so we're going to go with the customer six now we have to give the name of the customer
+3:223 minutes, 22 secondslet's go for Anna and then a country let's go for USA and this customer has no scores so what we can do we can say
+3:303 minutes, 30 secondsnull so we don't know the score of this customer nulls means nothing we don't know so with that you can go and insert one row but now let's say that I would
+3:393 minutes, 39 secondslike to go and insert like a second row one more customer what we can do we can separate this with a comma and then we
+3:463 minutes, 46 secondscan go and repeat the whole thing again so the ID is 7 the next one let's call this customer Sam and we don't know the
+3:533 minutes, 53 secondscountry of this customer so we're going to say it's null but the score we know it already it is 100 so as you can see we are at adding a value for each of
+4:004 minutesthose columns and if you don't know the answer then make it null if the database allows it to be null some columns they are not allowed to be null like the
+4:084 minutes, 8 secondsprimary key so if you go and say over here null the database will not allow it well actually we can go and test it let's execute and you can see you cannot
+4:164 minutes, 16 secondsinsert the value null into the column ID so this is not allowed going to have a seven but for the other columns it is allowed you can go and check the
+4:234 minutes, 23 secondsdefinition of the table now we go and execute now the output of the modifications command it's going to always indicate what happens to the data
+4:324 minutes, 32 secondsso it says two rows affected affected might be inserted updated deleted so you can to get a general statement from the
+4:394 minutes, 39 secondsdatabase but you are getting how many record is affected so we got two because we have inserted two records so now as you can see it's not like the query we
+4:474 minutes, 47 secondsare not getting any data in the output we are just getting a message so this is a big difference between querying the data using the selects and modifying the
+4:564 minutes, 56 secondsdata using inserts we are doing now direct modifications to the data inside our database of course if you want to see the data in the customers what we
+5:045 minutes, 4 secondscan do we can go and query the data right so let's go and do that select star from customers I would like to see the whole table so mark it and execute
+5:135 minutes, 13 secondsit now you can see we have seven customers so we just manipulated our data we have here Anna and Sam this is how you can insert data to the database
+Chapter 2: Column Order and Column Lists
+5:215 minutes, 21 secondsnow there is like few rules you have to be careful as you are inserting new data to your tables you have to pay attention that the order of the columns that you
+5:295 minutes, 29 secondshave defined insert is matching the values that you are inserting over here let's have an example I'm going to go and remove this over here and let's say
+5:375 minutes, 37 secondsthat we are inserting a new one number eight and now in the first name instead of the name of the customers we have inserted the country like USA and in the
+5:465 minutes, 46 secondscountry we have inserted the name this is just mistake and we are all human right so let's have a name like this Max now if you go and execute it the
+5:545 minutes, 54 secondsdatabase can accept it because it is really hard for the database to understand that you have made here an error both of them are our charts and the database doesn't care about the
+6:026 minutes, 2 secondscontent of the data as long as you are following the rules of the data type so now if you go and select the data from the customers you can see now we have a
+6:096 minutes, 9 secondscustomer called USA from the country max so the SQL going to do it blindly like you insert the data as long as you are
+6:166 minutes, 16 secondsfollowing the data type rules and the constraints so for example if you made this error over here and you say the ID
+6:236 minutes, 23 secondsis Max and let's say the first name is let's say nine and you execute it here the database is smart enough to say you
+6:316 minutes, 31 secondsknow what there is something wrong the ID should not be a strin so the database can reject your inserts be careful of the order of your columns now let's go
+6:386 minutes, 38 secondsand query again our table now if you are in the insert commands defining all the columns exactly like the table so as you can see we have here complete match ID
+6:476 minutes, 47 secondsfirst name country score we have all the columns and as well the correct order there is like lazy way you can go and remove the whole thing over here and with that the database can understand
+6:566 minutes, 56 secondsokay we are inserting values to all of the columns soq going to understand you are inserting something to each columns in the correct direction so let's go and
+7:047 minutes, 4 secondsdo that correctly nine and here let's say we have Andreas Andre are in from Germany so if you go and execute it it
+7:137 minutes, 13 secondswill be working even though we didn't Define the colums and that's because the values that we are inserting has exactly the same number of columns of the table
+7:217 minutes, 21 secondsand following as well the rules now moving on to the next one you can go and add only two columns in the definition if you know already always the country
+7:307 minutes, 30 secondsand the score is null we know only two informations the ID and the name then you don't have always to go and say null null null and so on we can go and skip
+7:387 minutes, 38 secondsthat okay so now let me show you what I mean we're going to go after the table name and we're going to Define only two columns the ID and the first name so
+7:467 minutes, 46 secondsthat means we are telling SQL we want to insert only two columns and now you have to be careful if you define here two columns then the values should be as
+7:537 minutes, 53 secondswell two columns so we're going to remove the country and the score and we can go and add only two information so then and we can go and add here for
+8:028 minutes, 2 secondsexample Sara so if we go and execute it it will be working and now what is kill is doing with the other two columns it's going to be nulls so let's go and select
+8:108 minutes, 10 secondsagain from our table you can see here Sara has null in the country and as well in the score because we didn't Define those informations but be careful you
+8:188 minutes, 18 secondscannot here skip a column that is not allowed to be null so you have always to have in your list all the columns that are not null so for example I cannot go
+8:278 minutes, 27 secondsand insert only the first name I will get an error because the database can try to insert a null in the ID and this is not allowed so you can skip only
+8:348 minutes, 34 secondsnullable columns all right my friends so that was
+8:428 minutes, 42 secondsthe first method on how to insert data to your target table as you saw by typing manually the values inside an
+8:488 minutes, 48 secondsinsert command using values and now let's move to another methods we going to insert data but this time not manually we're going to insert data
+Chapter 3: INSERT INTO SELECT
+8:578 minutes, 57 secondsusing another table so imagine we have the following scenario we have an already existing table with data and this going to be the source table the
+9:049 minutes, 4 secondssource of your data and we have another table this table is empty and we want to insert a new data to this target table now what we can do we can take the data
+9:139 minutes, 13 secondsfrom The Source table and insert it into the target table without manually writing a script for the values so we
+9:219 minutes, 21 secondsare moving the data from one table to another now in order to do that we need to do two steps the first step we have
+9:279 minutes, 27 secondsto write an SQL query using select from and so on in order to select the data that we need from the source table and
+9:359 minutes, 35 secondsonce you do that you will get a results so this is like you are doing a normal query you write select and you will get an answer with the results and now what
+9:449 minutes, 44 secondswe going to do in the next step we can take this results and use an insert command in order to insert this results
+9:519 minutes, 51 secondsinto the target table and with that we have moved the data from The Source table to the Target table so first write the query on the source table table and
+10:0010 minutesthe Second Step use an insert to move this results to the Target table so let's go back to SQL in order to do that so now we have the following task and it
+10:0710 minutes, 7 secondssays insert data from the table customers into the table persons so that means the source table is the customers
+10:1510 minutes, 15 secondsand the target table is persons now how I usually do it that I keep my eye on the target table to understand the structure of this table and I start
+10:2410 minutes, 24 secondswriting the query from The Source table if you go to the left side we can see okay we have we have here an ID we have here person name birth date and phone
+10:3210 minutes, 32 secondsand you can see only the birth date except nulls and the rest we have always to provide informations so with that I have now understanding about the table
+10:4010 minutes, 40 secondspersons now next I'm going to go and start writing the query from the source so we start like this select star from our table customers just to have an
+10:4910 minutes, 49 secondsoverview of our table now the next step we're going to go and design a perfect result from this query that is matching
+10:5710 minutes, 57 secondsthe target table so in the output we need ID and we have it from the customer from the original table we're going to go and select ID okay so now next we
+11:0511 minutes, 5 secondsneed a person name and here we have from the original table something called first name so this is a perfect match so we're going to go and select this table
+11:1311 minutes, 13 secondsas a second column so we have covered the first two then the third one going to be the birth dates well my friends we don't have birth dates the database can
+11:2111 minutes, 21 secondsaccept it as a null so I'm going to go and write null because I don't have such information from the source table and now the next one going to be the phone
+11:2911 minutes, 29 secondsas well we don't have phone informations but we cannot have it as a null because it says here not null so what we're going to do we're going to go and add a
+11:3611 minutes, 36 secondsstatic value a default value so we going to have two single codes and in between we're going to say unknown since it is V
+11:4311 minutes, 43 secondsChar it can accept this word so now let's go and just query so we have the ID we have the first name the birth date
+11:5111 minutes, 51 secondsis empty and the phones is unknown now you might say but the column name is not matching with the column name of the persons well well the database does not
+12:0012 minutescare about that as long as the result of the data is matching the table it's going to go and insert it so the database will never compare the column
+12:0912 minutes, 9 secondsnames together but if you like and go and add here like the ales exactly like the target table it will not hurt but it
+12:1512 minutes, 15 secondshas no effect on the results all right okay so now we have like query select and we have a result but this is not an insert so how we going to insert the
+12:2412 minutes, 24 secondsresult of this into the table persons well for that we need the insert into commands so insert into and now we
+12:3212 minutes, 32 secondshave to specify the target table can be the persons and of course you can go and list all the column names but if you have like exact match you can skip it
+12:4112 minutes, 41 secondsbut for me I would like always to add it just to make sure that we don't have any issue so the ID person name birth dates
+12:4912 minutes, 49 secondsand the phone so that's it let's go and execute so it is working now we can see 10 rows
+12:5712 minutes, 57 secondsaffected well that means 10 rows are inserted from the table customers into the target persons and now what we can
+13:0513 minutes, 5 secondsdo we can go and query the table persons just to check that everything is working perfectly select star from persons and
+13:1213 minutes, 12 secondslet's go and execute and with that you can see our 10 persons that we have added from the customers so with that we have moved the data from one table and
+13:2113 minutes, 21 secondsinserted into another table and as you can see it was very simple first you have to write a query from The Source table in order to collect the data that
+13:3013 minutes, 30 secondsyou need and then you go and insert it into the target table so this is really nice and easy and this is another way on
+13:3713 minutes, 37 secondshow to insert data into your database okay so with that we have
+13:4413 minutes, 44 secondslearned how to insert data to our tables now let's say that I don't have something new I don't have any rows to be added to my table but I have an updat
+Chapter 4: UPDATE
+13:5313 minutes, 53 secondsI would like to go and change the content of the already existing rows so what you can do we can use the command
+14:0014 minutesupdates in order to change the content of already existing rows so again my friends insert going to go and insert
+14:0814 minutes, 8 secondscompletely new rows but update going to go and change the data of already existing row now let's have a look quickly to the syntax of the updates it
+14:1614 minutes, 16 secondsstart with the keyword updates and then we have to specify the table name and after that we're going to use it in order to specify what are the new values
+14:2414 minutes, 24 secondsfor the columns so you have to write down for each column that you want to update and you value and you separate The Columns of course using a comma now
+14:3214 minutes, 32 secondsafter that we have to specify as well aw condition so it's like the queries you say where and then you write a condition and if you don't do that and you don't
+14:4014 minutes, 40 secondsuse the wear Cloud what can to happen you will be end up updating all the rows inside your table so that's why we need
+14:4714 minutes, 47 secondsalways the wear CLA all right so that's all about the syntax let's go back to SQL in order to update our data okay so let's have the following task and it
+14:5514 minutes, 55 secondssays change the score of customer 6 to zero so that means we have to go and modify the data of the customer ID equal to six so now first I would like to go
+15:0415 minutes, 4 secondsand have a look to our data so select star from customers now the task is targeting this customer over here and we
+15:1115 minutes, 11 secondswould like to replace the null to a zero now how can go and update this information inside the table we can use the update command so what we're going
+15:2015 minutes, 20 secondsto do we're going to start writing updates and after that we have to specify the table name so what we are updating we are updating the customers
+15:2815 minutes, 28 secondsand then we're going to tell the database to set the value of the score to a zero so we would like to update and change the value from null to zero and
+15:3615 minutes, 36 secondsnow he comes something very risky don't execute this query yet if you do that what's going to happen the database going to go to the table customers and
+15:4415 minutes, 44 secondsreplace all those values of all customers to a zero so it's going to go and update the whole table and this is of course Very risky that's why in the
+15:5215 minutes, 52 secondsupdate command we have to give a wear condition a filter in order to Target only specific row or the rows that you
+15:5915 minutes, 59 secondswant really to modify in this case we want to change only one row so what we have to do is to go and specify the wear condition like we have done in the
+16:0816 minutes, 8 secondsselect query nothing new right so we're going to say where the customer ID is equal to six and with that SQL will not
+16:1516 minutes, 15 secondsgo and update everything first it's going to filter the data and then updates and now before I execute just to make sure I go and check which data can
+16:2316 minutes, 23 secondsto be affected so it's very simple you go and select star from table customers and then I go and and take the exact where and put it in my query and then I
+16:3316 minutes, 33 secondsselect the whole thing and execute and now if this query gives me the data that should be modified then I'm doing the update command correctly and in this
+16:4116 minutes, 41 secondscase we are targeting only one customer this is the customer number six and with that I feel really confident with my update so what we can do since I'm going
+16:5016 minutes, 50 secondsto use this later I'm going to put the whole thing in a comment and if I execute now only the update going to be executed so let's go and do that now
+16:5816 minutes, 58 secondsvery important to check the message you can see one row is affected which is really good because if I see here 10 rows is affected that means everything
+17:0717 minutes, 7 secondsis updated now let's go and check the data I'm going to go and remove the wear here and check the whole table now you can see we still have the old scores
+17:1517 minutes, 15 secondsonly Anna has now score zero instead of null so this is how I usually update the data you have to do it very carefully
+17:2317 minutes, 23 secondsnow let's move to another task it's going to say change the score of the customer number 10 to zero and update the country to UK so now this time we
+17:3217 minutes, 32 secondsare targeting the user number 10 as you can see she doesn't have the country and score and the task wants us to change the score to zero and the country to UK
+17:4117 minutes, 41 secondsso now how we going to do it we're going to use the exact same command but with different condition so the ID this times is equal to 10 and the score is to zero
+17:5017 minutes, 50 secondsbut now we have to change as well the country now if you want to do multiple updates you're going to have here a comma after the score and the new line
+17:5817 minutes, 58 secondsand let's say country equal and then we can add UK so select the whole thing and let's go and execute so again it is
+18:0618 minutes, 6 secondsaffecting only one row this is really good and if you go and check the table search for Sara you can see in One update we have updated two columns the
+18:1518 minutes, 15 secondscountry and as well the score so with that we have solved the task it's very simple now moving on to the second task it says update all customers with a null
+18:2418 minutes, 24 secondsscore by setting their score to a zero so this time we are not speaking about one specific customer we are talking
+18:3118 minutes, 31 secondsabout updating the data for a subset of customers so now imagine you have like hundreds of customers and you are making one update command for each customer
+18:3918 minutes, 39 secondsit's going to be really wasting of time now instead of that we can specify a condition that targets multiple customers and we're going to do the
+18:4718 minutes, 47 secondsupdate for those customers in one go so now let's see how we're going to do it we are talking only about replacing the nulls with a zero so we don't need a
+18:5518 minutes, 55 secondscountry so set score equal to zero but now we will not be specific for the IDS now we have to make a new condition it's
+19:0219 minutes, 2 secondsgoing to say like this where score is null now of course in the course we have a full dedicated chapter about the nulls and here all what you are doing is we
+19:1019 minutes, 10 secondsare searching for scores that is equal to null but we cannot write an equal we have to write it like this is null now of course before we update anything we
+19:1919 minutes, 19 secondshave to go and test it in a query so select star from customers where score is null let's go and execute now as you
+19:2619 minutes, 26 secondscan see we have two customers where the score is null so that means this condition is targeting the subset of customers and we're going to do now the
+19:3419 minutes, 34 secondsupdates for multiple rows for this subset so that means we can run this query let's go and execute it now you
+19:4119 minutes, 41 secondscan see two rows are affected so that means multiple rows got affected got updated so now if you go and query our
+19:5019 minutes, 50 secondstable customers you can see we don't have any nulls inside the scores and we have replaced all the nulls with a zero and of course you can do the same thing
+19:5819 minutes, 58 secondsyou can go and make an update command in order to replace all the nulls in the country to maybe something unknown or any default value that you want so this
+20:0720 minutes, 7 secondsis how you can update multiple rows in one go all right my friends so with that we
+20:1520 minutes, 15 secondshave learned how to insert new rows to our tables and as well how to update the content of already existing row now the
+Chapter 5: DELETE
+20:2320 minutes, 23 secondslast thing or command that we can do to the data inside the table of that we can go and remove rows from our table and we
+20:3020 minutes, 30 secondscan do that using the command delete so if you use delete SQL going to go and start removing already existing rows
+20:3720 minutes, 37 secondsinside your table all right now for the syntax of the delete it's going to be very simple we're going to say delete from and then we're going to write the table name and here comes something very
+20:4620 minutes, 46 secondsimportant we have to add a we condition and it's like the update if you don't do that if you don't include wear condition what going to happen you will end up
+20:5520 minutes, 55 secondsdeleting all the rows inside the table so the syntax is very simple let's go back to SQL in order to delete some data okay so now we have the following task
+21:0321 minutes, 3 secondsdelete all customers with an ID greater than five so now we have to go and delete all the customers that we recently added so how we're going to do
+21:1121 minutes, 11 secondsit it's very simple we're going to say delete from so that means I want to delete something from a table and we have to specify the table name it can be
+21:1921 minutes, 19 secondsthe customers so the syntax is very simple now my friends this is more risky than updates because if you execute it like this don't do that your wait what
+21:2721 minutes, 27 secondscan happen all the data of the customers going to be deleted so you will get an empty table and we will not do that so now we're going to do exactly like the
+21:3621 minutes, 36 secondsupdate command we're going to specify the work Cloud so it says the ID should be greater than five so that means ID higher than five so with that we are
+21:4521 minutes, 45 secondsdefining a subset of the data that should be deleted not everything and if we check in the updates we have here to do a double check before deleting
+21:5321 minutes, 53 secondsanything so again what we do we select star from table customers and we're going to go and copy the wear condition
+22:0022 minutesin order to test what going to be deleted so it's going to be all the customers that is higher than five and with that I'm making sure that my delete
+22:0822 minutes, 8 secondscommand is correct which is from what I see here is correct so those five customers should be deleted so now let's go and delete those customers and now
+22:1622 minutes, 16 secondsvery important to read the message it says five rows affected so that means five customers got deleted and this is better than 10 of course so let's go and
+22:2522 minutes, 25 secondscheck what customers left so we have 1 2 3 4 five those are the original customers and everything else got deleted and with that we have solved the
+22:3322 minutes, 33 secondstask and this is how we can delete data from tables be very careful always test before doing the delete command okay so
+Chapter 6: TRUNCATE
+22:4122 minutes, 41 secondsnow we have the following task and it says delete all data from table persons so that means we have to go and drop everything from the table persons but we
+22:4922 minutes, 49 secondsdon't want to delete the table we just want to delete the data inside the table now so now what we're going to do we're going to write delete from and now we
+22:5722 minutes, 57 secondshave to specify the table persons and if you execute it what going to happen SQL going to go and drop all the data in the persons but in SQL we have more
+23:0523 minutes, 5 secondsinteresting commands if you want to delete everything from the table persons we have that truncate truncate it is exactly like delete from persons it's
+23:1323 minutes, 13 secondsgoing to go and make the whole table empty but why I like to use trunet because it is way faster than deletes if you have large tables the delete command
+23:2123 minutes, 21 secondsgoing to be really slow because with the delete there is like a lot of things happening behind the scenes there is like logs and protocols but if you are
+23:2823 minutes, 28 secondsusing trunk the database can skip all those extra stuff and it's going to be very fast so if you want to delete all the data from table you can do it like
+23:3723 minutes, 37 secondsthis if it's like small table but what I usually do I go and write trate and then table we're going to get the same
+23:4423 minutes, 44 secondseffects and with that I'm saying reset everything make the table empty so let's go and execute it and now with that you will not get the number of deleted rows
+23:5223 minutes, 52 secondsand that's why it rank kit is way faster it is not protocoling anything it's not logging anything it just go go and delete all the data without any extra
+24:0124 minutes, 1 secondsteps so this is how we can delete all the data from a table but the table still exist okay my friends so with that you have learned the basics on how to
+24:0924 minutes, 9 secondsmanipulate your data inside the database the data manipulation language DML and with that I can tell you we have covered the basics of SQL so with that we have
+24:1824 minutes, 18 secondscovered the beginner level now in the next chapters we will be in the intermediate level and the first thing that you're going to learn in the intermediate level you will learn how to
+24:2624 minutes, 26 secondsfilter your data and here you're going to cover many operations creators that you can use inside the we clouds so let's go if you like this video and you want me to create more content like this
+24:3524 minutes, 35 secondsI'm going to really appreciate it if you support the channel by subscribing liking sharing commenting all those stuff going to help the Channel with the
+24:4324 minutes, 43 secondsYouTube algorithm and as well my content going to reach to the others so thank you so much for watching and I will see
+24:5024 minutes, 50 secondsyou in the next tutorial bye
+25:0025 minuteshe
+25:0525 minutes, 5 seconds[Music]

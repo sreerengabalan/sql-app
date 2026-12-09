@@ -1,0 +1,628 @@
+Chapter 1: Intro
+0:000 secondshi friends so today we're going to talk about very important SQL Concepts the subqueries we're going to cover all the different types of subqueries and as
+0:099 secondswell the different operators that are typically used in subqueries like comparison in any all exists and we will
+0:1818 secondslearn how skl execute the subqueries step by step so let's start with the first question what is subquery
+Chapter 2: What is Subquery?
+0:3030 secondshi friends I just checked the YouTube statistics and it says since the creation of this channel over 70% of you still watching the videos and the
+0:3838 secondscontent frequently without subscribing so here's the deal if you ever enjoyed watching my content Please Subscribe
+0:4646 secondsit's going to help the channel more than I can explain and I promise in return I'm going to keep pushing on making high quality videos about data do we have a
+0:5454 secondsdeal all right let's go back to the video subquery is a query inside another query so what this means let's have a
+1:021 minute, 2 secondssketch to understand it so so far what we have learned we have different database tables like the orders customers and so on and we write a
+1:101 minute, 10 secondssimple SQL queries like select from where so the SQL going to retrieve data from the database tables and in the output we will get some kind of results
+1:181 minute, 18 secondsso this is so far what we have done we have done very simple queries now in our query we can have things little bit different so we could have another query
+1:261 minute, 26 secondsthat is inside our query where we do the same things like select from where so we have now a query inside our query and we
+1:341 minute, 34 secondscall this embedded query we call it a subquery and the original query the first one where we have select from we call it main query so now if you execute
+1:431 minute, 43 secondsthe whole query what's going to happen isql first is going to go and select the subquery and then it's going to execute it so it's going to go and select and retrieve data from our database tables
+1:521 minute, 52 secondsand the result of the subquery will not be sent to the users to us so we cannot see it what going to happen the result going to stay inside the query as an
+2:012 minutes, 1 secondintermediate results and then now our main query can go and start interacting with this intermediate result from the
+2:082 minutes, 8 secondssubquery so the main query going to do some kind of operations on top of these intermediate results and use it for filtering or joining or any purpose and
+2:172 minutes, 17 secondsstill the main query can go and query the original database tables so now the main query has two sources for data the
+2:242 minutes, 24 secondsoriginal database tables and as well the result from another query so now by looking to this you can see the subquery
+2:312 minutes, 31 secondsis a query inside the main query and it play a role of supporter so it supports the main query with data and the main
+2:402 minutes, 40 secondsjob of the main query is of course to get all those data and to show us at the end the final results now there is now two things about this intermediate
+2:492 minutes, 49 secondsresults that we got as a result from the subquery once the execution of the query is completely done what can happen is
+2:562 minutes, 56 secondsgoing going to go and Destroy This intermediate results so so it's going to totally drop it so we will not find it anywhere it's completely lost now the
+3:053 minutes, 5 secondsother thing about the intermediate results is that imagine you are making another query that is completely outside of the first query we are selecting few
+3:133 minutes, 13 secondstables from our database now you might say you know what is it possible to access the intermediate results from the
+3:203 minutes, 20 secondsfirst query so now we are talking about completely external query you cannot do that the intermediate result of the
+3:263 minutes, 26 secondssubquery is only locally known for from the main query itself and it is not globally available for any other query
+3:343 minutes, 34 secondsso the subquery can be used only from the main query so with that we have understood
+Chapter 3: Why Subquery?
+3:433 minutes, 43 secondswhat are subqueries and now you might ask me why do we need them in the first place why subqueries are important let's have the following sketch now in our
+3:513 minutes, 51 secondscomplex task we might have to do several stuffs in our query like for example the first step we have to go and join tables in order to prepare the data and then
+4:004 minutesthe outcome of the joints should be filtered so this going to be our step two and then on top of that in the step three we have to go and do
+4:074 minutes, 7 secondsTransformations like maybe handling the nulls or creating new columns and many other stuff and the last step we want to go and do data aggregations like
+4:164 minutes, 16 secondssummarizing the data or finding average now if you go immediately and start writing the SQL query without having a plan what can to happen you going to end
+4:244 minutes, 24 secondsup having a long complex SQL query and it's going to be really hard to write and as well to understand and read and
+4:314 minutes, 31 secondsnow what we can do instead of that we're going to go and divide our task based on those steps so we're going to write one query section for each step for example
+4:394 minutes, 39 secondsfor joining tables we're can to have one query for filtering another one transformation another one and for the aggregation we're going to have the last
+4:464 minutes, 46 secondssquer so now since each step is like a preparation for the next step we can go and say each of those squares is a
+4:534 minutes, 53 secondssubquery so for step one step two step three we have subqueries and they are all doing like calculations and
+5:015 minutes, 1 secondpreparations for the last STP to the aggregations and we call the last step the main query and of course the whole thing can exist in one single query so
+5:105 minutes, 10 secondsif you want to visual this like you have a subquery in circle and then this circle belongs to a bigger circle called the main query by the way sometimes we
+5:185 minutes, 18 secondscall the main query as the outer query and the subquery we can call it an inner query and of course we can have many
+5:265 minutes, 26 secondssubqueries and many small circles inside each others to form something called nested queries so this is the main
+5:335 minutes, 33 secondspurpose of using subqueries in our scripts and queries it's going to help us to reduce the complexity and going to make it easier to read and we can to
+5:425 minutes, 42 secondshave like a flow logical flow inside our queries now for the subqueries there are
+Chapter 4: Categories of Subquery
+5:515 minutes, 51 secondsmany different types and categories so now what we going to do I'm going to show you an overview of all those types and categories and then later we're
+5:585 minutes, 58 secondsgoing to Deep dive into each of those types so first of all if you are thinking about the dependencies between the subquery and the main query there is
+6:066 minutes, 6 secondsmainly two types of subqueries we have the noncorrelated subquery that means the subquery is independent from the
+6:146 minutes, 14 secondsmain query and the second type is the correlated subquery it's exactly the opposite the subquery going to depend on
+6:226 minutes, 22 secondsthe main query of course we can explain all those stuff in details don't worry about it so this is the first group now there is another group on how to group
+6:306 minutes, 30 secondsup the subqueries depending on the result type so I mean with this that the subquery has different output and
+6:376 minutes, 37 secondsresults for example we have scalar subquery it returns only one single value or another type it's called the
+6:446 minutes, 44 secondsrow subquery it can to return multiple rows and the final type called the table subquery it is a subquery that returns
+6:526 minutes, 52 secondsmultiple rows and as well multiple columns now we come to the Third Way and the last way on how to categorize the subqueries and this time based on the
+7:017 minutes, 1 secondlocation and the Clauses so we are describing here where the subquery going to be used within the main query so we
+7:087 minutes, 8 secondscan use it in different locations and clauses like the select clause or we can use it in the from clause and this is the most common type for the subqueries
+7:177 minutes, 17 secondsor we can use it before joining tables and we can use it in order to filter the data in the work clouds and in the work clouds as we learned there are two
+7:267 minutes, 26 secondsdifferent sets of operators we can use the subquery together with with the comparison operators the less greater equal and so on or we can use it with
+7:347 minutes, 34 secondsthe logical operators like the in any all and exists so now those are the different types and categories for the
+7:437 minutes, 43 secondssubqueries and we're going to now Deep dive into all of them so now let's go and start with the easiest category the result types of the
+Chapter 5: Subquery Result Types
+7:557 minutes, 55 secondssubqueries now we have different types of subqueries based on the results so this means the amount of data that the
+8:028 minutes, 2 secondssubquery can to return so the first type is the scalar subquery so it is a subquery that it's going to return only
+8:108 minutes, 10 secondsone single value like for example the value three let's have an example for the scalar subquery so in this query for example if you are saying select star
+8:198 minutes, 19 secondsyou will get all columns all the rows from one table but for the scale or subquery we need only one value so how we usually get it is by doing some
+8:278 minutes, 27 secondsaggregations for example if go and say let's get the average of sales so let's execute it and with that in the output
+8:358 minutes, 35 secondswe have only one value the 38 we call such a query as a scolar query so it has only one row and only one column so this
+8:448 minutes, 44 secondsis a scolar query all right so now to the second type we have the row subquery so it is a subquery that going to return
+8:528 minutes, 52 secondsmultiple rows and a single column so we're going to have like values 1 2 3 so it is only one column with multiple rows
+9:009 minuteslet's have an example for the row query as you can see now we are seeing select star from the table orders and now we are getting multiple rows and multiple
+9:099 minutes, 9 secondscolumns but for the row queries we need only one column so you can go over here for example say customer ID and if you
+9:179 minutes, 17 secondsgo and execute it so now if you check the output we have a single column and as well multiple rows so we have like a
+9:249 minutes, 24 secondslist of values and this is what we call a raw query all right so now to the last type we we have the table subquery we
+9:319 minutes, 31 secondsgoing to go and return multiple rows and as well multiple columns like any regular tables so this subquery going to
+9:389 minutes, 38 secondsreturn a lot of values okay so let's see an example of that table query so if you check our example here select star from
+9:459 minutes, 45 secondsorders we got here multiple rows and as well multiple columns and of course we can go and select multiple columns like
+9:539 minutes, 53 secondsfor example the order ID and the order date so if we EXC here in the output we have multiple
+10:0210 minutes, 2 secondscolumns we have two columns and as well multiple rows that's why this kind of queries is as well a table query all right so with that we have learned that
+10:1010 minutes, 10 secondsdifferent types of subqueries based on the result type now we're going to go and learn how to use the subqueries in different locations in our query so
+10:1910 minutes, 19 secondswe're going to start with how to use subquery in the from Clause okay so we typically use the sub
+Chapter 6: FROM Clause Subquery
+10:2910 minutes, 29 secondsqueries in the from CLA in order to create temporary result sets that's act as a table for the main query so it's
+10:3810 minutes, 38 secondslike in some scenarios we cannot use the tables directly from the database we have to prepare it somehow before we do
+10:4510 minutes, 45 secondsour actual query okay so let's check the syntax of the subquery inside the firm Cloud so we start with the usual stuff where we go and say select and few
+10:5410 minutes, 54 secondscolumns that you want to retrieve and then we say okay from usually after the from comes the table name from our database that we want to query but this
+11:0311 minutes, 3 secondstime instead of writing the table name we going to have another scale query so that means we don't Define the table
+11:1011 minutes, 10 secondsname we Define another select statements where we have as well again select a column from specific table and then
+11:1811 minutes, 18 secondsmaybe we have a filter and in order now to tell SQL this is subquery we have to use the parenthesis so we're going to have the parenthesis at the start and at
+11:2611 minutes, 26 secondsthe end this is a subquery this is not the main query and after the parenthesis we can go and Define the ilas for the
+11:3411 minutes, 34 secondsresults that we're going to get from this subquery in many databases this alas is an optional but for the SQL Server we have to go and specify an alas
+11:4311 minutes, 43 secondsso it is a must in SQL Server so again we call this a subquery and the outer query we call it a main query so this is
+11:5111 minutes, 51 secondsthe syntax of the subquery in the from CLA okay so now we have the following task and it says find the products that have a price
+11:5911 minutes, 59 secondshigher than the average price of all products so we're going to do it step by step and here we have two steps the first one is that we have to go and
+12:0712 minutes, 7 secondscalculate the average price of all products and the Second Step we're going to use this value in order to filter the table products in order to find the
+12:1612 minutes, 16 secondsprices that is higher than this average price so let's start with the first step where we're going to find the average price I'm going to select the following
+12:2412 minutes, 24 secondsinformations so product ID price from the table sales products so let's
+12:3312 minutes, 33 secondsgo and excute it so now we have the product and as well the prices and we need this price here in order to compare it with the average price so that means
+12:4212 minutes, 42 secondswe need this price and as well side by side we need the average price so that means we need aggregations and details and that's why we're going to go with
+12:5012 minutes, 50 secondsthe window function average so let's go and do this is is very simple so it's going to be the average
+12:5712 minutes, 57 secondsprice and we don't want to partition the data so it's going to be an over empty and this going to be the average price
+13:0513 minutes, 5 secondslike this so let's go and executed and with that we have calculated the average price so now we have all the informations in the first step we have
+13:1313 minutes, 13 secondsthe average price we have the price and as well the products so now the next step is that we have to go and filter the data to find out all the products
+13:2113 minutes, 21 secondswhere the price is higher than the average that means we will do this step based on those information that we have
+13:2813 minutes, 28 secondsnow so that means we have to go and use the logic of subquery and main query since this is the first step to prepare
+13:3513 minutes, 35 secondsthe data we going to use this as a subquery so we're going to call this a subquery like this and we have to go and
+13:4413 minutes, 44 secondsuse it in the main query so how we're going to do that we have to go and write the main query so it's going to be I'm
+13:5113 minutes, 51 secondsgoing to start over here select and then I will take all the columns from so this
+13:5813 minutes, 58 secondsis the main main query let me just make this a little bit smaller and what we're going to do now so now the main query
+14:0514 minutes, 5 secondsgoing to get the data from the subquery so the whole thing going to be used inside the from close so now in order to
+14:1314 minutes, 13 secondsput the subquery inside the main query we have to go and use the parenthesis so we can to have it at the start and as well at the end and what we usually do
+14:2114 minutes, 21 secondswe go and add like a tab in order to understand okay this is the subquery and then this is the main query so now one
+14:2914 minutes, 29 secondsmore thing that we have to add for the whole subquery in the SQL Server that we have to give it an ilas so you can go and give it any name that you would like
+14:3814 minutes, 38 secondsI usually go with only one character with the T it stands for table so you can use anything that you want but we have an SQL Server to give an ilas for
+14:4614 minutes, 46 secondsthe subquery so now what we are saying we are saying select everything from the subquery if you go over here and excute it you will get the exact same results
+14:5514 minutes, 55 secondsbecause the main query is doing nothing it's saying just select everything from the subquery but now in order to solve the task we are not interested with all
+15:0315 minutes, 3 secondsproducts we are interested only the products where the price is higher than the average that's why we have to go and use the Wear close so we're going to say
+15:1215 minutes, 12 secondswhere the price is higher than the average price so this filtering is done
+15:2015 minutes, 20 secondsin the main query it's not inside the subquery so now that means in the main query we are doing something let's go and excuse it and with that we solve the
+15:2915 minutes, 29 secondstask we are getting now two products where the price is higher than the average price so as you can see it's very simple if the task has multiple
+15:3615 minutes, 36 secondssteps then we can do that using multiple subqueries until we have the main query and we can learn from this that the
+15:4315 minutes, 43 secondssubquery is here is only to support the main query so we are preparing here that all the data that we need in order to
+15:5115 minutes, 51 secondshave the final result for the main query so for this task we cannot go immediately calculating the results we have first Sol for this kind of task we
+15:5915 minutes, 59 secondscannot immediately like put everything in one select query we have first to prepare the data in one subquery and
+16:0616 minutes, 6 secondsthen pass the values for the main query and this is what we mean with the table subquery and here one quick tip for you if you would like to see the
+16:1416 minutes, 14 secondsintermediate results that we are getting from the subquery you can go and highlight the subquery itself without the parenthesis so we are just
+16:2316 minutes, 23 secondshighlighting the subquery you can go now and execute it and with that SQL will not go and execute everything isql going
+16:3116 minutes, 31 secondsto execute only what you are highlighting so this is really nice way in order to see the results of the subquery as you are like debugging or
+16:3916 minutes, 39 secondssearching for errors you can go and see the intermediate results that is used from the main query and of course if you deselect and not highlight anything and
+16:4716 minutes, 47 secondsexecute it's going going to go and execute everything the whole query so this is how we use the table subquery
+16:5516 minutes, 55 secondsinside the from Clause all right so let's have another task and it says rank the customers based on their total amount of sales so again if you check
+17:0417 minutes, 4 secondshere we have like two steps first we have to find the total amount of sales and then after that we have to go and
+17:1117 minutes, 11 secondsrank the customers so again we have like two steps and we can use the subqueries in order to solve it so let's start with the first step where we're going to find
+17:1917 minutes, 19 secondsthe total amount of sales so let's go and select the customer ID and as well the
+17:2617 minutes, 26 secondssales from the table sales orders let's go and execute it so now in
+17:3317 minutes, 33 secondsthe output we have like multiple customers and their sales we have to go and now find the total amount of sales for each customer that means we have to
+17:4117 minutes, 41 secondsgo and use the group buy so we're going to go and summarize the sales so total sales and then group up
+17:5117 minutes, 51 secondsthe data by the customer ID so like this let's go and excuse it now as you can see in the output we have four customers
+17:5917 minutes, 59 secondsand we have the total sales for each customer and with that we have solved the first step we have the total amount of sales for each customer and we have
+18:0718 minutes, 7 secondsnow prepared the data for the next query in order to rank the customers so now I think you're already getting how
+18:1418 minutes, 14 secondsimportant are the subqueries in order to do stepbystep analyzes so this is our subquery now we need the main query so I
+18:2318 minutes, 23 secondswill start preparing it main query like this and let's go first and select every thing so select star from let me just
+18:3218 minutes, 32 secondsmake this a little bit bigger like this and now we have to go and convert this query to a subquery so we need the
+18:3918 minutes, 39 secondsparenthesis so the starting and the ending and for the SQL Server I'm going to give it anus and I would like to push
+18:4618 minutes, 46 secondseverything to the right side so let's go and execute it perfect so it is working with that the subquery is passing the
+18:5418 minutes, 54 secondsdata in the from clouds to the main query now of course the main query is now is used list is just like selecting the data we have to go and calculate the
+19:0219 minutes, 2 secondsrank and for that we have a very nice window function so we're going to go and use the rank so it doesn't need any
+19:0919 minutes, 9 secondsparameters over we have to sort the data order bu so we have to go and sort the data by the total sales descending from
+19:1719 minutes, 17 secondsthe highest to the lowest so we're going to go with the total sales and descending so now as you can see we are using the total sales that we have
+19:2519 minutes, 25 secondsalready prepared in the subquery so with without preparing first the data we will not be able to rank the customers in the
+19:3219 minutes, 32 secondsmain query so that it let's go and execute it and with that SQL sorted our data and we have a nice ranking based on
+19:4019 minutes, 40 secondsthe data that we had from the subquery so this is the highest customer with the sales and then the customer number one
+19:4719 minutes, 47 secondsand so on so again in this task we have like multiple steps and we use the power of the subqueries in order to do it step by step so that's all on how to use the
+19:5619 minutes, 56 secondssubquery inside the from CL okay so now let's see quickly how SQL executed our query so we have here our query and we are querying the table
+20:0420 minutes, 4 secondsorders so the first step is that SQL going to go and identify the subquery and then it going to go and execute it so SQL going to go and execute the
+20:1320 minutes, 13 secondssubquery parts where we are aggregating the data based on the customer ID so once the sub quare is executed the next step of that the result going to be
+20:2220 minutes, 22 secondsintroduced as an intermediate results so these results we will not see it in the output it going to be like
+20:2920 minutes, 29 secondssaved in the memory so now the next step is that SQL going to go to the main query and it's going to execute it based on the intermediate results so that
+20:3820 minutes, 38 secondsmeans the main query will not go back to the original table it going to go and query the intermediate results so here what SQL going to do going to go and
+20:4620 minutes, 46 secondsrank the intermediate results by introducing a new column where we see the ranks 1 2 3 4 and the output of the main query going to be the final results
+20:5520 minutes, 55 secondsso as you can see it's very simple first SQL is executing the subquery and the result of the subquery going to be used in the main query and once the main
+21:0321 minutes, 3 secondsquery is executed we will get the final results so the subquery here is only supporting the main query so those are
+21:1021 minutes, 10 secondsthe steps that SQL uses in order to execute the
+21:1421 minutes, 14 seconds[Music]
+Chapter 7: How DB Executes Subquery
+21:1821 minutes, 18 secondssubqueries so now let's understand how the database server execute the subqueries behind the scenes let's go so now let's say that you are data analyst
+21:2721 minutes, 27 secondsand you are writing a query at the client side where you have a subquery inside the main query so once you go and execute it what going to happen the
+21:3421 minutes, 34 secondsdatabase engine going to go and identify the subquery and in this situation the database going to execute first the subquery so here subquery is like
+21:4321 minutes, 43 secondsselecting and retrieving data from the table orders so that means the database has to retrieve the data from the disk
+21:5021 minutes, 50 secondsstorage from the user data so now once the subquery is executed the result the intermediate results going to be stored
+21:5821 minutes, 58 secondsin the cache so this means the result of the subquery is temporary and as well very fast to retrieve and now once the
+22:0622 minutes, 6 secondsdatabase engine is done with the subquery it's going to go and start executing the main query so let's see in this scenario it's completely depending
+22:1322 minutes, 13 secondson the result of the subquery so that means the main query going to go and interact with the cach storage so this means now the data going to be retrieved
+22:2222 minutes, 22 secondsvery fast from the result of the subquery once it's done it going to forward the result to the database engine and the database engine going to
+22:2922 minutes, 29 secondsforward the results to the client side and at your side you will find the final result and of course once everything is executed the database engine going to go
+22:3822 minutes, 38 secondsand clean up the cache so the subquery results going to be destroyed and removed completely from the cache in order to have a free space for other
+22:4622 minutes, 46 secondsqueries so this is how the database server execute the subqueries behind the
+Chapter 8: SELECT Clause Subquery
+22:5422 minutes, 54 secondsscenes all right so now I'm going to talk about how to use the subquery in the select clouds so now we typically use the subqueries in the select clouds
+23:0323 minutes, 3 secondsto aggregate the data side by side with the columns of the main query okay so let's check the syntax of the subquery
+23:1023 minutes, 10 secondsin the select clouds so we start with the simple stuff where we say okay let's go and select a column that we want to retrieve from specific table so nothing
+23:1923 minutes, 19 secondsnew we are just quaring a table and now what we can do in the SC that not only we can go and select the columns from
+23:2623 minutes, 26 secondsspecific table we can go and insert here inside the select another query like a full query like select from and where so
+23:3523 minutes, 35 secondsagain it's like query inside another query and we call this of course a subquery in order to tell SQL this is a
+23:4223 minutes, 42 secondssubquery we go and add the parenthesis so with us SQL going to understand ahuh this is a subquery and the result of this query going to be used in the
+23:5023 minutes, 50 secondsselect so we can handle it like any other column we can go and give it like an ilos it is here optional and not must to add an ilas so this inner query we
+23:5923 minutes, 59 secondscall it a subquery and the outer query going to be the main query so this is how you put a subquery in the select Clause but there is one rule for this
+24:0824 minutes, 8 secondsquery ADV that the result of this subquery must be scalar query that means the result must be a single value
+24:1624 minutes, 16 secondsbecause otherwise it will not work SQL here is expecting only one value so this is how we use the subquery inside the
+24:2324 minutes, 23 secondsselect CLA all right let's have the following task and it says show the product IDs product names prices and the total number of orders so now if we
+24:3224 minutes, 32 secondscheck the task there is like two parts the first part is that we are showing the details about the products and the second part is that we have to go and
+24:4024 minutes, 40 secondscalculate the total number of orders so let's see what we're going to do first let's go and solve this simple part here where we have the product ID product
+24:4824 minutes, 48 secondsnames and prices so we're going to go and select the product ID and the product and then the price from the
+24:5624 minutes, 56 secondstable s products let's go and execute it so with that we have solved the first part of the task we have the details about the
+25:0525 minutes, 5 secondsproducts now we go and solve the second part we have to go and calculate the total number of orders now this information come from different table
+25:1325 minutes, 13 secondsfrom the products we cannot calculate it from products we have to go and query the orders so now what I'm going to do I'm going to go and calculate this part
+25:2025 minutes, 20 secondsin separate query instead of having it here inside the products so let's have a semicolon in order to have a a second
+25:2825 minutes, 28 secondsquery so we're going to go and select the total number of orders that means we can go simply do account star from the
+25:3525 minutes, 35 secondstable sales orders let me just make it a little bit bigger so we're going to call it total orders and a semicolon as well
+25:4525 minutes, 45 secondsso now if you just execute the whole thing you will get here like two parts in the results first you have the details of the product and the second
+25:5325 minutes, 53 secondspart we have now the total number of orders we have 10 orders but now with that we have like two different queries like separated from each others and we
+26:0226 minutes, 2 secondshave two different results but in the task we have to show all those informations in one result so now what we can do we can put one query inside
+26:1126 minutes, 11 secondsanother query so now if you check the second query the total orders you can see we have only single value so we have a scalar query scalar subquery that's
+26:2026 minutes, 20 secondswhy we can go with this as a subquery like this and I'm going to go and put everything in one line in order
+26:2826 minutes, 28 secondsto see it so let's remove the semicolons we don't need it and now what we're going to do we're going to go and take the whole thing and put it inside the
+26:3726 minutes, 37 secondsmain query so this is the main query and now think about it as new column so I
+26:4526 minutes, 45 secondswill put the query here so it is just one new column in our select but in order to have it as a subquery we have
+26:5226 minutes, 52 secondsto use the parenthesis at the start and at the end and of course we have to go and give it a name so so I'm going to go and use the same name over here so it's
+27:0127 minutes, 1 secondgoing to be as total orders so with that the setup for the subquery is ready and it is inside the select clause in the
+27:1027 minutes, 10 secondsmain query let's go and execute it now as you can see we have everything together we have the three informations the product details and as well side by
+27:1927 minutes, 19 secondsside with the total orders and since it is always the same value it going to go and be repeated for each row so this is
+27:2527 minutes, 25 secondswhat we call scaler sub Square inside the select clause and here again very important to understand if you are using
+27:3227 minutes, 32 secondsa subquery inside the select Clause only the scaler subquery is allowed so for example instead of having one value from
+27:4127 minutes, 41 secondsthe aggregation we can go and use the order ID so let's see what going to happen we will get an error it going to
+27:4827 minutes, 48 secondssays subquery is returning more than one value and this is not allowed because we are using the subquery in the select CLA
+27:5527 minutes, 55 secondsso that's why we have to have only one value and by using the aggregation you will get one value so let's repair it and it's working and now again if you'd
+28:0428 minutes, 4 secondslike only to see the results from the subquery what you can do you can go and highlight the subquery like this without
+28:1128 minutes, 11 secondsthe parenthesis of course and you go and execute it and with that you can see in the output the 10 this is the intermediate results that's going to be
+28:1928 minutes, 19 secondspassed to the main query and if you want the whole thing to be executed just like unmark it and execute and with that everything can be executed the sub query
+28:2828 minutes, 28 secondsand the main query so this is the scalar subquery in the select clouds okay so now let's see quickly how SQL executed this query step by step so this is our
+28:3728 minutes, 37 secondsoriginal query and we need two tables from our database for it so the first step is that is we going to go and identify the subquery and it's going to
+28:4528 minutes, 45 secondsgo and execute it so this is the first step so the query is targeting the ordor table and we are just simply doing count
+28:5328 minutes, 53 secondsso in the output we will get an intermediate result where we are counting the number of rows of the orders now the next step with that isq
+29:0029 minutesgoing to go and pass this value to the main query so this is the second step and if you go and pass this value to the
+29:0829 minutes, 8 secondsmain query it's going to look like this so you are saying product ID product and the 10 so after SQL prepared the main
+29:1529 minutes, 15 secondsquery is going to go and execute it so this time we are targeting the products and in the outut we will get all the informations from the product without
+29:2329 minutes, 23 secondsany filter because here we don't have any work clouds and the final results we will get it like this so we will have the product ID the product and the total
+29:3129 minutes, 31 secondsthat we got it from the subquery so as you can see here the subquery here is a scaler subquery where we have only one single value so again it's very simple
+29:4029 minutes, 40 secondsalways SQL starts with the subquery and then it's going to go and pass the values to the main query and at the end
+29:4729 minutes, 47 secondsthe main query can to be executed and we will get the final result from it so this is how SQL executed our query
+Chapter 9: JOIN Clause Subquery
+29:5829 minutes, 58 secondsall right next we're going to talk about how to use the subquery in the join Clause all right so now as we are joining tables in SQL sometimes we have
+30:0730 minutes, 7 secondsto go and prepare the data before doing the join to dynamically create a result set for joining with another table so
+30:1430 minutes, 14 secondsagain here we cannot join tables directly we have to do a preparation step before doing the joins okay let's have the following task and it says show
+30:2330 minutes, 23 secondsall customer details and find the total orders of each customer now of course in SQL you don't have only one solution you
+30:3030 minutes, 30 secondshave multiple Solutions but I would like to solve this task using the subquery so now if you check the task we have like two parts the first part we have to show
+30:3830 minutes, 38 secondsall the customer details and the second part we have like here an aggregation find the total orders of each customer so now let's solve those different parts
+30:4730 minutes, 47 secondsusing two different queries let's start with the easiest one show all customer details so I think this is very simple
+30:5330 minutes, 53 secondsso select star from sales cust customers so let's go and execute it so in the
+31:0131 minutes, 1 secondoutput we have all the details about the customers and we have solved the first part very simple now let's go and solve the second part we have to find the
+31:0931 minutes, 9 secondstotal number of orders of each customer that means let me just have a semicolon over here we have to go to the table
+31:1731 minutes, 17 secondsorders so let's go and select first the order ID customer ID from the table sales orders like this
+31:2631 minutes, 26 secondsso I will just highight light the second query and executed now in the output we have 10 orders and we have the different customers now in order to find the total
+31:3531 minutes, 35 secondsorders for each customer we have to go and use the group Pi in order to do that it's very simple we're going to go over here and say so count let's go with the
+31:4431 minutes, 44 secondsstar and then we're going to go and group up the data by the customer ID I will go and call this total orders so
+31:5331 minutes, 53 secondslet's go and execute only these parts and with that we have four customers and we have have the total number of orders so with that we have solved the second
+32:0232 minutes, 2 secondspart of the task so now what I'm going to do I'm going to go and execute both of those queries using the semicolon separately like this I will just make
+32:1032 minutes, 10 secondsthis a little bit bigger so let's go and execute it now in the output we have the two results all details about the customers and the total number of orders
+32:1932 minutes, 19 secondsfor each customer so now what we want to do is to go and combine those two results in one and in order to do that
+32:2632 minutes, 26 secondswe can use the joint so now we have to think about what is the first query what is the second query since the first
+32:3332 minutes, 33 secondsquery returns all the customers that we have in the database I would like to have this as the left table and since in the second query we have only four
+32:4232 minutes, 42 secondscustomers I would like to have it then as the right table and I will go with the left join so that I don't miss any
+32:4932 minutes, 49 secondsCustomer because if I do the inner join I will lose the customer number five so let's go and do that so this is the first query in the main query so so I'm
+32:5832 minutes, 58 secondsgoing to call this main query and now I'm going to give this as well an ilas like the C and now we going
+33:0533 minutes, 5 secondsto go and join this table from the database together with the results the output of this query so that means we're
+33:1433 minutes, 14 secondsgoing to do it like this leftt join and now we're going to join with a subquery so we will have our parenthesis I will
+33:2133 minutes, 21 secondsjust put here few spaces so that it's clear it is a subquery and we need for this an ilas so let's go and say for
+33:2933 minutes, 29 secondsexample the O so with that we are joining a table with the result of a subquery and now of course what is missing is joining the tables using a
+33:3833 minutes, 38 secondskey now if you check the two results you can see in both queries we have the customer ID that's why we're going to
+33:4433 minutes, 44 secondsjoin with the customer ID so on then the customer
+33:5033 minutes, 50 secondsID with the customer ID from the subquery like this so we have everything
+33:5833 minutes, 58 secondslet's go and execute it now as you can see in the output we have all the details about the customer and as well
+34:0534 minutes, 5 secondstogether with the total number of orders for each customer together with the total number of orders for each customer and as you can see we didn't miss any
+34:1434 minutes, 14 secondscustomers so we have all the customers from the database and we can see that Anna doesn't have any orders now you might say you know what we have here the
+34:2134 minutes, 21 secondscustomer ID twice so what I'm going to do I will select all the columns from the customers but from the subquery I'm
+34:2934 minutes, 29 secondsinterested only on the total orders so like this let's go and execute it let's make this little bit smaller so now the
+34:3734 minutes, 37 secondsresults are really clean we have all details from the customers and as well the total orders of each customer and of course as we learned if you would like
+34:4534 minutes, 45 secondsto check the results from only the subquery you go and highlight it and execute it so as you can see you can put the subqueries almost everywhere and
+34:5434 minutes, 54 secondsthis is how we use subqueries inside joins okay so now we're going to focus on how
+Chapter 10: WHERE Clause Subquery
+35:0235 minutes, 2 secondsto use the subquery in the wear Cloud so now in scale as we learned we can go and filter the tables using the wear clouds
+35:1035 minutes, 10 secondsby using like static values but now in real data projects we're going to go and filter the data based on like complex
+35:1635 minutes, 16 secondslogic so now in order to prepare this complex logic we go and use the subqueries in order to make like Dynamic
+35:2435 minutes, 24 secondsfiltering for our main tables and now in order to filter data using the wear Cloud we have to go and use operators and we can split it into like two groups
+35:3335 minutes, 33 secondswe have the comparison operators and another sets we can call it logical operators or sometime we call it subqueries operators so now first we're
+35:4135 minutes, 41 secondsgoing to talk about the comparison operators so there are operators that we can use in order to compare two values in order to help us filtering the data
+35:4935 minutes, 49 secondsbased on specific condition and now in SQL Basics we have learned that we have different comparison operators and they are very simple so in order to compare
+35:5735 minutes, 57 secondstwo values we have operator like the equal we have as well not equal the opposite so we have greater than less
+36:0436 minutes, 4 secondsthan and as well we have greater than or equal to and the last one we have less than or equal to so they are very simple
+36:1236 minutes, 12 secondsnow instead of comparing to values we're going to go and compare a value with the result of subquery using the comparison operators all right let's check the
+36:2136 minutes, 21 secondssyntax of the subquery inside the work clouds using the comparison operators so we start with the standard stuff where we say select few columns that we want
+36:2936 minutes, 29 secondsto retrieve and we want to get the data directly from specific table in our database and now we come to the we condition where we want to filter the
+36:3736 minutes, 37 secondstable so we say where and then we select specific column from the table one now since we are talking about the comparison operators we can go with the
+36:4536 minutes, 45 secondsoperator for example equal and usually we go and specify here like static value like a number or string but instead of
+36:5336 minutes, 53 secondshaving a static value what we can do we can get the value from another select statements another query like here for
+37:0037 minutessaying select a column from table two and with a filter so now whatever comes from this subquery going to be used in
+37:0737 minutes, 7 secondsorder to filter the table number one and of course we are telling SQL this is a subquery by defining the parenthesis at
+37:1537 minutes, 15 secondsthe start and at the end and the outer query going to be the main query so as you can see we are using the subquery in order to filter the main query and here
+37:2437 minutes, 24 secondsin SQL if you're using subquery with the comparison operators we have rule the subquery must be a scalar subquery so
+37:3137 minutes, 31 secondsonly one single value so that's all about how to use the subquery in the we CLA using the comparison operators all
+37:3837 minutes, 38 secondsright so now we have again the same task and it says find the products that have a price higher than the average price of
+37:4637 minutes, 46 secondsall products we have Sol this task already using the subquery inside the from CLA but now we're going to go and solve it again using the subquery but
+37:5437 minutes, 54 secondsthis time inside the wear CLA so let's it step by step let's go and get the informations that we need so we need the
+38:0138 minutes, 1 secondproduct ID we need the price from the table sales products so let's go and
+38:0938 minutes, 9 secondsexecute it so now we got the list of all products but we have to go and filter those informations using the column
+38:1638 minutes, 16 secondsprice so that in the result we got all the products but we don't need all the products we need only the products where the price is higher than the average
+38:2538 minutes, 25 secondsthat means we have to go and filter the table based on the values of the price so now in order to do that what we're going to do we're going to use the wear
+38:3338 minutes, 33 secondsCLA and we have to go and filter the data based on the price and since we need higher than we're going to go and use the comper operator higher than and
+38:4138 minutes, 41 secondsnow next we need the value average price so how we going to do it we don't have the average price like out of the box in
+38:4838 minutes, 48 secondsthe table products we have to go and calculate it that's why we're going to go and write another query where we're
+38:5438 minutes, 54 secondsgoing to go and find the average price price from the table sales products like
+39:0239 minutes, 2 secondsthis so now let's go and highlight it and then executed and with that we got now the average price of all products and as you can see in the output we have
+39:1139 minutes, 11 secondsonly one single value so this is a scaler query so now what we need we need this value in order to be used in order
+39:1939 minutes, 19 secondsto filter the first query so that's why the first query is the main query bigger
+39:2639 minutes, 26 secondsthe second one is the subquery that going to support the main query in order to filter the data so now what we're going to do we're going to take the
+39:3539 minutes, 35 secondssubquery and use it in the work cloud and now of course you have to tell scl this is a subquery that's why we have to put it inside two parenthesis so with
+39:4439 minutes, 44 secondsthat we have the subquery inside the wear cloud in order to filter the main query so let's go and execute it and now
+39:5139 minutes, 51 secondsas you can see in the output we have now only two products where the price is higher than the average price so with that we have sold the task but this time
+40:0040 minutesusing the subquery in the we clouds in order to filter the main query and of course in order to see this value in our
+40:0640 minutes, 6 secondsselect since it is scalar subquery we can as well go over here and put it in our select just in order to see the
+40:1340 minutes, 13 secondsvalue so average price so let's go and execute it and with that we can see as well in our results the average price so
+40:2140 minutes, 21 secondsthis is how we use the subquery in the work clouds using the comparison operator okay so let's see quickly how is execute our query step by step so as
+40:2940 minutes, 29 secondsusual first isql going to go and identify the subquery it's going to be our select average price and so on and now the next step isql going to go and
+40:3740 minutes, 37 secondsexecute our subquery so it is based on the products and since we are doing aggregations without group buy at the output we will get only one value so the
+40:4640 minutes, 46 secondsaverage going to be 20 this value is stored intermediately in the memory so we will not see it in the output isql going to go and pass this value to the
+40:5540 minutes, 55 secondsmain query so the main query going to look like this we are selecting few columns from the table and we are filtering the database on the price that
+41:0341 minutes, 3 secondsis higher than the value 20 that we got it from the subquery so now once SQL have everything for the main query SQL
+41:1141 minutes, 11 secondsgoing to go and execute it so SQL going to go to the product and only select the products where the price is higher than 20 so it's only those two rows and in
+41:2041 minutes, 20 secondsthe output we will get the final results the two products as well so product ID and product price so that's it it's very simple this is how SQL executed our
+41:2941 minutes, 29 secondsquery so as usual first starting with the subquery passing the value to the main query and at the end so the main query can to be executed with the
+41:3741 minutes, 37 secondsinformations from the subquery and we will get at the end the final results so that's
+Chapter 11: IN Operator Subquery
+41:4441 minutes, 44 secondsit all right so now we're going to talk about the second group of operators and we're going to start with the in operator so what is an operator as we
+41:5341 minutes, 53 secondslearned before In the comparison operators we can go and filter the database Bas on only one single value but now in some scenarios we have to go
+42:0042 minutesand filter the data based on multiple values not only one in this case we can go and use the in operator so if you go and use the end operator it's going to
+42:0942 minutes, 9 secondsgo and check whether the value matches any value from a list so a list of multiple values if it matches any of
+42:1642 minutes, 16 secondsthem so we will get it true okay so now let's have a quick look to the syntax of the subquery using the in operator so we
+42:2442 minutes, 24 secondsstart with the classic stuff where we say okay we would like to retrieve the column one column two from the table one and we want to filter the data based on
+42:3242 minutes, 32 secondsthe column from the table one now after specifying the column we going to use the in operator and after that we can go
+42:3942 minutes, 39 secondsand specify static values but since we are talking about the subqueries the values going to come from another query so here we have another select
+42:4842 minutes, 48 secondsstatements from table two and we filter the data for this query and now the result of this subquery going to be used
+42:5542 minutes, 55 secondsin order to filter Thea using the in operator and now the big difference between the in operator and the comparison operators is that the
+43:0343 minutes, 3 secondssubquery is allowed to have multiple rows so there is no rule about having like one single value scaler subquery we
+43:1243 minutes, 12 secondscan have in the result a list of multiple values so this is the syntax of the subquery using the in operator all
+43:2043 minutes, 20 secondsright let's practice using this task it says show the details of orders made by customers in Germany so let's let's see
+43:2743 minutes, 27 secondshow we can solve this task first it needs the details of orders so as we know we have the
+43:3343 minutes, 33 secondstable sales orders so let's go execute it so in the output we have all orders and with all details but for the task we
+43:4243 minutes, 42 secondsdon't need all the orders we need only the orders that made by customers from Germany so now if you check the table orders you don't find any informations
+43:5043 minutes, 50 secondsabout the countries right so we have to go and get it from another table and as we know we can find these informations in the table customers so let's build
+43:5943 minutes, 59 secondsanother query so let's say select star from sales customers like this so let's go and
+44:0844 minutes, 8 secondsexecute only the second query like this now as you can see in the customers we have the country column and this is exactly what we need so now let's make a
+44:1744 minutes, 17 secondslist of all customers from Germany so we don't need all customers we need only the one that come from Germany that's why we're going to go and use the we
+44:2444 minutes, 24 secondsclous and we say country equal to the value Germany like this so let's go and
+44:3244 minutes, 32 secondsexecute it again and check the results now in the output we have our German customers number one and number four so now we're going to go and use this
+44:4044 minutes, 40 secondsinformation in order to filter the table orders so let's go back to the table orders over here and here we have the customer ID informations and as you can
+44:4944 minutes, 49 secondssee we need the orders where the customer is either one or four now in order to filter that we're going to go to the first query and use the we CLA
+44:5844 minutes, 58 secondslike this and say the customer ID so now since we have like two values one on four we can go and use the operator in
+45:0745 minutes, 7 secondsso let's go and use the in and let's go and build the list so let's go and have the one and four so let's go and execute
+45:1545 minutes, 15 secondsit now we can see the results we have the orders but only from the customers one and four so with that we have solved
+45:2245 minutes, 22 secondsthe task we have the details of orders made by customers in Germany right now of course this is really bad solution because what about if we get like in the
+45:3145 minutes, 31 secondsfuture new customer you don't want to go and keep adding here like values and so on for each time you have a new customer
+45:3845 minutes, 38 secondswe want to make the values for this list to be dynamic so we don't need a static value we need like Dynamic values and we
+45:4645 minutes, 46 secondscan use the subqueries in order to retrieve those informations right and we have it already in the second query so let's go back to the second query over
+45:5445 minutes, 54 secondshere we need only those two values one and for that's why we're going to go to the query and say okay let's retrieve
+46:0246 minutes, 2 secondsthe customer ID so let's go and execute it again and with that we have with the one on four exactly like we have it here in the first query and of course in the
+46:1046 minutes, 10 secondsfuture if there's like another customer that come from Germany this list going to be a little bit longer so this query going to always retrieve all the
+46:1846 minutes, 18 secondscustomer IDs that have the country equal to Germany so now what we're going to do we're going to take this as a
+46:2546 minutes, 25 secondssubquery let let's go and get everything from it and now put it instead of those static values so of course we're going to go now and put few spaces to the
+46:3446 minutes, 34 secondsright side in order to understand this is subquery and of course here we don't use any oses so now what we are doing
+46:4146 minutes, 41 secondsthe results from this subquery going to be used in order to filter our main query so let me just call it main
+46:5146 minutes, 51 secondsquery like this and make this smaller so let's go and execute it and now we are getting the same results we are getting
+46:5846 minutes, 58 secondsall the orders from only the customers one and four where they come from Germany and this informations come dynamically from the subquery and we
+47:0747 minutes, 7 secondsdon't have to worry about new customers from Germany it's going to be added here automatically and this query going to always return all the orders from
+47:1447 minutes, 14 secondsGermany so this is the power of the subquery together with the in operator if you are having like multiple values multiple rows so we have solved the task
+47:2347 minutes, 23 secondsall right now one more thing let's say that the task is exactly the opposite it says show the details of orders made by
+47:3047 minutes, 30 secondscustomers who don't come from Germany so now here there's like two ways in order to do it either you go to the subquery and you say you know what the country
+47:3847 minutes, 38 secondsshould not be equal to Germany so if you go and execute it you will get all the customers IDs that are not from Germany
+47:4647 minutes, 46 secondsand if you execute the whole thing you will get all the orders where the customers are not from Germany so either you do that or you stay with the equal
+47:5447 minutes, 54 secondsto Germany but you go and convert the whole logic by using the operator not so now we are saying the customer ID should
+48:0248 minutes, 2 secondsnot be equal to one of those values so it should not be equal to one or four and for that we are using the not in
+48:1048 minutes, 10 secondsoperator so let's go and execute it so now with that we are getting all the orders where the customers don't come from Germany by just using ntin operator
+48:2048 minutes, 20 secondsso that's all about the n in and the in operators all right so now let's see step by step how isq execute our query so we are targeting two tables the
+48:2848 minutes, 28 secondscustomers and the orders so the first step is that SQL going to go and identify the subquery and it's going to go and executed so the subquery here is
+48:3648 minutes, 36 secondsfiltering the data based on the country so the query going to be executed and in the output we will get only two rows so
+48:4448 minutes, 44 secondsit is one column with multiple rows this is the row subquery and this is our intermediate results where it's going to be passed to the main query so our main
+48:5248 minutes, 52 secondsquery going to look like this we are selecting few informations from the orders and we are filtering the table orders based on the customer ID where we
+49:0049 minutesare saying the customer ID must be one of those values one or four so the subquery here is supporting the main
+49:0749 minutes, 7 secondsquery with the informations for the filter now once SQL have everything SQL going to go and execute our main query and this going to be like the following
+49:1649 minutes, 16 secondsso we will start with the first row and here the customer ID is equal to two so the value two is not equal to one or
+49:2349 minutes, 23 secondsfour that's why this rule will be excluded from the fin final results now let's move to the second row we have here the value three and the value three
+49:3249 minutes, 32 secondsis not equal to one of those values that's why this value going to be as well failing so we will not have it at the output and then it's going to go to
+49:4049 minutes, 40 secondsthe next one now this time the customer ID is one and it is equal to one of those values it's equal to one so we
+49:4749 minutes, 47 secondshave a match that's why this row will be included to the results and the same thing for the next row because we have
+49:5449 minutes, 54 secondsthe customer ID one and so on now after checking all those customer IDs whether they are in the list one or four we will
+50:0150 minutes, 1 secondget the final results where we have here all the orders where the customer ID either one or four so this is how SQL
+50:0850 minutes, 8 secondsexecuted the end operator using the subqueries okay so now moving on to the
+Chapter 12: ANY, ALL Operators Subquery
+50:1650 minutes, 16 secondsany operator so we can go and use the any operator in order to compare a value if it matches any value from a list so
+50:2550 minutes, 25 secondsthat means we can go and use it in order to check whether a condition is true for at least one of the values in a list okay so now let's check quickly the
+50:3350 minutes, 33 secondssyntax of the subquery using the any and all operators so as we learned before we can go and use a subquery inside the wear cloud in order to filter the main
+50:4250 minutes, 42 secondsquery using like the comparison operators like here less than now the syntax of the any operator is that you're going to go and use the
+50:5050 minutes, 50 secondscomparison operator and after that immediately you use the keyword any and for the all operator going to be exactly the same where you're going to go and
+50:5950 minutes, 59 secondsput after the conversion operator the keyword all so the syntax is very simple we just add those keywords so let's
+51:0651 minutes, 6 secondspractice using the following task find female employees whose salaries are greater than the salaries of any male
+51:1451 minutes, 14 secondsemployee so that means we want to go and compare the salaries between the male and female and specifically we are searching for female employees whose
+51:2251 minutes, 22 secondssalary is greater than at least one male employee so let's it step by step let's go and start selecting few informations
+51:3051 minutes, 30 secondslike for example the employee ID and first name gender salary from the
+51:3951 minutes, 39 secondstable sales employees so let's go un excuse it so now we have like five employees three of them are male and two
+51:4751 minutes, 47 secondsare female so now since we want to compare the data between male and female let's go and create two queries the first one is filtering the data base on
+51:5551 minutes, 55 secondsthe gender so the first one is for the female so and we can go and remove this information over here let me just make
+52:0352 minutes, 3 secondsthis little bit smaller and zoom out and the second query it's going to be the exact opposite let's go and get employee
+52:1252 minutes, 12 secondsinformations for the male so let's go and excuse it now the first results are the female employees and the second one
+52:1952 minutes, 19 secondsare so now for the first result is for the female employees and the second one is for the male employees so now what do we need in the output we need the female
+52:2852 minutes, 28 secondsemployees that means this is going to be our main query so we are focusing on the female employees and we are using the
+52:3752 minutes, 37 secondsmale employees only as a filter and what we need we need only the salary informations that's why we can prepare
+52:4452 minutes, 44 secondsit like this I will just put everything in one line to make it clear so this is going to be our subquery so now we're
+52:5252 minutes, 52 secondsgoing to go and work with the main query where we're going to add one more filter where we're going to filter the data based on the salary right so we're going
+53:0053 minutesto say if the salary is greater than and now we need the values from the subquery right so this is our subquery we're
+53:0953 minutes, 9 secondsgoing to put it like this and don't forget about the parenthesis at the start and at the end and I would like still to have those two uh queries so
+53:1853 minutes, 18 secondslet's go and execute it and now we will get an error and that's because our subquery is returning multiple rows and
+53:2553 minutes, 25 secondsthis is not acceptable we are using the comparison operator and SQL expect from the subquery to have
+53:3253 minutes, 32 secondsscaler subquery so only one single value but now in order to solve this issue we can go and use the logical operators
+53:3953 minutes, 39 secondseither all or any so now since we are saying it's enough for the salary of the female employee to be higher than at least one male employee we will go with
+53:4853 minutes, 48 secondsthe operator any so let's go after the comparon operator and have the keyword any and let's go and execute it again
+53:5653 minutes, 56 secondsagain and now as you can see in the output we got only one female employee where her salary is higher to one of those male employees so let me just go
+54:0554 minutes, 5 secondsand get the first name as well from the second query just to have it like this so now if you go and compare the salary
+54:1254 minutes, 12 secondsof Mari it is not higher than Michael but it is higher than Frank and Kevin and since we are using the any operator
+54:2054 minutes, 20 secondsit's enough for Mary to have salary higher to one of those values in this case it's higher than both Frank and given and the condition is fulfilled
+54:2854 minutes, 28 secondsthat's why we are getting the marry and the other female let me just check who do we have else so we have Carol his salary is less than all the salaries of
+54:3854 minutes, 38 secondsthe male employees so it must be at least higher than one of the male employees so with that we have solved the task right all right so now we have
+54:4554 minutes, 45 secondsanother operator that is similar we call it the all operator we can go and use it in order to compare a value if it
+54:5354 minutes, 53 secondsmatches all values in a list so that means we can go and use it if we need to check whether a condition is true every
+55:0155 minutes, 1 secondvalue in a list I know that might sound a little bit complicated but don't worry about it we can have examples now let's say that our task says find female
+55:0855 minutes, 8 secondsemployees whose salary are greater than the salaries of all male employees so that means now the condition is more
+55:1755 minutes, 17 secondsrestrictive Mary should now has a salary higher than every male employee so it should be higher to all those values
+55:2655 minutes, 26 secondsthat we we have from the male employees and of course in this scenario it's not because we have Michael Mary has less
+55:3355 minutes, 33 secondssalaries than Michael and this is a problem because Mary should has higher salary than everyone so let's go and try
+55:4055 minutes, 40 secondsit if I go and write here all and let's go and execute it you will see we will not find any results that fulfill this
+55:4755 minutes, 47 secondsrequirements so we don't have any female employee who her salary is higher than all male employees and that's because we have a very small data sets so this is
+55:5655 minutes, 56 secondshow we use all and any operators in our subqueries in SQL all right so with that we have covered almost everything about
+56:0456 minutes, 4 secondshow to use the subqueries in different locations and clauses but we didn't talk about the exist operator and that's because I would like you to understand a
+56:1256 minutes, 12 secondsvery important Concept in the subqueries where we have two different types of the subqueries based on the dependencies the
+56:1956 minutes, 19 secondsnoncorrelated and correlated subqueries and after that we're going to go back to the exist operator
+Chapter 13: Correlated Vs Non-Correlated Subqueries
+56:2956 minutes, 29 secondsall right friends so now we come to the part where it is little bit complicated about the subqueries now we're going to talk about the dependencies between the
+56:3756 minutes, 37 secondssubquery and the main query so far all the examples and the subqueries that we have learned were a noncorrelated
+56:4456 minutes, 44 secondssubquery a noncorrelated subquery means a subquery that can run independently from the main query so that means the
+56:5256 minutes, 52 secondssubquery is like Standalone query but in the other hand we have the exact opposite type of the subquery we have
+56:5956 minutes, 59 secondsthe correlated subquery a correlated subquery is a subquery that relies on values from the main query for each row
+57:0857 minutes, 8 secondsit processes so that means the subquery here is completely depending on the main query so I know this might be a little
+57:1657 minutes, 16 secondsbit confusing that's why we can have the following very simple sketch in order to exactly understand how this works so as
+57:2357 minutes, 23 secondsusual we have a database tables and now this time SQL going to go and start executing the main query first this is
+57:3157 minutes, 31 secondsthe first thing happens so the main query going to go and query the database in order to get results and SQL going to
+57:3957 minutes, 39 secondsprocess the results row by row so now what going to happen the main query going to go and pass the first row informations to the subquery so now the
+57:4857 minutes, 48 secondssubquery going to get the data from the main query so SQL going to execute the subquery so here the subquery going to
+57:5557 minutes, 55 secondsreturn a value like for example one so here it's very important to understand that now the SQL or the main query going
+58:0258 minutes, 2 secondsto check is there a result from the subquery in this example yes we have a results so here scl is checking the
+58:1058 minutes, 10 secondsoutput for the subquery for the first row so if there is a result SQL going to go and return the row in the final
+58:1858 minutes, 18 secondsresult so this is the whole iteration happened only for the first row so we're going to process the whole thing again
+58:2558 minutes, 25 secondsfrom the start for the second row so the main query going to get the second row from the database and it going to pass it to the subquery once the subquery
+58:3458 minutes, 34 secondsgets this new informations SQL going to go and execute the subquery once again so now let's say that after executing
+58:4158 minutes, 41 secondsthe subquery there were no results so the subquery is not returning anything after the execution so now what can
+58:4958 minutes, 49 secondshappen SQL and the main query going to check okay there is no result from the subquery and this means this row should
+58:5758 minutes, 57 secondsbe excluded and not presented in the output so we will not see this row at the output so as you can see SQL is
+59:0459 minutes, 4 secondsexecuting the subquery once again for the second row so this will keep happening as long as we have Row for
+59:1259 minutes, 12 secondsexample we have another row the main query going to pass it to the subquery the subquery going to be executed for the third time and the result of the
+59:1959 minutes, 19 secondssubquery is going to be one so the same thing going to happen SQL going to check it okay we have a value so this row is allowed to be in the final results and
+59:2859 minutes, 28 secondsso on the cycle going to keep repeating for each row that's going to be retrieved from the main query and once
+59:3559 minutes, 35 secondswe have processed all the rows the final result can be presented in the output so what we have understood so far the correlated subqueries is always
+59:4459 minutes, 44 secondsdepending on the main query and the subquery going to be executed for each row that we're going to get from the
+59:5159 minutes, 51 secondsmain query so in this example we have four rows and the subquery is executed four times so this is how the correlated
+59:5959 minutes, 59 secondssubquery works it's a little bit more complicated than the noncorrelated subquery the noncorrelated subqueries
+1:00:061 hour, 6 secondsare really straightforward so first the subquery going to go and execute the database only once and the output of the subquery going to be like an
+1:00:141 hour, 14 secondsintermediate result that going to be used from the main query so the main query going to go and query the intermediate results and in the output
+1:00:231 hour, 23 secondswe're going to get the final results so you see in the execution of the noncorrelated subquery it is straightforward there is no iterations
+1:00:311 hour, 31 secondseverything going to be executed only once so now if you compare them side by side you can see that with the non-correlated subquery it is completely
+1:00:401 hour, 40 secondsindependent from the main query so that means the subquery going to be executed only once and after that SQL going to go
+1:00:471 hour, 47 secondsand it will execute the main query only once using the result from the subquery but on the left side the subquery is
+1:00:541 hour, 54 secondsgoing to be executed multi times and it is completely depending on the main query and there is like an iteration for
+1:01:011 hour, 1 minute, 1 secondeach row that can be retrieved from the main query so the process going to be cycling until all the ruls are processed
+1:01:091 hour, 1 minute, 9 secondsand this is exactly how the correlated and the noncorrelated subqueries work in SQL all right so now let's have the following task and it says show all
+1:01:181 hour, 1 minute, 18 secondscustomer details and find the total orders of each customer we have already solved this task and you know in SQL we don't have only one query in order to
+1:01:261 hour, 1 minute, 26 secondssolve something we have multiple ways in order to do it so we solve this task before using the subqueries and the joins now we're going to go and solve
+1:01:341 hour, 1 minute, 34 secondsthis task using subquery in the select cloud and as well using the correlated subqueries so again let's do it step by
+1:01:431 hour, 1 minute, 43 secondsstep it's very simple first we need all the customer details so as we learned select star from sales customers so if
+1:01:521 hour, 1 minute, 52 secondsyou execute it you will get all the details of all customers now we need to find the total number of orders of each customer now before we have solved this
+1:02:011 hour, 2 minutes, 1 secondusing a simple query where we have used the count function together with a group I but this time we're going to do it little bit different so let's go and
+1:02:101 hour, 2 minutes, 10 secondswrite query saying select count star from the table sales orders so now let's
+1:02:191 hour, 2 minutes, 19 secondsgo and execute it with that we have the total number of orders so let's go and take this subquery and use it in the
+1:02:271 hour, 2 minutes, 27 secondsselect so we are using it as a scaler subquery so let's just put it over here and this is the main query and in order
+1:02:361 hour, 2 minutes, 36 secondsto make this as a subquery what we're going to do we're going to have the parenthesis and we're going to say that total sales so now let's go and excuse
+1:02:441 hour, 2 minutes, 44 secondsit so now as you can see we have here all the details about the customers and we have the total sales but we have one issue we don't need just the total order
+1:02:511 hour, 2 minutes, 51 secondswe need the total orders for each customer so each customer has different total orders so we cannot have like the
+1:02:581 hour, 2 minutes, 58 secondsfollowing setup we cannot say Group by customer ID and then you have like here the customer ID and so on so if you go
+1:03:071 hour, 3 minutes, 7 secondsand execute it you will get a problem and that's because if you go and execute this subquery over here you will got like multiple rows and multiple columns
+1:03:161 hour, 3 minutes, 16 secondsso you have like a table query and this type of subquery is not allowed to be used in the select Cloud right we have
+1:03:221 hour, 3 minutes, 22 secondsto have only scaler subquery so that's why we cannot do that so we have to go and remove all those
+1:03:301 hour, 3 minutes, 30 secondsstuff but we can go and solve it using the correlated subqueries so now the subquery is completely independent from
+1:03:381 hour, 3 minutes, 38 secondsthe main query so in order to correlate it what we're going to do we're going to go and connect it so I'm going to give aliases for the tables and I'm going to
+1:03:461 hour, 3 minutes, 46 secondssay where the customer ID equal to the customer ID from the main query from the
+1:03:541 hour, 3 minutes, 54 secondscustomers so again we have connecting the customer ID from the orders in the subquery with the customer ID from the
+1:04:021 hour, 4 minutes, 2 secondstable customers that comes from the main query so now we are saying okay execute this only for a specific customer not
+1:04:091 hour, 4 minutes, 9 secondsfor the whole table so let's go and excuse it so now in the output we have the total sales for each customer and we
+1:04:171 hour, 4 minutes, 17 secondsdon't have here like the total sales in the whole table orders and that's because what is happening for each row the subquery going to be executed so for
+1:04:251 hour, 4 minutes, 25 secondsthe customer number one this query going to be executed like this count the total number of orders where the customer ID
+1:04:341 hour, 4 minutes, 34 secondsequal to the one so let me just show you what this means if I go and remove this from here and just put the number one so
+1:04:411 hour, 4 minutes, 41 secondsif I go and execute this you will see the customer ID one has three orders and let just put it back and execute and the
+1:04:501 hour, 4 minutes, 50 secondssame thing going to happen for each customer so for each customer for each row this subquery going to be executed and it can be filtered with that
+1:04:581 hour, 4 minutes, 58 secondscustomer ID that comes from the main query so this is another way in how to solve this task using the correlated subqueries so now let's summarize and
+1:05:061 hour, 5 minutes, 6 secondsunderstand quickly what are the differences between the non-correlated and the correlated subqueries so now if you are talking about the definition the noncorrelated subquery are subqueries
+1:05:151 hour, 5 minutes, 15 secondsthat are independent of the main query but in the other hand the correlated subqueries are dependent of the main query and now if you're are talking
+1:05:241 hour, 5 minutes, 24 secondsabout the execution the non-correlated subqueries going to be executed only once and then the results going to be used by the main query but by the
+1:05:321 hour, 5 minutes, 32 secondscorrelated subqueries the subquery going to be executed for each row that we have from the main query and as we learned
+1:05:391 hour, 5 minutes, 39 secondsfor the noncorrelated subqueries we can execute it on its own so we can go and select it and execute it but the correlated subqueries we cannot execute
+1:05:481 hour, 5 minutes, 48 secondsit on its own so we have to execute always the whole thing and if you are talking about which one is easier I think it's clear that that the
+1:05:551 hour, 5 minutes, 55 secondsnon-correlated subqueries are easier to write and to read and in the other hand the correlated subqueries are harder to read and as well it's complex now if we
+1:06:041 hour, 6 minutes, 4 secondsare talking about the performance of the database since the correlated subquery is going to be executed only once this of course going to lead it to have
+1:06:111 hour, 6 minutes, 11 secondsbetter performance because things are really straightforward and not complicated but in the other hand with the correlated subqueries there is more
+1:06:181 hour, 6 minutes, 18 secondseffort because SQL has to check a lot of stuff and the subquery going to be executed many times so the noncorrelated subqueries are faster we use the
+1:06:271 hour, 6 minutes, 27 secondsnon-correlated subqueries in order to do static comparison so the value that we are getting from the subquery is
+1:06:341 hour, 6 minutes, 34 secondsexecuted only once and we will get only one static value in order to use it for filtering and so on but in the other hand we use cated subqueries in order to
+1:06:421 hour, 6 minutes, 42 secondsdo row by row comparison and since we don't have here a static value each time the subquery going to run we're going to have different results this can to add
+1:06:501 hour, 6 minutes, 50 secondsmore Dynamic to the filters and we don't have a static value so those are the big differences between the correlated and the correlated subqueries all right so
+1:06:581 hour, 6 minutes, 58 secondsnow after we understood the concept of the two types correlated and noncorrelated subqueries we're going to go now and cover the last operator for
+1:07:071 hour, 7 minutes, 7 secondsthe subqueries we have the exists so what is exist operator all right so now we're going to
+Chapter 14: Exists Operator Subquery
+1:07:161 hour, 7 minutes, 16 secondstalk about very interesting operator function in SQL that exists so now in some scenarios as you are querying the data from one table you would need to go
+1:07:241 hour, 7 minutes, 24 secondsand check whether the rows of this table exist in another table so that means you are checking like the existence of your
+1:07:321 hour, 7 minutes, 32 secondsrows in different table and exactly in this scenario we go and use subqueries together with the operator exists so the
+1:07:391 hour, 7 minutes, 39 secondsexist operator is very simple is just simply check whether the subquery returns any results any rows all right so now let's understand the syntax of
+1:07:481 hour, 7 minutes, 48 secondsthe correlated subqueries using the exist operator this can to be a little bit complicated but we're going to do it step by step don't wor about it so let's
+1:07:571 hour, 7 minutes, 57 secondsstart with the easy stuff in the main query we're going to go and write a symol select we are selecting few columns from the table two and now we
+1:08:041 hour, 8 minutes, 4 secondsdon't need all the data from table two we want to filter the table using the wear clouds now what we're going to do after the wear clouds we're going to
+1:08:111 hour, 8 minutes, 11 secondswrite immediately another keyword called exists so we don't here specify any column before the exist like we have done in the comparison operator or the
+1:08:191 hour, 8 minutes, 19 secondsin operator we don't need that because we are not filtering based on a value we are filtering based on the logic that's why we have the word exist immediately
+1:08:281 hour, 8 minutes, 28 secondsand now directly after the exist we're going to go and Define the subquery like this so we're going to start saying select one from the table number one
+1:08:361 hour, 8 minutes, 36 secondswell it is not like a must or something but it is very commonly used to specify here a one we are not using the subquery
+1:08:431 hour, 8 minutes, 43 secondsin order to retrieve informations from the table one we are just testing whether the subquery going to return a value or not and we don't care about the
+1:08:521 hour, 8 minutes, 52 secondsreturned value it could be one it could be column it it could be anything so we don't care about the data that is retrieved we are just care whether the
+1:09:011 hour, 9 minutes, 1 secondsubquery is returning anything so that's why we go and write any value like here a one so now we are not done yet this
+1:09:081 hour, 9 minutes, 8 secondssubquery is not yet connected to the main query we have somehow to go and connect them together and we can do that
+1:09:141 hour, 9 minutes, 14 secondsusing the we CLA where we go and connect the ID from the table one from the subquery with the ID from the outer
+1:09:231 hour, 9 minutes, 23 secondsquery from the main query and with that we are building like a relationship between the subquery and the main query
+1:09:301 hour, 9 minutes, 30 secondsso with that the subquery is now depending on the values from the main query because here we have the table two
+1:09:371 hour, 9 minutes, 37 secondsID so the IDS from the main query going to filter the subquery so this is the syntax of correlated subqueries using
+1:09:461 hour, 9 minutes, 46 secondsthe exist where we are making the subquery depending totally on the main query so let's understand how exist
+1:09:531 hour, 9 minutes, 53 secondsworks so now for each row that we have from the main query it's going to trigger and cause an execution of the
+1:10:001 hour, 10 minutessubquery this subquery going to help us to evaluate this row so we are testing this row now if the subquery doesn't
+1:10:071 hour, 10 minutes, 7 secondsreturn anything so there is no results what can happen the row that we are evaluating from the main query will be
+1:10:141 hour, 10 minutes, 14 secondsexcluded from the final results but now in the other hand if the subquery is returning a value so we have like some
+1:10:211 hour, 10 minutes, 21 secondskind of results then this row that we are evaluating get going to be included in the final results so the subquery is
+1:10:291 hour, 10 minutes, 29 secondsused in order to do a test do we have a result or we don't and based on this SQL either going to include or exclude the
+1:10:361 hour, 10 minutes, 36 secondsrow from the final results so this is the logic behind that exists in SQL all right so now we're going to go and solve the same task using the exists so the
+1:10:451 hour, 10 minutes, 45 secondstask says show the details of orders made by the customers in Germany so we have already solved this task using the in operator and the subquery now we're
+1:10:541 hour, 10 minutes, 54 secondsgoing to go and solve it using using the exists so again we're going to have the same logical steps that we have done before so first we're going to go and
+1:11:001 hour, 11 minutesselect all the details from the table sales orders so let's execute it and with that we have all the orders and all
+1:11:091 hour, 11 minutes, 9 secondsthe details but of course we don't need all those informations we need only the orders that's made by customers from Germany so that is the first query let's
+1:11:181 hour, 11 minutes, 18 secondsgo and construct the second query we're going to say select star from sales customers but we don't need all the
+1:11:261 hour, 11 minutes, 26 secondscustomers we need only the customers from country equal to the value Germany
+1:11:331 hour, 11 minutes, 33 secondsso let's go and execute it so now we have all customers that come from Germany now we have to go and
+1:11:401 hour, 11 minutes, 40 secondsput those two queries together in order to get the final results so as we learned before the second query going to be our subquery so it's going to be
+1:11:491 hour, 11 minutes, 49 secondssupporting the first query in order to filter the data so the first query going to be our main query let me just make
+1:11:571 hour, 11 minutes, 57 secondsthis smaller and the text as well now we don't need all the orders right we need only the orders where the customer come
+1:12:041 hour, 12 minutes, 4 secondsfrom Germany so we need the work CLA so now we can have the filter logic like this show the order details only if the
+1:12:121 hour, 12 minutes, 12 secondscustomer ID exist from the subquery and now we have to go and put our subquery so our subquery going to be this one
+1:12:201 hour, 12 minutes, 20 secondsover here so let's just move it to the right side and in order to have it as a subquery we have to close the
+1:12:271 hour, 12 minutes, 27 secondsparenthesis and now since exist is correlated subquery we cannot have it like this we have to go and connect the
+1:12:341 hour, 12 minutes, 34 secondssubquery together with the main query so now the subquery is currently independent from the main query because we want to check each order information
+1:12:431 hour, 12 minutes, 43 secondsfrom the order table to check whether the customer exist in the subquery we're going to go and add the condition like
+1:12:501 hour, 12 minutes, 50 secondsthe following and now it's like the joins we have to go and connect the customer IDs together so we're going to go over here and give it like an ilas
+1:12:591 hour, 12 minutes, 59 secondsand as well for the subquery and now we're going to say customer ID from the orders should be equal to
+1:13:061 hour, 13 minutes, 6 secondsthe customer ID from the subquery the table customers like this so again this customer ID come
+1:13:141 hour, 13 minutes, 14 secondsfrom the subquery and this customer ID comes from the main query so now since we are using the subquery only in order
+1:13:221 hour, 13 minutes, 22 secondsto test the existence of the customer so if the subquery returns anything or not it doesn't matter what you are selecting
+1:13:301 hour, 13 minutes, 30 secondsin the subquery so so you can go with the star or a column or any static value but for some reason all the SQL developers decided to go with the static
+1:13:381 hour, 13 minutes, 38 secondsvalue one and of course you can go and add like a column like the customer ID but it's like unnecessary step for the
+1:13:461 hour, 13 minutes, 46 secondsSQL in order to retrieve the information from the customer ID so it's going to be way faster for SQL if you say Okay select one so let's stick with the best
+1:13:541 hour, 13 minutes, 54 secondspractices use the one value if you are working with exist so this is our subquery and I think we have everything
+1:14:031 hour, 14 minutes, 3 secondslet's go and execute it now as you can see in the output we got all the orders where the customers come from Germany now of course if you want to go and try
+1:14:111 hour, 14 minutes, 11 secondsanother value and execute you will get exactly the same results so it doesn't matter which value are using so with that we have so the task this time using
+1:14:201 hour, 14 minutes, 20 secondsthe exists now if the task says show the details of orders made by customers that don't come from Germany it's going to be very simple we're going to go and use
+1:14:281 hour, 14 minutes, 28 secondsthe operator not before the exist so where not exists so now we are flipping the whole logic and we are saying there
+1:14:371 hour, 14 minutes, 37 secondsshould be no matching with the subquery so now if you go and executed you will get all the orders where the customers
+1:14:451 hour, 14 minutes, 45 secondsdon't come from Germany by simply using the not logic and there is one more thing that is annoying about the correlated subqueries if you compare it
+1:14:521 hour, 14 minutes, 52 secondsto the non-correlated subqueries as as we learned before let me go back to the N operator now this is a noncorrelated
+1:14:591 hour, 14 minutes, 59 secondssubquery and if I go and select only the subquery I can go and execute it independently so I can go and check the
+1:15:071 hour, 15 minutes, 7 secondsintermediate results and like validate my query but the problem with the correlated subquery I cannot go and highlight the subquery and then go and
+1:15:151 hour, 15 minutes, 15 secondsexecute it and that's because in the syntax of the subquery we are adding a column that is outside our subquery that
+1:15:231 hour, 15 minutes, 23 secondscome from the main query so this piece of information currently for the SQL is unknown and that's why we are getting this error because SQL saying okay I
+1:15:311 hour, 15 minutes, 31 secondsdon't know where this column come from so this is little bit annoying using the corelated subqueries you cannot go and test the intermediate results but how I
+1:15:391 hour, 15 minutes, 39 secondsusually do it I go and test like an intermediate result for only one row so for example I'm going to go and pick like a customer here for example two so
+1:15:481 hour, 15 minutes, 48 secondsI'm going to go and say okay the customer ID should be equal to two so let me just remove this from here I got
+1:15:551 hour, 15 minutes, 55 secondsthis value from the main query so if I go now and execute it I can see here okay the subquery is not returning
+1:16:031 hour, 16 minutes, 3 secondsanything because there is no such a value so with that I'm just testing like one row and of course in order to make this working I have to go and add as
+1:16:111 hour, 16 minutes, 11 secondswell the column from the main query so this is why correlated subqueries are a little bit more hard to understand
+1:16:181 hour, 16 minutes, 18 secondscompared to the non-correlated because we cannot go and test the intermediate results like we can do there so this is this is another way on how to solve this
+1:16:261 hour, 16 minutes, 26 secondstask using a correlated subqueries with the operator exists okay so now let's see step by step how isql executed the
+1:16:341 hour, 16 minutes, 34 secondscorrelated subqueries using the exist operator so now this time SQL will not start with the subquery SQL going to go and start immediately with the main
+1:16:421 hour, 16 minutes, 42 secondsquery SQL first going to identify the main query and it's going to go and execute it but it's going to executed row by row so the first row going to be
+1:16:511 hour, 16 minutes, 51 secondsthe first customer so now SQL going to go and put the the first customer under the test so now the next step with that is we're going to go and pass the value
+1:17:001 hour, 17 minutesof the customer ID from the main query to the subquery so we are doing now exactly the Opposites so now what can
+1:17:071 hour, 17 minutes, 7 secondshappen is going to prepare the subquery with the following information so we are saying the customer ID equal to one and
+1:17:141 hour, 17 minutes, 14 secondsthen SQL going to go and execute it so now once SQL executed this query we will get the result of one and that's because
+1:17:211 hour, 17 minutes, 21 secondswe have here multiple times where the customer ID is equal to one so there is rows in the order table where the
+1:17:281 hour, 17 minutes, 28 secondscustomer ID equal to one so now what can happen the row from the main query going to pass the test and this customer going
+1:17:351 hour, 17 minutes, 35 secondsto be included in the final results so now the next step of that is going going to go and start testing the second customer so we're going to put this
+1:17:441 hour, 17 minutes, 44 secondscustomer under the test now going to go and pass the value to the subquery so here we're going to have the value of two and then SQL going to go and execute
+1:17:511 hour, 17 minutes, 51 secondsthis query and of course we will get a result because we have here multiple times where the customer ID equal to two so that's why in the output of this
+1:17:591 hour, 17 minutes, 59 secondssubquery we will get one so now it's going to say great we have a value from the subquery that's why it is safe to show this customer in the outputs and
+1:18:091 hour, 18 minutes, 9 secondsnow it's going to go to the next row and so on so for the next two customers the same things going to happen all of those
+1:18:161 hour, 18 minutes, 16 secondscustomers will have a value from the subquery and that's why they are all like passing the test so we will have it
+1:18:231 hour, 18 minutes, 23 secondsin the output now SC going to go to the last row from the table customers so we have the Anna and we're going to put Anna to the test so now what can to
+1:18:321 hour, 18 minutes, 32 secondshappen is going to go and pass the value five to the subquery and SQL going to go and execute this query to the table
+1:18:391 hour, 18 minutes, 39 secondsorders now once SQL execute this query there will be nothing returned and that's because we don't have here in the
+1:18:461 hour, 18 minutes, 46 secondstable orders a customer ID equal to five and now SQL going to say well we are not getting any results from the subquery
+1:18:531 hour, 18 minutes, 53 secondsthat's why this customer going to fail and SQL will not show it at the output so it will be completely removed so the
+1:19:011 hour, 19 minutes, 1 secondcustomer Anna is excluded because the subquery is not returning anything customer ID number five Anna does not
+1:19:081 hour, 19 minutes, 8 secondsexist in the table orders so it's going to fail the test and we will have in the final results only four customers so
+Chapter 15: Subquery Summary
+1:19:161 hour, 19 minutes, 16 secondsthis is exactly the purpose of the exist we are checking and testing the existence of our rows from another table
+1:19:231 hour, 19 minutes, 23 secondsfrom another query so this is how SQL executes the correlated subqueries using the operator
+1:19:331 hour, 19 minutes, 33 secondsexists all right friends so with that you have covered everything about the subqueries all the different categories and types of the subqueries and now
+1:19:411 hour, 19 minutes, 41 secondswe're going to do a quick recap about the subqueries so as we learned subqueries is just simply a query inside another query and we use the subqueries
+1:19:501 hour, 19 minutes, 50 secondsin order to break down a complex queries into smaller simp simpler easy to manage pieces that makes everything easier to
+1:19:581 hour, 19 minutes, 58 secondsdevelop and as well to read and as we learned there are like many different use cases for the subqueries so we use subqueries in order to create temporary
+1:20:071 hour, 20 minutes, 7 secondsresult sets to be used later from another query and we learned that we can use the subqueries in order to prepare
+1:20:141 hour, 20 minutes, 14 secondsthe data before joining the tables and another very important use case for the subquery of that we can use it in order
+1:20:211 hour, 20 minutes, 21 secondsto filter our data using a dynamic and a as well complex filter Logics and as we learned we can go and use the correlated
+1:20:291 hour, 20 minutes, 29 secondssubqueries using the exist operator in order to check the existence of data and rows from another tables and as well
+1:20:371 hour, 20 minutes, 37 secondsusing the correlated subqueries help us to do rowby row comparison all right friends so with that we have now a clear
+1:20:451 hour, 20 minutes, 45 secondsunderstanding one of the most important Concept in SQL the subqueries I promise you you're going to end up using them in each data project and now in the next
+1:20:531 hour, 20 minutes, 53 secondschapter we're going to cover cover another important Concept in SQL the CTE Common Table expression if you like this video and you want me to create more
+1:21:021 hour, 21 minutes, 2 secondscontent like this I'm going to really appreciate it if you support the channel by subscribing liking sharing commenting all those stuff going to help the
+1:21:101 hour, 21 minutes, 10 secondsChannel with the YouTube algorithm and as well my content going to reach to the others so thank you so much for watching
+1:21:181 hour, 21 minutes, 18 secondsand I will see you in the next tutorial bye
+
+Sync to video time

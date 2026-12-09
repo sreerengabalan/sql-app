@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Practice Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f6fde%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2714%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27bold%27%3ESQL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="signed-out">
+  <!-- LOGIN / SIGN UP -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand app-name">SQL Practice Lab</div>
+      <p class="muted">Learn SQL step by step on a small coffee-shop database, then practise on a big real-world one. Your progress is saved to your account, so it follows you to any browser on this computer.</p>
+      <a id="googleBtn" class="google-btn hidden" href="/api/auth/google/start">
+        <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-16.6z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+        Continue with Google
+      </a>
+      <div id="googleOr" class="auth-or hidden"><span>or</span></div>
+      <!-- TESTING ONLY: shown when DEV_QUICK_LOGIN=true -->
+      <button type="button" id="quickLogin" class="quick-login hidden">Quick login (testing)</button>
+      <div id="authError" class="auth-error hidden"></div>
+      <div id="authBanner" class="auth-error hidden"></div>
+
+      <!-- email + code: the way to create an account and to sign in -->
+      <form id="emailForm" class="auth-form" autocomplete="on">
+        <div class="step-email">
+          <div class="auth-h">Sign in or create your account</div>
+          <label>Your email<input id="emailAddr" type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
+          <p class="muted small">We email you a 6-digit code to confirm it's you. No password needed.</p>
+          <button type="submit" class="primary" id="emailSend">Email me a code</button>
+        </div>
+        <div class="step-code">
+          <p id="codeSentTo" class="code-note"></p>
+          <label>6-digit code<input id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></label>
+          <label class="new-only">Your name<input id="emailName" name="name" autocomplete="name" maxlength="60" placeholder="e.g. Anna Novak"></label>
+          <button type="submit" class="primary" id="codeVerify">Sign in</button>
+          <div class="code-links"><button type="button" class="linkbtn" id="codeResend">Send a new code</button><button type="button" class="linkbtn" id="codeBack">Use another email</button></div>
+        </div>
+        <button type="button" class="linkbtn alt-link" id="toPassword">Use a password instead</button>
+      </form>
+
+      <!-- password: only for accounts that have set one (Account and sign-in) -->
+      <form id="authForm" class="auth-form hidden" autocomplete="on">
+        <div class="auth-h">Log in</div>
+        <p class="muted small email-on-only">For accounts that have a password. New here? Use your email instead.</p>
+        <label>Email or username<input id="authUser" name="username" autocomplete="username" required minlength="3" maxlength="254"></label>
+        <label>Password<input id="authPass" name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+        <button type="submit" class="primary" id="authSubmit">Log in</button>
+        <button type="button" class="linkbtn alt-link" id="toEmail">Sign in with an email code instead</button>
+      </form>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="app-name">SQL Practice Lab</span> <span class="sub">Learn step by step · practise on real-world data</span></div>
+    <nav>
+      <button class="tab" data-view="home"><span class="ti">&#8962;</span>Home</button>
+      <button class="tab" data-view="learning"><span class="ti">&#9733;</span>My Learning</button>
+      <button class="tab" data-view="topic-practice"><span class="ti">&#10003;</span>Topic practice</button>
+      <button class="tab" data-view="full-practice"><span class="ti">&#9670;</span>Full practice</button>
+      <button class="tab" data-view="company-practice"><span class="ti">&#9733;</span>Company questions</button>
+      <button class="tab" data-view="playground"><span class="ti">&#9654;</span>SQL Playground</button>
+      <button class="tab" data-view="schema"><span class="ti">&#9638;</span>Data models</button>
+    </nav>
+    <div class="usermenu">
+      <button id="userBtn" class="userbtn" title="Your account"><span class="avatar" id="userAvatar"></span><span id="userName"></span></button>
+      <div id="userDrop" class="userdrop hidden">
+        <button data-act="progress">My progress</button>
+        <button data-act="account">Account and sign-in</button>
+        <button data-act="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME: where am I, what next -->
+    <section id="view-home" class="view">
+      <div class="workspace full home">
+        <div class="home-hero">
+          <div class="hh-text">
+            <div class="hh-kicker" id="homeKicker">Welcome back</div>
+            <h1 id="homeHello"></h1>
+            <p id="homeSub" class="muted"></p>
+          </div>
+          <div id="homeContinue" class="continue-card"></div>
+        </div>
+        <div id="homeResume" class="resume-card hidden"></div>
+        <div id="homeCards" class="home-cards"></div>
+        <div class="home-cols">
+          <div>
+            <h2>Learning path</h2>
+            <ol id="homeRoadmap" class="roadmap"></ol>
+          </div>
+          <div>
+            <h2>Recent submissions</h2>
+            <div id="homeRecent" class="home-recent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY LEARNING -->
+    <section id="view-learning" class="view">
+      <aside class="sidebar">
+        <div class="filters"><strong>My Learning</strong><span class="muted">Read the notes, then solve the topic's practice questions. A topic is <b>completed</b> when both are done.</span>
+          <div id="topicSummary" class="topic-summary"></div>
+        </div>
+        <ol id="topicList" class="topiclist"></ol>
+      </aside>
+      <div class="workspace">
+        <div id="learnEmpty" class="empty">Pick a topic on the left.</div>
+        <div id="learnPane" class="hidden">
+          <div class="read-tools">
+            <div class="read-progress"><div id="readBar"></div></div>
+            <div class="read-btns">
+              <button id="tglTopics" class="rt-btn" title="Show or hide the topic list (shortcut: [ )">&#9776; <span>Hide topics</span></button>
+              <span class="rt-title" id="rtTitle"></span>
+              <button id="tglToc" class="rt-btn" title="Show or hide the On this page menu (shortcut: ] )"><span>Hide contents</span> &#9776;</button>
+            </div>
+          </div>
+          <header id="learnHero" class="learn-hero"></header>
+          <div class="learn-layout">
+            <article id="learnDoc" class="doc"></article>
+            <nav id="learnToc" class="toc"></nav>
+          </div>
+          <section id="learnPractice" class="learn-practice"></section>
+          <nav id="learnNav" class="learn-nav"></nav>
+          <button id="toTop" class="to-top hidden" title="Back to top">&#8593;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section id="view-practice" class="view mode-topic">
+      <aside class="sidebar">
+        <div class="practice-head">
+          <div class="ph-kicker" id="phKicker">Topic practice</div>
+          <select id="setFilter" title="Pick a topic"></select>
+          <div id="setProgress" class="set-progress"></div>
+          <div class="ph-links">
+            <button id="setOverview" class="linkbtn">Overview</button>
+            <a id="setNotes" class="linkbtn" href="#">Read the notes</a>
+          </div>
+        </div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search questions">
+          <div class="chips" id="diffChips">
+            <button class="chip active" data-diff="all">All</button>
+            <button class="chip easy" data-diff="Easy">Easy</button>
+            <button class="chip medium" data-diff="Medium">Medium</button>
+            <button class="chip hard" data-diff="Hard">Hard</button>
+          </div>
+          <select id="topicFilter"><option value="all">All topics</option></select>
+        </div>
+        <ol id="qlist" class="qlist"></ol>
+      </aside>
+
+      <div class="workspace">
+        <div id="qEmpty" class="set-overview"></div>
+        <div id="qPane" class="hidden">
+          <div class="qhead">
+            <div class="qcrumb"><button id="btnBack" class="linkbtn">&larr; <span id="qCrumbSet"></span></button>
+              <span class="qnav"><button id="btnPrevQ" class="ghost small" title="Previous question">&lsaquo; Prev</button><button id="btnNextQ" class="ghost small" title="Next question">Next &rsaquo;</button></span></div>
+            <h1 id="qTitle"></h1>
+            <div class="meta">
+              <span id="qDiff" class="badge"></span>
+              <span id="qTopic" class="badge topic"></span>
+              <span id="qCompany" class="badge company hidden"></span>
+              <span id="qDb" class="badge db"></span>
+              <span id="qOrdered" class="badge order"></span>
+              <button id="btnSchema" class="link">View the schema design</button>
+            </div>
+          </div>
+          <div id="qPrompt" class="prompt"></div>
+          <div id="qRules" class="q-rules hidden"></div>
+          <div id="qTables" class="q-tables hidden"></div>
+
+          <details class="expected" open>
+            <summary><span id="expSummary">Expected output</span> <span id="expCount" class="muted"></span></summary>
+            <div id="expTable" class="tablewrap"></div>
+          </details>
+
+          <div class="editor-bar">
+            <label>Database
+              <select id="dbSelect" class="db-list"></select>
+            </label>
+            <label title="Write in the SQL you know. PostgreSQL and SQL Server are translated to MySQL and run on the same data.">SQL engine
+              <select id="qEngine" class="engine-list"><option value="mysql">MySQL</option></select>
+            </label>
+            <div class="spacer"></div>
+            <button id="btnSolution" class="ghost">Show solution</button>
+            <button id="btnRun">Run <kbd>Ctrl+Enter</kbd></button>
+            <button id="btnSubmit" class="primary">Submit <kbd>Ctrl+Shift+Enter</kbd></button>
+          </div>
+          <textarea id="editor"></textarea>
+          <div id="solutionBox" class="hidden"></div>
+
+          <div id="verdict" class="verdict hidden"></div>
+          <div id="result" class="result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section id="view-playground" class="view">
+      <div class="workspace full">
+        <h1>SQL Playground</h1>
+        <p class="muted">Write in MySQL, PostgreSQL or SQL Server (pick it under <b>SQL engine</b>). Run any SELECT against the learning databases. To create tables or change data, pick <b>sandbox</b>: your own copy of the shop tables. Results show the first 500 rows. Select part of the editor and press Run to run only that part. Table and column names are suggested as you type (Ctrl+Space shows them any time).</p>
+        <div class="editor-bar">
+          <label>Database
+            <select id="pgDb" class="db-list"></select>
+          </label>
+          <label title="Write in the SQL you know. PostgreSQL and SQL Server are translated to MySQL and run on the same data.">SQL engine
+              <select id="pgEngine" class="engine-list"><option value="mysql">MySQL</option></select>
+            </label>
+          <span id="pgSandboxNote" class="muted hidden">Changes here are kept until you reset. Several statements: end each with <code>;</code></span>
+          <div class="spacer"></div>
+          <button id="pgReset" class="ghost hidden" title="Throw away your changes and start from a fresh copy of shop">Reset sandbox</button>
+          <button id="pgRun" class="primary">Run <kbd>Ctrl+Enter</kbd></button>
+        </div>
+        <textarea id="pgEditor">-- Try me: orders per store
+SELECT store_id, COUNT(*) AS orders
+FROM orders
+GROUP BY store_id
+ORDER BY orders DESC;</textarea>
+        <div id="pgResult" class="result"></div>
+      </div>
+    </section>
+
+    <!-- MY PROGRESS -->
+    <section id="view-profile" class="view">
+      <div class="workspace full">
+        <h1>My progress</h1>
+        <p class="muted" id="profIntro"></p>
+        <div id="profStats" class="prof-stats"></div>
+        <h2>By question set</h2>
+        <div id="profSets" class="prof-sets"></div>
+        <h2>Every question</h2>
+        <div id="profStatus" class="prof-status"></div>
+        <div id="profQuestions" class="prof-questions tablewrap"></div>
+        <h2>Recent submissions</h2>
+        <div id="profRecent" class="tablewrap"></div>
+        <h2 id="account">Account and sign-in</h2>
+        <div class="acct">
+          <div class="acct-row">
+            <div><b>Display name</b><span class="muted">Shown at the top right. Only you see it.</span></div>
+            <form id="nameForm" class="inline-form"><input id="acctName" maxlength="60" required><button class="primary" type="submit">Save</button></form>
+          </div>
+          <div class="acct-row">
+            <div><b>Email</b><span class="muted" id="acctEmailNote"></span></div>
+            <form id="linkForm" class="inline-form">
+              <span id="acctEmail" class="acct-val"></span>
+              <input id="linkEmail" type="email" maxlength="254" placeholder="name@example.com" class="hidden">
+              <input id="linkCode" inputmode="numeric" maxlength="7" placeholder="6-digit code" class="hidden">
+              <button class="primary" type="submit" id="linkBtn">Add email</button>
+              <button type="button" class="ghost hidden" id="linkCancel">Cancel</button>
+            </form>
+          </div>
+          <div class="acct-row" id="acctGoogleRow">
+            <div><b>Google</b><span class="muted" id="acctGoogleNote"></span></div>
+            <div class="inline-form"><a class="primary btnlink" id="googleConnect" href="/api/auth/google/start?mode=link">Connect Google</a><button class="ghost" id="googleDisconnect" type="button">Disconnect</button></div>
+          </div>
+          <div class="acct-row">
+            <div><b>Password</b><span class="muted" id="acctPwNote"></span></div>
+            <form id="pwForm" class="inline-form pw-form">
+              <input type="password" id="pwCur" placeholder="Current password" autocomplete="current-password">
+              <input type="password" id="pwNew" placeholder="New password (8+ characters)" autocomplete="new-password" required minlength="8">
+              <button class="primary" type="submit" id="pwBtn">Change password</button>
+            </form>
+          </div>
+          <div id="acctMsg" class="muted acct-msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEMA -->
+    <section id="view-schema" class="view">
+      <aside class="sidebar">
+        <div class="filters">
+          <strong>Data models</strong>
+          <div class="chips" id="dbChips"></div>
+          <input id="tblSearch" type="search" placeholder="Find a table or column">
+        </div>
+        <ol id="tblList" class="tbllist"></ol>
+      </aside>
+      <div class="workspace">
+        <div class="dm-head">
+          <div>
+            <div class="hero-kicker" id="dmKicker"></div>
+            <h1 id="dmTitle">Data models</h1>
+            <p id="modelSummary" class="muted"></p>
+          </div>
+          <div class="dm-modes">
+            <button id="dmFocus" class="chip active">One table and its links</button>
+            <button id="dmWhole" class="chip">Whole database</button>
+          </div>
+        </div>
+        <div class="diagram-bar">
+          <span id="dmHint" class="muted"></span>
+          <div class="spacer"></div>
+          <button id="zoomOut" class="ghost small" title="Smaller">&minus;</button><button id="zoomReset" class="ghost small" title="Fit everything in view">100%</button><button id="zoomIn" class="ghost small" title="Bigger">+</button>
+          <button id="dmResetLayout" class="ghost small" title="Put the tables back where they started">Reset layout</button>
+          <button id="dmFull" class="ghost small" title="Use the whole screen">Full screen</button>
+        </div>
+        <div id="diagramBox" class="diagram-box">
+          <div id="diagram" class="diagram"><div class="status">Drawing diagram...</div></div>
+        </div>
+        <details class="dm-legend"><summary>How to read the diagram</summary>
+          <ul>
+            <li>Each box is a <b>table</b>; the lines inside are its <b>columns</b> with their type. Drag a box to move it; click it to open that table.</li>
+            <li><b>PK</b> (primary key) identifies each row. <b>FK</b> (foreign key) points to a row in another table.</li>
+            <li>A line between two boxes is a <b>link</b> from a <b>FK</b> column to the key it points at. The end with the fork is the "many" side (one customer, many orders); the end with the bar is the "one" side.</li>
+            <li>A small circle by the bar means the link may be empty (the FK column can be NULL). A dashed line is matched by value, not enforced.</li>
+          </ul>
+        </details>
+        <div id="tblDetail"></div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/runmode/runmode.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

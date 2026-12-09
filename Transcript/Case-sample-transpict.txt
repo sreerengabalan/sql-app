@@ -1,0 +1,280 @@
+Chapter 1: Intro
+0:000 secondshey friends so now we're going to learn how to build a conditional logic in SQL using the case statement and we're going to start with the basics like
+0:077 secondsunderstanding how they work the syntax and how SQL execute the case statement behind the scenes and after that I'm
+0:1414 secondsgoing to show you many use cases for the case statements that I use in my project so now let's start with the first question what is case statement case
+0:2323 secondsstatement it can allow you to build a conditional logic in your SQL query by evaluating a list of conditions one by
+0:3030 secondsone and return a value when the first condition is met so now let's understand the syntax of the case statements and what this
+Chapter 2: Case Syntax
+0:4040 secondsmeans okay so now let's see the syntax step by step it start with the keyword case this case indicates now we are
+0:4747 secondsstarting a logic a conditional logic in SQL it's like programming languages as you start with the fs so the f is the keyword of a logic and the whole logic
+0:5757 secondsas well ends with another keyword called end so once SQL sees the end so this is the end of the conditional logic so the
+1:041 minute, 4 secondscase is the start and the end is the end so now what we're going to have in between is the conditional Logics right so the conditional logic start with the
+1:121 minute, 12 secondskeyword when now we are telling SQL we have a condition to be evaluated and then we're going to go and specify the conditional logic so now we have to tell
+1:201 minute, 20 secondsSQL what can happen if this condition is fulfilled so now we have to use another keyword called then so now we are
+1:281 minute, 28 secondstelling SQL show this this results if the condition is true so as you can see it's very simple it's like the natural language right it's like in English when
+1:361 minute, 36 secondsthe condition one is met then show the results it's very logic right and now of course we can go and add a second condition inside our case statements so
+1:451 minute, 45 secondswe're going to have the same setup when condition two if this is true then show the result number two we specify the keyword when then we have a second
+1:531 minute, 53 secondscondition and if this condition is true then we tell scale to show another results and of course it's very important to understand in the syntax of
+2:012 minutes, 1 seconddo SQL going to go and process the conditions from the top to the bottom so the first most important condition
+2:082 minutes, 8 secondsshould be at the start so SQL going to first check this condition if it fails and it's not true then it's going to go
+2:152 minutes, 15 secondsand jump to the second condition so the order of the conditions is very important in your logic and now of course we can go and add multiple
+2:222 minutes, 22 secondsconditions depend on the logic using the keyword when and now once we are done defining all the conditions we can go and specify and else keyword the else
+2:312 minutes, 31 secondscan introduce the default value and it is optional you can go and skip it so the value of the else or the default going to be used only if all the
+2:402 minutes, 40 secondsconditions fails so that means all our conditions are not true and nothing is fulfilled then is going to go and use the value from the else so it is the
+2:492 minutes, 49 secondsdefault value that's going to be used if all conditions are false so those are the keywords that you must use inside each case statement so we have case when
+2:582 minutes, 58 secondsthen and end only the else is an optional so you can go and use it or skip it so this is the main structure
+3:053 minutes, 5 secondsand the syntax of each case statement now let's have a very simple
+Chapter 3: How Case works?
+3:133 minutes, 13 secondsexample in order to understand how SQL execute the case statements behind the scenes all right let's have this very simple example where we have only one
+3:213 minutes, 21 secondscondition so as you can see in the syntax it starts with case and end and then we have only one condition and we are evaluating here the sales so the the
+3:303 minutes, 30 secondscondition says if the sales is higher than 50 then show at the result the value of high so it's very simple only
+3:373 minutes, 37 secondsone condition and on the right side we have here a flowchart in order to understand how the logic is executed and now what we're going to do we're going to go and evaluate those four sales
+3:463 minutes, 46 secondsthrough this logic and see what the outut going to be with the case statement so let's do it one by one let's start with the first sales it is
+3:533 minutes, 53 seconds60 so here we're going to go and check is 60 higher than 50 well yes that's means this sales is meeting this
+4:014 minutes, 1 secondcondition and we will get true and we're going to get in the output the value of high so here we're going to get the value high in the output so this means
+4:114 minutes, 11 secondsthe first sales is fulfilling the requirement the condition and SQL going to give us the value from this condition all right so now it's going to go to the
+4:184 minutes, 18 secondsnext value and we're going to start evaluating the 30 now we're going to ask the same question at the same condition is 30 higher than 50 well no so that
+4:274 minutes, 27 secondsmeans in the output for this condition we will get get false so we will take the bth of the false now if you take the bth of the false we will not get any
+4:364 minutes, 36 secondsvalue right so that means the output going to be a null so the output for the 30 is null and that's because we didn't
+4:444 minutes, 44 secondsDefine in our logic anything about the default option so we don't have here an else and this is what's going to happen if you don't use else you will get a
+4:524 minutes, 52 secondsnull in the output for the case statement so now let's move to the next one it's going to be the same thing so 15 is smaller than 50 so it's not
+5:005 minutesfulfilling the condition and as well we're going to get null and for the last one since it's null we will get as well null since it will not fulfill the
+5:095 minutes, 9 secondscondition so now after evaluating all those sales only the first sales is fulfilling the condition and that's why we have only one value the high all
+5:175 minutes, 17 secondsright so now let's keep moving at adding stuff to our case statements now we are adding a second condition so it says after checking the sales whether it's
+5:255 minutes, 25 secondshigher than 50 and it fails check again the sales whether it's high higher than 20 if yes then show the value of medium
+5:335 minutes, 33 secondsso now in our workflow we are adding a second condition to be checked if the first one is false so now let's go and evaluate our sales again and check the
+5:425 minutes, 42 secondsoutput the first one the 60 so as you can see the 60 is higher than 50 so we are fulfilling the first requirement
+5:495 minutes, 49 secondsthat's why we will get the value of high so it's same like before so here we're going to get high in the output and now here very important to understand one
+5:585 minutes, 58 secondsthing is that isql didn't evaluate here in this scenario the second condition so SQL didn't waste any time by checking
+6:056 minutes, 5 secondsthe other condition it skipped everything once it get a true from one condition so this is exactly how SQL process the case win it's going to check
+6:136 minutes, 13 secondseach conditions from top to down and once it finds it true it going to stop everything immediately and show the
+6:206 minutes, 20 secondsvalue from this condition and it will not evaluate any other conditions so now it's going to go and jump to the next value we are at the value of 30 so let's
+6:296 minutes, 29 secondsevaluate the conditions is 30 higher than 50 well it's not so it's false so now what going to happen is you're going to go and jump to the next condition and
+6:376 minutes, 37 secondsstart evaluating the second one whether it's true or false so now we're going to check here is 30 higher than 20 well yes
+6:446 minutes, 44 secondsso it's going to be fulfilled and we will get the value of medium so it's going to stop everything and show in the output for this value the medium so
+6:546 minutes, 54 secondswe're going to get medium here so in this scenario we have evaluated both of the conditions as we have in the case statement now it's going to go to the
+7:027 minutes, 2 secondsthird one we have 15 is 15 higher than 50 well no so we will get a false for the first condition then it's going to go and jump to the second condition and
+7:117 minutes, 11 secondscheck it is 15 higher than 20 will as well know so now what going to happen the fults going to be activated over
+7:187 minutes, 18 secondshere and we will not get any value as a return so we will get the value of null in the output and now for the last one
+7:267 minutes, 26 secondswe have null we will get as well null because it will not fulfill any any of those conditions and that's because we didn't Define an else in the case
+7:347 minutes, 34 secondsstatement so if we Define these conditions like this we will get the category medium for the 30 and this is how SQL evaluate multiple conditions in
+7:437 minutes, 43 secondsthe case statement all right now we're going to go to the final form of our case statements and we're going to go and add an else so we're going to have a
+7:507 minutes, 50 secondsdefault value so we are seeing here if the sales is not higher than 50 or higher than 20 then show a default value
+7:577 minutes, 57 secondsas low so that means any sale that is equal or smaller than 20 going to get the value of flow and now very interesting if you check the workflow
+8:058 minutes, 5 secondsover here you can see that we have now a value for each path so for the first condition we're going to get high for the second one medium and if nothing is
+8:138 minutes, 13 secondsfulfilled we're going to get always the value of low so there is no way in this chart to get any nulls right so let's go and evaluate again our values I think
+8:228 minutes, 22 secondsyou already get it the 60 is fulfilling the first requirement and SQL going to stop everything immediately and just show the value of high so on the right
+8:318 minutes, 31 secondsside over here nothing going to be evaluated because the first condition is true so here in the output we going to get the value of high so nothing changed
+8:408 minutes, 40 secondslike the two previous examples now SC going to go to the next value we have the 30 so we going to evaluate the first one it's going to be false the next one
+8:498 minutes, 49 secondsit's higher than 20 it is true and that's why is going to show the value of medium and this is as well we had it in
+8:568 minutes, 56 secondsthe previous example so medium so now scale going to move to the next one and here things going to get interesting so the value of 15 we're going to evaluate
+9:049 minutes, 4 secondsthe first condition is it higher than 50 well no is it higher than 20 well no so now we are in scenario where none of
+9:129 minutes, 12 secondsthose conditions are true so that's why isql going to go and execute the else so if you check our chart it's going to be
+9:199 minutes, 19 secondsfalse and we will get the value of low so in the output we will not get this time a null because we have else we will
+9:279 minutes, 27 secondsget the value of low the same thing now for the null null will not fulfill the first condition as well the second condition and that's why we will get as
+9:369 minutes, 36 secondswell the value from the else so here in the output we will get as well the value of low so now as you can see if you use
+9:449 minutes, 44 secondsan else inside the case statements you will make sure that there will be no nulls in the output so that you have learned the different options that we
+9:519 minutes, 51 secondshave inside the case statements and how SC execute the case behind the scenes
+Chapter 4: Use Case: Categorizing Data
+10:0010 minutesall right friends so now we come to the part where I'm going to show you the most useful use cases of the case statements that I usually use in my
+10:0810 minutes, 8 secondsprojects so let's start the main purpose of the case statement is to do data Transformations and data Transformations
+10:1510 minutes, 15 secondsis very important process in each data project and one very important task in data Transformations is that we can generate new informations we can go and
+10:2310 minutes, 23 secondscreate a new columns based on the existing data that we have in the database using the case statement and this of course can help us deriving new
+10:3110 minutes, 31 secondsinformations for our analyzes without modifying The Source database only for analytics so my friends the main purpose
+10:3910 minutes, 39 secondsof the case statement is to do data Transformations by creating and generating new columns so now let's start with the first use case and the
+10:4710 minutes, 47 secondsmost important and famous one is we use case statement in order to categorize the data this means we are going to group up the data into different
+10:5510 minutes, 55 secondscategories based on certain conditions and now you might ask why this use case is important well classifying and grouping data is fundamental in data
+11:0411 minutes, 4 secondsanalyzis and Reporting because it makes the data easier to understand and as well to track but what's more important it's going to help us aggregating the
+11:1311 minutes, 13 secondsdata based on the categories all right so now let's have the following task and it says generator reports showing total sales for each of the following
+11:2211 minutes, 22 secondscategories category high if the sales is over 50 category medium if the sales is between 20 and 50 and low if the sales
+11:3011 minutes, 30 secondsis 20 or less and sort the categories from the highest sales to the lowest okay so let's do it step by step and now before we do any data aggregations we
+11:3911 minutes, 39 secondshave to go and create a new column called categories because we don't have it in the database so now let's start with very simple select statements so
+11:4611 minutes, 46 secondsselect what do we need let's take the order ID the sales and that's it for now so from sales orders let's go and
+11:5511 minutes, 55 secondsexecute it and now we have our 10 orders and we have to go and now create a new column called categories and we're going to do that using the case statements so
+12:0412 minutes, 4 secondslet's take a new line and we start with case and then again a new line in order to define the first condition using the
+12:1112 minutes, 11 secondswin so the first condition is the high where sales is over 50 so it's very simple so when the sales is higher than
+12:2012 minutes, 20 seconds50 what can happen if this is true we want to show the value high so this is the first condition and then let's move
+12:2712 minutes, 27 secondsto the second one if the sales is higher than 20 that means it's less than 50 and
+12:3412 minutes, 34 secondshigher than 20 then we wanton to see the value medium and now for the last category the low we don't have to go and create a condition for that because if
+12:4312 minutes, 43 secondsthose two fails then that's means the sales either equal to 20 or less so what we're going to do we're going to just do simple else and show the value low like
+12:5312 minutes, 53 secondsthis let me make this a little bit smaller now what is missing in our case is of course the end without it you're going to get an error so end and let's
+13:0113 minutes, 1 secondgive it the name category so we are ready let's go and excuse it so now let's check randomly stuff so as you can see here we have the
+13:0913 minutes, 9 secondssales of 50 it is low which is correct and then we have here 60 it's about 50 and we have the category high and now if you check the order number six we have
+13:1713 minutes, 17 secondsthe order 50 it's medium because it is not higher than 50 it is between 50 and 20 so now as you can see we have now
+13:2513 minutes, 25 secondsclassified our orders using the category now the next Next Step that we're going to go and aggregate the data so how we're going to do that we will use a
+13:3413 minutes, 34 secondssubquery so let's do it like this we're going to go and select and of course we're going to group up the data by the category so we're going to go and select
+13:4113 minutes, 41 secondsthat category and we need the total sales that means we're going to go and use the function sum for the sales and we're going to call it total sales so
+13:5013 minutes, 50 secondsnow we have to Nest the queries together so from this is our query like this and
+13:5713 minutes, 57 secondsthen we have to close osit and group by so we are grouping by the category okay so with that we are now aggregating the
+14:0614 minutes, 6 secondssales by that category it's very simple let's go and execute it so now in the result we have only three categories we don't have the 10 orders because now we
+14:1414 minutes, 14 secondsare doing data aggregations so now the granularity now on the level of category so now we can see the total sales for
+14:2114 minutes, 21 secondsthe high is 20110 the low we have 65 and the medium we have 105 and of course we are not done yet because in the task it
+14:2814 minutes, 28 secondssays sort the categories from the highest sales to the lowest that means we have to go and use an order by statement at the end and we're going to
+14:3614 minutes, 36 secondssort the data by the sales from the highest to the lowest that means descending so that's it let's go and execute it and now with that we have our
+14:4414 minutes, 44 secondsreports now we are showing the total sales by the categories and the that is sorted from the highest to the lowest so the highest category is high then medium
+14:5314 minutes, 53 secondsand then the last one is low so my friends as you can see with the help of the case win we have created a new information informations from our data we have the category and then we have
+15:0215 minutes, 2 secondscreated Insight or report based on this new informations where we have aggregated our data using this new information so the use case of
+15:1015 minutes, 10 secondscategorizing data using case statements is fundamental and very important in each data
+Chapter 5: Case Rules
+15:1815 minutes, 18 secondsprojects okay so now one more thing before we jump to the next use case is that there is one rule to follow if you are using case statements and that is
+15:2615 minutes, 26 secondsthe data types of the results must be matching so what this means if we check again our example over here we can see that the result of each condition is a
+15:3515 minutes, 35 secondsstring so as you can see we have here high medium and low and all of those informations are following the same data type so it is correct so now if I go and
+15:4315 minutes, 43 secondsbreak this rule for example after this then let's have the value two so now we have a number and we have characters so
+15:5115 minutes, 51 secondslet's go and execute it and now of course we're going to get an error because nowl is trying to convert the value low to an integer which is
+15:5915 minutes, 59 secondsincorrect so the data types of the output of the result must be matching and that's not only include the value after the then but also the value after
+16:0816 minutes, 8 secondsthe else because this value is as well part of the output so let's have here again medium and now let's go and change
+16:1516 minutes, 15 secondsthis to let's say one so let's go and excuse it again SQL going to throw an error because this is an integer in number and the others are string
+16:2416 minutes, 24 secondscharacters so this is the rule of using the case statement the data types after then and after else must be matching and if you ask me whether there is
+16:3216 minutes, 32 secondsrestriction about where you can use the case statement in which Clauses you can use it everywhere in select in Joins
+16:3916 minutes, 39 secondsfrom where Group by order by everywhere so there are no restrictions and we have only this one
+Chapter 6: Use Case: Mapping Values
+16:4816 minutes, 48 secondsrule okay friends another use case for the case statements we can use it in order to map values so we can use the case statement in order to transform the
+16:5716 minutes, 57 secondsdata from one form to another in order to make it more readable and more usable for analytics one scenario of mapping values is that sometimes the database
+17:0617 minutes, 6 secondsdevelopers stores the data and values inside the database as codes and as Flags so for example the status of the
+17:1317 minutes, 13 secondsorder could be stored as one and zero instead of having inactive and active and this is one technique in order to optimize the performance of the database
+17:2217 minutes, 22 secondsfor the application because one and zero is way faster than storing the whole string but in data analysis we usually generate reports to be read by Human by
+17:3117 minutes, 31 secondspersons and now instead of showing the data as zero and one it's going to be more nicer and readable if you show the data as active and inactive so for these
+17:4017 minutes, 40 secondsscenarios we're going to go and use the case statement in order to translate those cryptical and Technical values into readable terms otherwise each one
+17:4817 minutes, 48 secondsgoing to consume your report going to ask you what do you mean with the zero and one let's have the following task and it says retrieve employee details
+17:5617 minutes, 56 secondswith gender displayed as full text okay so now let's go and solve it first we're going to go and explore few informations so let's go and show the employee
+18:0518 minutes, 5 secondsID and let's take the first name last name and we need the gender informations
+18:1218 minutes, 12 secondsso gender from sales employees so that's it let's go and excute it so now as you can see in the results we got our five
+18:2018 minutes, 20 secondsemployees and now the gender informations are stored as only one character F and M and of course it's easy to understand that the f is female
+18:2818 minutes, 28 secondsand M is male but we would like to show it in the report as a full text so female and male instead of those
+18:3618 minutes, 36 secondsabbreviations so in order to do that we're going to go and use the case statement in order to do the mapping between the old value and the new value
+18:4418 minutes, 44 secondsso let's go and create a new column using the case so we're going to have here two conditions because we have two values let's start with the first one so
+18:5118 minutes, 51 secondswe're going to have new line and when so when the gender equals to f l this first
+18:5818 minutes, 58 secondsthen female and now for the second value it's going to be exactly the same when gender equal to
+19:0519 minutes, 5 secondsM then we're going to have male be careful for the case sensitivity of the values so now of course we will not end
+19:1319 minutes, 13 secondsthis without an else so else then we can have the default value we going to have the default value not available it's better than having nulls so what we are
+19:2219 minutes, 22 secondsmissing is the end so we're going to have an end over here and we're going to call you gender for text so that's it
+19:3119 minutes, 31 secondslet's go and execute it now if you check the results we have now done the mapping between the old format of the value with a new format so instead of M we have
+19:3919 minutes, 39 secondsmales and females and of course we don't have here any nulls that's why we don't have a n available in the data but if you have huge data of course you're
+19:4719 minutes, 47 secondsgoing to have somewhere a null and then you will get this default value so this is how you can do mapping between values very easily using the case statements
+19:5519 minutes, 55 secondsokay let's have another task for the mapping use case and the task says retrieve employee details with abbreviated country code sometimes as we
+20:0320 minutes, 3 secondsare generating reports maybe using barp or Tableau we don't have enough spaces in order to use the full name of values
+20:1120 minutes, 11 secondsso what do we need we need abbreviations we need short form of the values and we can go and use in SQL the case statement
+20:1820 minutes, 18 secondsin order to map the full value to an abbreviated value so it's like the previous example by the way around all right so now let's go and solve it we're
+20:2620 minutes, 26 secondsgoing to go and select few details like the customer ID let's take the first name last name and what do we need we
+20:3320 minutes, 33 secondsneed the country information from sales customers so that's it let's go and execute it and now as you can see we get
+20:4120 minutes, 41 secondsour five customers and we have the country formations as a full name now of course for the report we need abbreviated values from this so we're
+20:4820 minutes, 48 secondsgoing to go and map those full names of the countries to a short form but in real project you might get big tables where you have thousands and millions of
+20:5620 minutes, 56 secondsRecords so you cannot just check it like that this so how I usually do it I go and retrieve a distinct list of all values from one column so I usually go
+21:0521 minutes, 5 secondsand have a separate query for that so we're going to have select distinct country from the table sales customers
+21:1421 minutes, 14 secondsit's just for me to see all the possible values inside the database so now you see the second result over here we have only two values Germany and USA and then
+21:2121 minutes, 21 secondsI can go and map the data correctly so always if you are mapping data using the casewin you have to understand all the possible values that you have inside the
+21:2921 minutes, 29 secondstable so let's go and generate this new informations it start with case and then you line when country equal to the first
+21:3821 minutes, 38 secondsvalue it's going to be Germany make sure you write it exactly like in the database the first character is capital and the rest is small so what happened
+21:4721 minutes, 47 secondswe're going to have the abbreviation of Germany it's going to be de all right so this is for the first value and then let's move to the second one it's going
+21:5521 minutes, 55 secondsto be country equal to USA it's already abbreviated but maybe we can get only
+22:0122 minutes, 1 secondtwo characters so us like this and now let's go and add an else it's optional but in case that we have nulls in the
+22:0922 minutes, 9 secondsdata or we get a new value so else it's not available so in a so that's it and never forget about the end so end and
+22:1822 minutes, 18 secondsthe name going to be country abbreviation so that's it let me just get rid of the other query so the
+22:2522 minutes, 25 secondsmapping is correct let's go and execute it and now if you check the results we got a new column called country abbreviation and as you can see now the
+22:3322 minutes, 33 secondsmapping is working here we have Germany and we have here de e and for the USA we have us so with that we have sold the task and we done the mapping correctly
+22:4122 minutes, 41 secondsbetween the old value and the new value all right friends now there is
+Chapter 7: Case Quick Form Syntax
+22:4922 minutes, 49 secondsspecial case for the syntax of the case statements if you are using it for mapping values so now let's go and check it so now let's say that we have a lot
+22:5622 minutes, 56 secondsof different distinct values inside the country not only two values we have a lot of values and if you are mapping the values using the case when you're going
+23:0423 minutes, 4 secondsto end up always writing the same thing country equal Germany country equal India country equal United States and so on so we are always using the column
+23:1223 minutes, 12 secondscountry so the conditions over here using always one column and it's always the operator is equal so now only for
+23:2023 minutes, 20 secondsthis scenario we have another syntax for the case statements and it looks like this we start with the keyword case but
+23:2723 minutes, 27 secondsafter that immediately we can use the column that we want to evaluate and here you can use only one column you cannot use multiple columns so now we are
+23:3523 minutes, 35 secondstelling SQL we are now evaluating one column that country and then for each condition we have the following stuff we say when Germany that means when country
+23:4523 minutes, 45 secondsis equal to Germany then de so as you can see here we don't have here the whole condition we have only a possible
+23:5223 minutes, 52 secondsvalue that we can see inside the country so we are saying is the value country if it's true then show the e the next one
+23:5923 minutes, 59 secondsis it India then en United stat us and so on so we call this syntax a quick form of the case statement and on the
+24:0624 minutes, 6 secondsleft side we call it full form of the case statements and of course the restriction and limitation using the quick format is that you can use only
+24:1524 minutes, 15 secondsone column and it's only for the equal operator so that means only for these scenarios you can go and use the quick format if things get a little bit
+24:2324 minutes, 23 secondscomplicated where you have to mix and make complex logic you cannot use the quick formats so I would say if you are sure that the logic will not get complicated and you can stay always with
+24:3224 minutes, 32 secondsthe same column you can go with a quick format but I would recommend always to go with the full formats because for one simple reason if you add one small logic
+24:4124 minutes, 41 secondsyou have to go and rewrite the whole case statements back to the full format in order to add any small logic but of course there is nothing wrong using the
+24:4924 minutes, 49 secondsquick form in order to do the case statements if the logic can stay static and you are sure we are using only one column and we are just doing mapping
+24:5724 minutes, 57 secondsthere is no any extra logic okay so now let's try this quick format for the case statement for the previous example so I will just go and copy everything to a
+25:0525 minutes, 5 secondsnew column so I'm just going to rename it to two and now how we going to do it so it's going to be case but this time
+25:1325 minutes, 13 secondswe're going to write country and then inside the wind we will have only the values so no need for the condition so
+25:2125 minutes, 21 secondsit's going to be like this let me scroll up so that's it as you can see it's smaller and quicker than writing the whole condition e each time so now let's
+25:2925 minutes, 29 secondsgo and execute this and as you can see in the result we're going to get identical values so now you know one more trick in the case
+Chapter 8: Use Case: Handling Nulls
+25:3925 minutes, 39 secondsstatement all right moving on to the next use case for the case statements we can use it in order to handle nulls handling nulls means replace a null with
+25:4725 minutes, 47 secondsa value and as we learned before with the window aggregate functions sometimes nulls leads to incorrect calculations and results which leads to wrong
+25:5625 minutes, 56 secondsdecision making we're going to have later dedicated chapter on how to handle nulls in SQL but now we're going to learn how to handle nulls using case statements so now let's have the
+26:0526 minutes, 5 secondsfollowing task and it says find the average scores of customers and treat nulls as zero and additionally provide details such as customer ID and the last
+26:1426 minutes, 14 secondsname okay so now let's solve it step by step and again we have here details and as well we have to do aggregations that means we have to go and use the window
+26:2126 minutes, 21 secondsfunctions and we don't have to forget that we have to treat the nulls so we have to handle it so now let's go and start with very simple uh select so
+26:2926 minutes, 29 secondsselect customer ID we need the last name and as well we need the scores so from sales
+26:3926 minutes, 39 secondscustomers let's go and execute it so as usual we have our five customers and the scores and here we have a null now we're going to go and write the window
+26:4626 minutes, 46 secondsfunction but without handling the nulls just in order to see the differences so we need the average function for what
+26:5326 minutes, 53 secondsfor the scores do we have to now partition the data well no so we're going to leave it as empty we need the average score of all customers so that's
+27:0227 minutes, 2 secondsit let's go and give it a name and then execute it I think I have a mistake so it is a score not scores so and now as
+27:0927 minutes, 9 secondsyou can see we have the average of 625 and as you learned before SC going to go and summarize all those four values and divide it by four but our business
+27:1827 minutes, 18 secondsunderstand the nulls as zero not as missing information so we have to go and handle the null let's go and create a
+27:2527 minutes, 25 secondsnew column for the scores but this time we're going to go and use the case statements it's going to be very simple
+27:3127 minutes, 31 secondsso we're going to say when the score is null so in SQL we don't write equal null
+27:3927 minutes, 39 secondswe say is null so with that we are replacing the nulls with zero right so now otherwise what can happen so if it's
+27:4727 minutes, 47 secondsnot null so we need the score as it is we should not manipulate anything so the default value is the score itself if the
+27:5427 minutes, 54 secondsscore is not null so now let's go and end it and let's call it score clean so
+28:0128 minutes, 1 secondlet's go and execute it now if you check the result over here it's like almost identical as the score so we don't have a new values for the scores but only the
+28:1028 minutes, 10 secondsnulls now are zero and all other values they are not affected so we didn't touch it we didn't transform it at all so this is what do we mean with handling nulls
+28:1928 minutes, 19 secondsreplacing nulls with another value so now in order to finish the task we have to do the average for the score clean and not for the original score so how we
+28:2728 minutes, 27 secondsgoing to do it let's go and copy the whole case statements I'm just going to do it in another column so let's have an average and inside it we have the case
+28:3628 minutes, 36 secondsstatements like this let me just sort it like this and now what is missing is the over and it's going to be empty so
+28:4528 minutes, 45 secondsaverage customer let's call it clean so this is the logic let me just make everything smaller so now as you can see
+28:5328 minutes, 53 secondsit's exactly like the previous one but instead of using the original score now we are using the column that we have created but of course we don't need the
+29:0229 minutes, 2 secondsls over here so we have to remove it so it start with case and end so let's go and execute it and now you can see in
+29:0929 minutes, 9 secondsthe output we got a new value for the average and it is more accurate for the business so now we have 500 previously we had
+29:1729 minutes, 17 seconds625 so as you can see you have to understand what the nulls means in your business and handle it correctly otherwise you will get wrong results so
+29:2529 minutes, 25 secondsthat's it we use case statements in order to handle the else inside our data conditional aggregations means
+Chapter 9: Use Case: Conditional Aggregation
+29:3429 minutes, 34 secondswe're going to go and apply an aggregate function in SQL like some average count but this time only on a subset of data
+29:4229 minutes, 42 secondsthat meet specific conditions this technique is amazing in order to do Deep dive analyzes or Target analyzes on a
+29:4929 minutes, 49 secondsspecific subset of the data so now let's have the following SQL task in order to understand this use case the task says count how many times each customer has
+29:5729 minutes, 57 secondsmade an order with sales greater than 30 all right so as usual we can do it step by step so what do we need we need the
+30:0430 minutes, 4 secondsorders so let's get the order ID and as well let's get the customer ID like this
+30:1130 minutes, 11 secondsand the sales from sales orders let's go and execute it so now what else I'm going to do with do I'm going to go and
+30:1930 minutes, 19 secondsorder the data by customer ID so let's execute it again okay so now the task sounds easy but it's a little bit tricky
+30:2730 minutes, 27 secondswe have to count the number of orders for each customer where the sales is higher than 30 let's have an example for example this customer number one so the
+30:3530 minutes, 35 secondstotal number of orders is three orders right but we have to count only the orders where the sales is higher than 30 and in this example we have only one
+30:4330 minutes, 43 secondsorder where the sales is higher than 30 so it's only the order number four so the count for the customer ID number one should be one now let's check another
+30:5230 minutes, 52 secondscustomer for example the two and as you can see we have three orders but none of them have the sales higher than 30 so
+30:5930 minutes, 59 secondsthe count should be zero here so how we going to do that we have to go and flag each row whether it's higher than 30 or
+31:0631 minutes, 6 secondsnot so if it's higher than 30 it gets the flag of one if it's less than 30 or equal to 30 it's going to get zero and
+31:1431 minutes, 14 secondsthen we're going to go and summarize all those flags in order to get the count so let's do it step by step let's first create the flag so we're going to go and
+31:2331 minutes, 23 secondsuse case and then our condition is very easy we're going to say when so what is the condition sales greater than 30 so
+31:3031 minutes, 30 secondssales is higher than 30 then what can happen we're going to flag it with the one because later we're going to go and
+31:3631 minutes, 36 secondssummarize the one and now else if it's not higher than 30 equal to 30 or less so it's going to get zero all right so
+31:4331 minutes, 43 secondsnow let's go and end it so end let's say sales flag now let's go and execute it and check the results all right so now
+31:5131 minutes, 51 secondsif you check the results we got now a very nice flag in order to see which orders has sales higher than 30 so now for example let's take the customer ID
+31:5931 minutes, 59 secondsnumber one as you can see only the order number four has sales higher than 30 and it's flaged with one and all others are
+32:0632 minutes, 6 secondszero now let's take the customer ID number three and as you can see we have now two orders where the sales is higher than 30 and as you can see we have the
+32:1532 minutes, 15 secondsone twice and now we can use this flag in order to do the aggregation so now if you go and summarize the flag for the customer ID number three we will get to
+32:2432 minutes, 24 secondsand this is the count of orders where the sales is higher than 30 right and let's take another example the customer ID number two we have everywhere zero
+32:3232 minutes, 32 secondsand if we summarize those values we will get zero which is the count of orders where the sales is higher than 30 which is correct so now as you can see first
+32:3932 minutes, 39 secondswe have built an extra column in order to help us doing the aggregation and now in The Next Step we're going to go and aggregate this column so let's go and do
+32:4732 minutes, 47 secondsthat we don't need all those informations the order ID we need the customer ID because it is the granularity for the aggregation and
+32:5632 minutes, 56 secondslet's remove the order by and now let's go and group up the data by customer ID but of course we need the aggregate
+33:0433 minutes, 4 secondsfunction so how we going to do it we're going to go and summarize the whole flag so and now of course we're going to go and rename this since now it is an
+33:1233 minutes, 12 secondsaggregated colum so we're going to call it total orders so now let's go and execute it so now let's go and check the
+33:2033 minutes, 20 secondsresult as you can see now we have our four customers and for the customer ID number one we got only one order higher than 30 the second one has noorder
+33:2733 minutes, 27 secondsorders higher than 30 that's third we have two and one and with that we have solve the task now I would like to add one more thing to our query in order to
+33:3633 minutes, 36 secondssee the normal aggregations not the conditional aggregations so usually we go and count for example the star in
+33:4433 minutes, 44 secondsorder to get the total orders and let's rename the previous one to high sales so let's go and execute it so we are just
+33:5233 minutes, 52 secondsnow doing aggregations without any conditions and now we can see how many orders did each customer customer so we can see that the customer idid number
+33:5933 minutes, 59 secondsone did order three times but only one order higher than 30 so this is a normal aggregation and this is a conditional
+34:0634 minutes, 6 secondsaggregations using the case statements all right friends so now
+Chapter 10: Summary
+34:1434 minutes, 14 secondslet's do a recap about the case statements case statement going to go and evaluate the list of conditions one by one and return return a value once
+34:2134 minutes, 21 secondsthe first condition is met and if we are talking about the rules of using the case statements we have only one where the data types of each condition after
+34:2934 minutes, 29 secondsthe then and else must be matching and now if we talk about the use cases of the case statements the main use case is to do data Transformations and
+34:3734 minutes, 37 secondsespecially by creating new columns and deriving new informations so as we saw there are amazing use cases for the case statements for example we can use it in
+34:4634 minutes, 46 secondsorder to categorize our data as we learned we can go and create new groups of data then to be aggregated for our reports and then we saw another use case
+34:5434 minutes, 54 secondsis mapping values we can use the case statement in order to help us mapping the cryptical technical values that is
+35:0135 minutes, 1 secondstored in databases to new values which is more readable and more friendly to be used and the next use case that we have learned is handling the nulls we can use
+35:1035 minutes, 10 secondsthe case statement in order to replace the nulls with value to make our aggregations more accurate and the last use SK that's we have learned and I
+35:1835 minutes, 18 secondsthink the most used one in my project is doing conditional aggregations where we can aggregate a subset of data that
+35:2535 minutes, 25 secondsmeets specific conditions in order to focus and Target analyzes all right so as you can see the case statement is
+35:3235 minutes, 32 secondsvery powerful tool in order to create conditional logic and its amazing in order to derive and generate new informations for analyzis and now in the
+35:4135 minutes, 41 secondsnext chapter we're going to learn all the functions and all the techniques on how to handle nulls in SQL it's very important to clean up our data before
+35:4935 minutes, 49 secondsdoing any data analyses if you like this video and you want me to create more content like this I'm going to really appreciate it if you support the channel
+35:5735 minutes, 57 secondsby subscri subscribing liking sharing commenting all those stuff going to help the Channel with the YouTube algorithm and as well my content going to reach to
+36:0536 minutes, 5 secondsthe others so thank you so much for watching and I will see you in the next tutorial bye

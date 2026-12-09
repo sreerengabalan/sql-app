@@ -1,0 +1,428 @@
+
+Search transcript
+
+Chapter 1: Introduction
+0:000 secondsAll right, my friends. So now what we're going to do, we're going to go and learn how to query our data using SQL. And we're going to learn the basic sections
+0:077 secondsand the clauses inside a select statements like the where, order by, group by, having and so on. And at the end, you will understand the coding
+0:1616 secondsorder and the execution order of the query. So let's start. Okay. So now we can understand
+Chapter 2: What is SQL Query
+0:2525 secondsexactly what is an SQL query. Now normally your data is inside the table and your table is inside the database and now you might have a question from
+0:3333 secondsthe business like what is the total sales what is the total number of customers so any question that you have in your mind and you want to go and ask
+0:4040 secondsyour data you want to go and retrieve data from the database and in order to do that you have to talk to the database
+0:4747 secondsusing its language the SQL so in order to do that you're going to go and write a query where you write inside the query something called select statement And
+0:5757 secondswith that you are asking the database for data. So once you execute your query the database going to go and fetch your data and then it prepares a result to be
+1:051 minute, 5 secondssent back to you. So with that you are asking the database a question by writing a query and the database going to process your query and answer your
+1:141 minute, 14 secondsquestion by sending back data. And with that we are like reading our data from the database and the queries will not modify anything will not change the data
+1:231 minute, 23 secondsinside your tables or even change the structure of the database. So you use select statement only in order to read something from the database. You just want to retrieve data from the database.
+1:341 minute, 34 secondsSo this is what we mean with a query. And now my friends each SQL query
+Chapter 3: SQL Query Clauses
+1:421 minute, 42 secondshas usually different sections different components. We call them clauses and this is amazing because you're going to have enough tools to write a query that
+1:511 minute, 51 secondsmatches any question that you have about your data. So what we're going to do, we're going to cover all those clauses step by step in order to write any query
+1:581 minute, 58 secondsthat you need. So now we're going to start with two clauses that makes the simplest query in SQL. The select and
+2:052 minutes, 5 secondsfrom. So let's start with that. All right. All right. So now it's really important for me that you
+Chapter 4: SELECT * FROM
+2:132 minutes, 13 secondsunderstand how SQL works with the code with the queries. So now what I'm going to do, I'm going to show you on the right side the syntax of the query in
+2:202 minutes, 20 secondsSQL and then on the left side I'm going to show you exactly step by step how SQL going to go and execute your query. So now we have the table customers inside
+2:292 minutes, 29 secondsour database and we will start with the easiest form where we're going to select everything. Select the star. So the select star is going to go and retrieve
+2:372 minutes, 37 secondsall the columns from your table. So everything and the from clause it's going to tell SQL where to find your data. So with the select we select the
+2:462 minutes, 46 secondscolumns that we want and the from you specify the table where your data come from. So the syntax going to be very simple. In each query we start always
+2:542 minutes, 54 secondswith the select and now since we want all the columns we're going to write star and with that SQL going to understand I want to see everything. And then after that comes the keyword from
+3:033 minutes, 3 secondsand now we want to tell SQL where the data come from. So we have to specify the table name and that's it. This is all what you need to do. So once you
+3:103 minutes, 10 secondsexecute it, what's going to happen? SQL going to go and execute first the from clause. So it's going to go and retrieve all the data from the database to the
+3:183 minutes, 18 secondsresults. And then in the next step, SQL going to go and check the select statement. So which columns we have to keep in the result since you are saying
+3:263 minutes, 26 secondsstar then the SQL going to keep everything all the columns and with that you will see in the result everything all the columns and all the rows. So
+3:333 minutes, 33 secondsthat's it. This is how it works. Now let's go back to scale. in order to select few data from our database. Okay, so back to our studio. Let's go and
+3:413 minutes, 41 secondsstart a new query and let's go and find our database just to expand it and our tables. Now it is very important to make sure that you are connected to the
+3:493 minutes, 49 secondscorrect database. So go to the top left in the menu over here and make sure to select your database. So my database like this or we have a command for that
+3:573 minutes, 57 secondscalled use and then just write the database name like this. So I'm telling SQL just use my database like this. And with that is going to switch to your
+4:064 minutes, 6 secondsdatabase. Now if you are learning any new programming language, it is very important to understand about the comments. So comments are like notes that you add to your code in order to
+4:154 minutes, 15 secondsunderstand what is going on. And of course the engine, the database will not go and execute it. It's going to go and ignore everything inside it. And there is like two ways on how to do that.
+4:244 minutes, 24 secondsEither you make inline comments by typing two dashes like this and then you write anything. This is a comment. So
+4:314 minutes, 31 secondsnow in SQL if you see it is green that means it is a comment. Now the other type you can have multiple line comments and in order to do that what you can do
+4:404 minutes, 40 secondsyou can write slash and then star and then you can write anything this and then start a new line is a comment. So
+4:474 minutes, 47 secondsas you can see all the lines after the slashstar it is getting green that means it is a comment and now let's say that you are at the end so in order to close
+4:554 minutes, 55 secondsit you write again star and then slash and with that you are telling a scale I'm done with my comments. So those are the two types of writing comments in
+5:035 minutes, 3 secondsSQL. Now back to our query. Let's say that we have the following task says retrieve all customer data. So I would like to see in the results all the data
+5:115 minutes, 11 secondsof my customers. Everything all the rows and all the columns. So currently our data is stored inside a table called customer and I need to see all the data
+5:195 minutes, 19 secondsin the output. In order to do that we're going to write a query and all our queries start always with a select. And since I need everything all the columns
+5:265 minutes, 26 secondswe write star and then a new line. Let's go and specify for SQL from where it going to go and get the data. So it's going to be from and then we going to
+5:345 minutes, 34 secondswrite the name of the table. It must be exactly like it is in the database. So it's called customers and you have to have it here as a customers. So that's
+5:435 minutes, 43 secondsit. Let's go and execute it. And now if you look to the results you can see we have four columns and five rows. So with
+5:505 minutes, 50 secondsthat you are seeing everything inside the table customers. You can see we have five customers and you can see all the columns about the customers. So this is
+5:585 minutes, 58 secondsvery simple. We have asked question for the database using SQL query and the database would answer our question by returning our data in the results. All
+6:066 minutes, 6 secondsright. So now let's move to another task. I'm going to go and create a new query and this time we're going to retrieve all the order data. So that means I would like to see all the data
+6:146 minutes, 14 secondsinside the orders. So let's go and write a very simple query. We start as usual with select and since we want everything. So it is select star from
+6:226 minutes, 22 secondsour table orders. So that's it. Let's go and execute. And with that you can see in the output we have again four columns
+6:306 minutes, 30 secondsbut this time we have only four rows. So that means in this table we have four orders and we can see all the data inside this table. So with that we can
+6:386 minutes, 38 secondsunderstand we have five customers inside our database and these customers did generate four orders. So as you can see
+6:456 minutes, 45 secondswe are now talking to our database and this is the simplest form of query in
+Chapter 5: SELECT few Columns
+6:536 minutes, 53 secondsSQL. All right. Right. So now let's move to the next step in our query where you say you know what I don't want to see all the columns from the database. I
+7:007 minuteswant to be more specific. So I would like to select exactly the columns that I need. So now we want to select few columns from the database where we
+7:087 minutes, 8 secondsselect only the columns that we need instead of everything. Now about the syntax we're going to go and change a little thing. So instead of using star
+7:167 minutes, 16 secondswe're going to go and make a list of columns that we want to see in the output. So we're going to select column one, column two and we're going to
+7:237 minutes, 23 secondsseparate them using a comma. So we are just writing a list of columns exactly after the select. And for the from it going to stay as it is. So from a table.
+7:327 minutes, 32 secondsNow if you execute this what going to happen as usual SQL going to start with the from. So it's going to go and get the data from the database. And then the next step is going to go and check the
+7:407 minutes, 40 secondsselect. So what going to happen? And SQL going to go and keep only two columns like for example the name and the country and all the columns that are not
+7:487 minutes, 48 secondsmentioned in the select statements will be excluded. So SQL going to go and remove it from the results and keeps only the columns that we mentioned in
+7:577 minutes, 57 secondsour query. So this time instead of having four columns in the output we're going to have only two. So with that you are like filtering the columns and you
+8:048 minutes, 4 secondsare selecting exactly what you need. So now let's go back to SQL in order to practice this. All right. So now we have the following task and it says retrieve each customer's name, country and score.
+8:158 minutes, 15 secondsSo that means I don't want to see everything from the table customers. I need only to see the three columns. So let's see how we can do that. As usual,
+8:238 minutes, 23 secondswe start with select and I'm going to go with the star in order to see the whole table first from the table customers. So it's exactly like before. Let's go and
+8:318 minutes, 31 secondsexecute it. And now I can see everything inside the table customers. But the task says I need only three columns. So now what we're going to do instead of the
+8:388 minutes, 38 secondsstar we're going to make a list of columns. So we start a new line and then we write the name of the first column.
+8:458 minutes, 45 secondsSo the first name and a new line for the second column for the country and then again a comma and then we write a score. So with that we have the three columns.
+8:548 minutes, 54 secondsNow what I usually do I go and select them and give it then a push using a tab. This just looks nicer and easier to read. So with that we have now between
+9:019 minutes, 1 secondthe select and from list of columns. Now there is like mistake that happens a lot where we go and type a comma after the last column. So if you do that and
+9:109 minutes, 10 secondsexecute it, you will get an error because SQL going to expect from you a column after the comma. And since there is no column and immediately you have a
+9:179 minutes, 17 secondsfrom, you will get an error. So there is no need for a comma after the last column. Now let's remove it and execute.
+9:239 minutes, 23 secondsAnd now that you can see in the output we don't have four columns, we have only three. The first name, the country, and the score. And by the way, they are
+9:319 minutes, 31 secondsordered exactly like you selected in your query. So first we have the first name and then the country and then the last one the score. So that means if I
+9:409 minutes, 40 secondsgo and now change the order. So let's get the country at the end and execute.
+9:459 minutes, 45 secondsYou will see the country at the end. But I'm going to go and put it back in between to match exactly like the task and remove the last comma. So execute
+9:549 minutes, 54 secondsagain. And with that we have selected few columns from our table. So we are more specific to what we need. Okay. So that we have covered the two select and
+10:0210 minutes, 2 secondsfrom next we're going to talk about the wear clause that you can use in order to filter your data. So let's
+Chapter 6: WHERE
+10:1110 minutes, 11 secondsgo. So what is exactly where? We use where in order to filter our data based on a condition and any data that fulfill
+10:2010 minutes, 20 secondsthe condition going to stay in the output in the result and the data that don't meet the condition will be filtered out of the results. condition
+10:2810 minutes, 28 secondscould be anything like for example we say the score must be higher than 500 or you can say the country must be equal to Germany so any condition that you have
+10:3610 minutes, 36 secondsin your question now let's see the syntax in SQL as usual we start with a select we select the columns that we need then we write from where the data
+10:4410 minutes, 44 secondscome from and then after the from we're going to write the where and exactly after that you specify your condition so now let's see how SQL going to execute
+10:5210 minutes, 52 secondsthis first SQL start as usual from the from so it's going to go and get your data from the database case and after that SQL going to go and execute the
+11:0111 minutes, 1 secondwear clause. So let's say that the condition should be higher than 500. And now what can happen? SQL going to check each row whether it meets this condition
+11:1011 minutes, 10 secondsor not. So for example for Maria she doesn't fulfill the condition because her score the 350 is not higher than
+11:1711 minutes, 17 seconds500. So she doesn't fulfill the condition and SQL going to go and remove completely this row this record from the
+11:2411 minutes, 24 secondsresults. Now SQL going to go to the second record. So Joan is fulfilling the condition. So he going to stay in the result. The same thing for George. Now
+11:3211 minutes, 32 secondsmoving on to the fourth one, Martin. So this customer is not fulfilling the condition and SQL going to go and remove it from the results. The same things
+11:4011 minutes, 40 secondshappen for the last customer. The score is zero and not fulfilling the condition. So that means if we apply this filter, SQL going to return only
+11:4811 minutes, 48 secondstwo customers out of five. So with that we are filtering the rows based on condition using the wear clause. Now as you can see in the result we are getting
+11:5611 minutes, 56 secondsall the columns but if you specify in the query like for example only two columns like the name and the country then SQL going to start removing as well
+12:0512 minutes, 5 secondsthe columns of the results and this means in the output we will get only two columns and two rows. So with that you are filtering the columns and the rows
+12:1412 minutes, 14 secondsof your results. So now let's go back to scale in order to practice this. All right. So let's have the following task and it says retrieve customers with a
+12:2212 minutes, 22 secondsscore not equal to zero. So now if you are looking to our task you see we have like here a condition. The condition says the score must not be equal to
+12:3012 minutes, 30 secondszero. So I don't want to see all the customers. I want to see only the customers that fulfill this condition. So it's like we have to filter the data.
+12:3812 minutes, 38 secondsSo let's go and solve the task. Let's start as usual. Select star. There's no specifications about the columns from our table customers. Okay. So I'm going
+12:4712 minutes, 47 secondsto start with this. Let's go and execute it. Now if you look at the result you can see like almost all the customers are fulfilling their condition their
+12:5412 minutes, 54 secondsscores are not equal to zero only one the last customer his score is zero. So this customer does not fulfill our condition. Now let's go and build filter
+13:0313 minutes, 3 secondsfor that. So we're going to say where and now there will be a section that is only focusing on how to build conditions and filtering in SQL. So don't worry a lot about the syntax of the conditions.
+13:1213 minutes, 12 secondsWe're going to cover that later of course but it is very simple. Now for the condition we need a column. So in which column is our condition based on?
+13:1913 minutes, 19 secondsIt's going to be on the score. So we're going to write here score. And since we are saying not equal, there is like an operator in SQL called not equal. And
+13:2713 minutes, 27 secondsthen we have to write a value after that. It's going to be a zero. So again the condition is like this. The score must not be equal to zero. It's very
+13:3413 minutes, 34 secondssimple, right? And with that we have our condition and we are using the where in order to filter the data. So let's go and execute it. And now as you can see
+13:4213 minutes, 42 secondsSQL did remove the last customer because he is not fulfilling this condition. And we have now only the rows that fulfill
+13:5013 minutes, 50 secondsour condition. So as you can see it is very simple how to filter the data. All what you have to do is to write where clouds after the from and then write a
+13:5713 minutes, 57 secondscondition after that. Now let's have another task like for example it says retrieve customers from Germany. So I don't want to see all customers from
+14:0514 minutes, 5 secondsdifferent countries. I just want to see the customers that come from Germany. So that means we have a condition here.
+14:1114 minutes, 11 secondsCountry of the customer must be equal to Germany. So let's go and remove the current condition. It is not the one that we need and execute. If you are
+14:1914 minutes, 19 secondslooking to the results, we have two customers that come from Germany. And we are interested only to show those two customers. So let's go and make a filter
+14:2714 minutes, 27 secondsfor that. We're going to write where close and after that we need a column.
+14:3114 minutes, 31 secondsThe column going to be the country. So we're going to write here country. And this time the country must be equal to Germany. So we're going to write an
+14:3814 minutes, 38 secondsequal operator. So we're going to write Germany like this exactly like the value inside our data. But now as you can see we are getting like an error here. And
+14:4714 minutes, 47 secondsthat's because in SQL if you want to write a value that contains characters then you have to put it between two single quotes. So at the start you put a
+14:5514 minutes, 55 secondssingle quote and as well at the end. And now as you can see the red line is away and the value now is red. And that's because it is a string value. It is a
+15:0415 minutes, 4 secondsvalue that contains characters. And with that you will not get an error. So if your columns contains only numbers you can write it without single quotes. But
+15:1115 minutes, 11 secondsif your values contains characters then you have to write it between two single quotes. Okay. So now back to our condition. The country must be equal to
+15:1915 minutes, 19 secondsGermany. Let's go and execute it. And it is working. So as you can see now we are seeing in the output only the customers does fulfill my condition where the
+15:2715 minutes, 27 secondscountry is equal to Germany. So this is exactly how we work with the wear clause in order to filter our data. So my friends, this is how you filter your
+15:3515 minutes, 35 secondsrows. And now let's say that I would like to filter the rows together with the columns. So I just want to keep the first name and the country and not interested to see the scores and the
+15:4415 minutes, 44 secondsids. So in order to do that, we're going to go to the select and list the columns that we want to see. So the first name and after that a comma, then the country
+15:5315 minutes, 53 secondsand that's it. So let's go and give it a push and execute it. So we have two rows and two columns. So guys, as you can see, SQL is very simple. All right.
+16:0216 minutes, 2 secondsRight. So with that you have learned how to filter your data using the wear clause. Next we're going to talk about how to sort your data using the order
+16:1016 minutes, 10 secondsby. So let's go. Okay. So what is exactly order by?
+Chapter 7: ORDER BY
+16:1816 minutes, 18 secondsYou can use this type of clouds in order to sort your data. And of course in order to sort your data you have to decide on two mechanism. Either you want
+16:2516 minutes, 25 secondsto sort your data ascending from the lowest value to the highest value or exactly the opposite way using descending from the highest value to the
+16:3416 minutes, 34 secondslowest and the syntax kind of looks like this. So as usual we start with a select and then from and after the from you can specify order by and with that you are
+16:4216 minutes, 42 secondstelling SQL we have to sort the data and you have to specify two things. First you have to specify for SQL the column that should be used in order to sort the
+16:5116 minutes, 51 secondsresults. So for example you can say score and after the column name you have to specify the mechanism. So for example you say ascending from the lowest to the
+16:5916 minutes, 59 secondshighest and in SQL if you don't specify the mechanism the default going to be ascending. So you will not get an error if you don't specify anything after the
+17:0817 minutes, 8 secondscolumn name. But my advice here is always to specify something after the column easier because it's just straightforward and easier to understand
+17:1717 minutes, 17 secondsand if someone reads it can understand immediately it's going to be ascending because maybe not everyone knows what is the default in SQL. So always specify a
+17:2517 minutes, 25 secondsvalue even if it's like easier to skip it and if you want to store the data from the highest to the lowest then you can specify descending. So as usual SQL
+17:3317 minutes, 33 secondsgoing to go and start from the from it's going to go and grab your data from database. Then the second step is going to go and sort the result. So the order
+17:4117 minutes, 41 secondsby going to be executed and going to see okay I'm going to sort it by the score and using descending mechanism and going to go and start like moving around your
+17:5017 minutes, 50 secondsrows where the first row going to be the customer with the highest score and in this example John has the highest score
+17:5617 minutes, 56 secondsthe 900. So John going to appear as a first row at the results and that's because his score and after that the second highest is going to be George
+18:0518 minutes, 5 secondswith 750 and SQL going to go and keep sorting the data and then we have 500 then 350 and the last row going to be
+18:1318 minutes, 13 secondsthe customer with the lowest score the zero. So this is how SQL executes your order by. Now let's go back to SQL in order to practice. All right. So now we
+18:2118 minutes, 21 secondshave the forming task and it says retrieve all customers and sort the result by the highest score first. So now by looking at the task we need all
+18:2918 minutes, 29 secondsthe customers. So there is like no conditions or anything to filter but we have to sort the results. So let's go and do that. We're going to start as
+18:3718 minutes, 37 secondsusual by selecting all the columns from the table customers. So now if you go and execute it you will get all your customers and you are now seeing the
+18:4518 minutes, 45 secondsdata exactly like stored in the database. And you can see the result is not sorted by the scores. So we have here a low score then high score then
+18:5418 minutes, 54 secondslow and so on. Now the task says we have to sort the results. So we have to go and use the order by and now you have to understand from which column and we can
+19:0219 minutes, 2 secondsget that from the task. So it says it should be sorted by the score. So we're going to go and define the score here.
+19:0819 minutes, 8 secondsAnd the final thing that you have to define is the mechanism descending or ascending. And you can get it as well from the task. So we have to sort the data by the highest score first. So the
+19:1819 minutes, 18 secondshighest first and then the lowest. So that means we're going to go and use the descending. So that's all. Let's go and execute it. Now, as you can see in the
+19:2519 minutes, 25 secondsresults, the first customer has the highest score. Then we have the second one with the second highest until the last one with the lowest score. That's
+19:3319 minutes, 33 secondsit. This is how you sort your data. And with that, we have solved the task. Now let's do exactly the opposite. So we want to sort the results by the lowest
+19:4119 minutes, 41 secondsscore first. So that means we want to see first the customers with the lowest score. Like here in this example, we should see the ID number five as the
+19:4919 minutes, 49 secondsfirst because he has the lowest score, the zero. Now, in order to do that, all what you have to do is to switch the mechanism. Instead of descending, we can use ascending. Let's go and execute it.
+19:5819 minutes, 58 secondsAnd that's it. As you can see, now we have the lowest score, then the second lowest score until the last row. It's going to be the customer with the
+20:0620 minutes, 6 secondshighest score. So, the lowest score comes first. So, it is very simple. This is how you sort your data using SQL.
+20:1620 minutes, 16 secondsAnd now I'm going to show you one more thing that you can do with the order by.
+20:1920 minutes, 19 secondsYou can sort your data using multiple columns and we call it nested sorting.
+20:2320 minutes, 23 secondsSo now let's take this very simple example where you want to sort your data using country. So we are saying order by the column country and the mechanism
+20:3220 minutes, 32 secondsgoing to be ascending. So from the lowest to the highest. Now if you do that it's still going to go and sort the data this time based on the country. So we're going to have like the first two
+20:4020 minutes, 40 secondscustomers from Germany is sorting it alphabetically. Then we have the UK and the last two going to be from USA. Now if you are checking the final results
+20:4820 minutes, 48 secondsyou might say you know what there is like something wrong. The data is not completely sorted correctly. So if you are looking to the first two customers
+20:5620 minutes, 56 secondsthat's come from country Germany. You can see the scores are sorted in ascending way from the lowest to the highest. So first we have 350 then 500.
+21:0521 minutes, 5 secondsThen UK it's fine because we have only one customer. Now if you look to the customers from USA you see that it is like sorted the way around. It is sorted
+21:1321 minutes, 13 secondsdescending from the highest to the lowest. So first we have the score 900 then zero. So there is like no clean way on how the data is sorted and the result
+21:2221 minutes, 22 secondsis not really clean and this issue happens usually if you are sorting your data based in a column that has repetition like here the country we have
+21:2921 minutes, 29 secondstwice Germany and twice USA. So now in order to refine the sorting and make it more correct, we can include in the
+21:3721 minutes, 37 secondssorting another column in this scenario for example the score. So we can make a list of columns in the order by and we can separate them using the comma. And
+21:4521 minutes, 45 secondsof course you can have different mechanism for each column like for the country we are saying it is ascending but for the score we say you know what let's make it descending. It will not be
+21:5421 minutes, 54 secondsonly one for all columns. So now what can happen is we're going to start sorting the data for each section. So for the two customers from Germany the
+22:0222 minutes, 2 secondssorting going to be from the highest to the lowest. So Isco going to go and switch the two customers. So Martin going to be first because he has higher
+22:0922 minutes, 9 secondsscore than Maria. And with that we are refining the scores based on the same value of course the country. Now for the UK nothing going to happen because we
+22:1622 minutes, 16 secondshave only one value. And for the USA as well nothing going to happen because it is already sorted in the correct way from the highest to the lowest. So as
+22:2422 minutes, 24 secondsyou can see if you are including a second column you are refining your sorting and as well my friends the order is very important. So this is how you
+22:3322 minutes, 33 secondscan do nested sorting in SQL. Let's go back to our SQL and start practicing.
+22:3822 minutes, 38 secondsAll right. So now we have the following task and it says retrieve all customers and sort the results by the country and
+22:4522 minutes, 45 secondsthen by the highest score. So again we need all customers. So select everything from customers table. And now the task
+22:5222 minutes, 52 secondssays we have to sort the result by the country. So we're going to start with the order by and since it says by the country, we're going to go with the country and we're going to sort it
+23:0123 minutes, 1 secondalphabetically. So it's going to be ascending. So let's go execute it. Now you can see the data is sorted completely differently by the country.
+23:0823 minutes, 8 secondsSo we have first Germany, UK, and then USA. But that's not all and says then by the highest score. So we have to go and include another column in the sorting.
+23:1823 minutes, 18 secondsAnd we can go and add that by adding a comma and then mention another column the score. And now we have to specify the mechanism. It says by the highest score. So the highest must come first.
+23:2823 minutes, 28 secondsAnd with that we are using descending.
+23:3023 minutes, 30 secondsNow what is the current situation in that? If you look to the results for example for those two customers we have 350 and then 500. So that means the
+23:3823 minutes, 38 secondsscores are sorted ascending right. The same thing for USA. So from the lowest to the highest. Now if you go and do it like this what going to happen?
+23:4623 minutes, 46 secondsbasically going to go and switch it. So you can see over here now for Germany first comes the highest the 500 and then the 350 and for USA as well they
+23:5523 minutes, 55 secondsswitched. So we have the highest and then the lowest and with that we have solved the task. Now again the order of those columns are very important. So since the scores comes after the country
+24:0424 minutes, 4 secondswe will not get the highest scores first at the results. So we will not get the 900 as a first row and that's because
+24:1224 minutes, 12 secondsthe scores must be sorted after the country. So the country has more priority. Now if you go and flip that.
+24:1824 minutes, 18 secondsSo let's go over here and says sort first the score and then the country. So let's go and execute it. School has first to sort the scores. So with that
+24:2624 minutes, 26 secondsyou will get the 900 first, right? And then the countries. And since there is like no duplicates in the scores, this makes no sense at all. So you can go and
+24:3524 minutes, 35 secondsskip it. So nested sorting only makes sense if you have repetition in your results. And you can use the help of a
+24:4324 minutes, 43 secondssecond column in order to make the sorting perfect. So that's it. And with that of course we have solved the task.
+24:4924 minutes, 49 secondsAll right. So with that you have learned how to sort your data using order by.
+24:5324 minutes, 53 secondsNow in the next step we're going to talk about how to aggregate and group up your data using group by. And we're going to put it between the where and the order
+25:0125 minutes, 1 secondby because in the order of the query the group by comes between the where and the order by. So let's go.
+Chapter 8: GROUP BY
+25:1125 minutes, 11 secondsOkay. So what is exactly group by? It's going to go and combine the rows with the same value. So it's going to go and combine and smash press your rows to
+25:2025 minutes, 20 secondsmake it aggregated and more combined. So all what group by does it aggregates a column by another column like for example if you want to find the total
+25:2925 minutes, 29 secondsscore by country. So you aggregate all the scores value for one country. If you have this kind of tasks then you can use
+25:3625 minutes, 36 secondsthe group I. Let's see the syntax of that. We will start as usual with the select. And now what we want to see in the result is two columns. So we have to
+25:4425 minutes, 44 secondsspecify like a category like the country. This is the value that you want to group the data by. And another one where you are doing the aggregations. So
+25:5225 minutes, 52 secondsfor example you are saying I would like to see the total score. So we use the function sum in order to summarize the values of the score. After that as usual
+25:5925 minutes, 59 secondswe use the from in order to select the data from specific table. And now comes the magic. We use after the from group by. And now understands okay I have now
+26:0826 minutes, 8 secondsto combine the data I have to group up the data by something and this time we are saying you have to group up the data by the country. So that means each value
+26:1726 minutes, 17 secondsof the country must be presented in the output only once and for each country we want to see the aggregation and that is
+26:2426 minutes, 24 secondsthe total score. So let's see how going to execute it. So it's going to first start with the from it's going to go and get the data from the database and then scale going to execute the group by and
+26:3326 minutes, 33 secondsnow scale understand okay I have to group up now the data by the country and it understands it has to aggregate the scores for that. So it's still going to
+26:4126 minutes, 41 secondsgo and identify the rows that are sharing the same value like for example here we have two rows for Germany and it's going to bring it to the results.
+26:4826 minutes, 48 secondsSo now we have two rows for the same country. But since we are saying group by country, SQL going to try and combine them, smash them together in only one
+26:5726 minutes, 57 secondsrow. So each value of the country must exist at maximum once. We cannot leave it like this. So now what we going to do with the scores? We have two scores. Now
+27:0527 minutes, 5 secondsSQL going to check the aggregate function. It is the summarization. So and it's going to go and add those values. 350 + 500. And with that we're
+27:1327 minutes, 13 secondsgoing to get the total score of 850. And with that as you can see scale is combining those two rows into one. So in
+27:2127 minutes, 21 secondsthe output Germany will exist only one and about the scores we will get the total score. And the same thing going to happen for the next value in the country
+27:2827 minutes, 28 secondswe have the USA we have it twice. So we're going to get two rows and scale going to combine those two rows in one because USA must exist only once and
+27:3727 minutes, 37 secondswith the scores we will have the total scores. So 900s + 0 we will get 900. And with that it's still converted those two
+27:4527 minutes, 45 secondsrows into one. And for the last value in the countries we have the UK. It's going to stay as it is. There is no need to smash and combine anything because it's
+27:5327 minutes, 53 secondsalready one value. So my friends if you are looking to the output you can see we grouped the original data by the country
+28:0028 minutesand that means we're going to get one row for each value inside the country column. So my friends the original data you have five rows in the output if
+28:0828 minutes, 8 secondsyou're using group by like this you will get only three rows. So this is exactly how the group by works. Let's go back to scale and practice. Okay. So we have the
+28:1728 minutes, 17 secondsfollowing task and it says find the total score for each country. So from reading this you can understand we have to do aggregations and we have to
+28:2528 minutes, 25 secondscombine the data by a column. So now usually I start like this. I start selecting the columns that I need in order to solve this task. So what do we
+28:3328 minutes, 33 secondsneed? We need the country and score from our table customers. So let's start like this. Now you can see we have the
+28:4028 minutes, 40 secondscountries and the scores. And the task says we have to group up the data by the country. So that means this is the column where we're going to do the group
+28:4728 minutes, 47 secondsby and the total scores will be aggregated. So what we have to do? We're going to use the group by since it says for each country. We're going to use it
+28:5528 minutes, 55 secondsover here. Group by country. And now we have to go and aggregate the scores. We cannot leave it like this. So we're going to say the sum of the score. So
+29:0329 minutes, 3 secondslet's go and execute it. And with that, as you can see, we are getting the total scores for each country. So now instead
+29:1029 minutes, 10 secondsof having five customers, we have only three rows now. And that's because the countries has three rows. And now if you check the result, you can see something
+29:1829 minutes, 18 secondsweird. It says no column name. And that's because we have changed the scores. It's not anymore the original score. It is it is the total scores. We
+29:2829 minutes, 28 secondshave summarized those values. So SQL don't know how we going to call it. So those values doesn't come directly from the database. It is manipulation that
+29:3729 minutes, 37 secondsyou have done here. Now in order to give a nice name for that, we can go and add aliases. An alias it is only like a name that lives inside your query. So we can
+29:4629 minutes, 46 secondsdo it like this as and you can specify any name you want like for example total score. And now scale can understand okay this is the name for this column and if
+29:5529 minutes, 55 secondsyou go and execute it you will see the new name in the results. But you have to understand this name exists only in this query. You are not renaming anything
+30:0330 minutes, 3 secondsinside your database and you cannot use it in any other queries. It is just something that is known inside this query and only for your results. And of
+30:1230 minutes, 12 secondscourse you can rename anything any column like for example here you can say this is the customer country and if you execute it you are just renaming the
+30:2030 minutes, 20 secondscolumn in the output. So this is really nice in SQL. Okay. So now there is like one more thing about the group by the non-aggregated columns that you are
+30:2930 minutes, 29 secondsadding in the select must be as well mentioned in the group by. So now for example let's say that okay I'm seeing now the countries the total scores I
+30:3730 minutes, 37 secondswould like to see as well the first name. So you go over here and say you know what let's get the first name. So country first name the total scores and
+30:4530 minutes, 45 secondsexecute. You will get an error because it's going to tell you I need only the columns that you want to group the data by or should be aggregated. So now the
+30:5330 minutes, 53 secondsfirst name it is not aggregated and as well not used for the group I. So it is just here to confuse SQL and it will not
+31:0131 minutes, 1 secondwork. So if you bring a column either it should be in the aggregation or it should be part of the group I. So in order to fix this and you really want to
+31:0931 minutes, 9 secondssee the first name you can go over here and say you know what let's add it to the group I and execute. This time it going to work because all the columns
+31:1731 minutes, 17 secondsthat are mentioned here is as well part of the group I. So now as you can see we have the countries the first name and the total scores and you can see again
+31:2631 minutes, 26 secondswe have five rows we don't have three rows and that's because now you are combining the data by the country and as well the first name and now you can see
+31:3431 minutes, 34 secondsin the output we are getting five rows we are not getting anymore the three rows there are three countries and that's because SQL now grouping the data
+31:4231 minutes, 42 secondsby two columns the combination of the country and the first name and those two columns gives five combinations and that means you will get five rows so that
+31:5031 minutes, 50 secondsmeans you have to be really careful what you are defining in the group I and the number of the unique values that those columns are generating going to define
+31:5931 minutes, 59 secondsthe output the results. So if you go and remove the first name and from here as well you are grouping by only one column and this column has only three values
+32:0832 minutes, 8 secondsand that's why you are getting three rows and with that of course we have solved the task and now let's extend the task and say find the total score and
+32:1632 minutes, 16 secondstotal number of customers for each country. So that means we need two aggregations. We have the total score and as well we need the total number of
+32:2432 minutes, 24 secondscustomers. So from reading this you can understand we still want to group up the data by the country but this time we need two type of aggregations. We need
+32:3232 minutes, 32 secondsthe total number of customers and the total scores. So we have almost everything but what is missing is the second aggregation. Now what you can do
+32:4032 minutes, 40 secondsyou can go over here and add another aggregate function called the count. And what we want to count is the number of customers. So we can go and add the ID over here and call it total customers.
+32:5132 minutes, 51 secondsSo now of course SQL G. So now if you go and execute it, you will get as well the total customers by the country. And now as you can see SQL has no problem with
+33:0033 minutesthe ID and that's because you are aggregating the ID. So SQL know what to do with it and how to combine it. So that means you don't have to mention the
+33:0833 minutes, 8 secondsID in the country because you are aggregating it. So that's all with that we have solved as well the task. All right. Right. So with this you have learned how to group up your data using
+33:1733 minutes, 17 secondsthe group I. Next we're going to talk about another technique on how to filter your data but this time using the having clause. So let's
+Chapter 9: HAVING
+33:2733 minutes, 27 secondsgo. All right. So what is exactly having? You can use it in order to filter your data but after the
+33:3433 minutes, 34 secondsaggregation. So that means we can use the having only after using the group by. So let's see the syntax of that. So
+33:4233 minutes, 42 secondsagain like the previous example we are finding the total score by country. So we have our select from group by and now you say you know what I would like to
+33:5033 minutes, 50 secondsfilter the end results and in order to do that we use the having after the group I and now like the wear clause you have to specify a condition. So we have
+33:5933 minutes, 59 secondsthe following condition where we want to see in the results only the countries if their total score is higher than 800. So
+34:0734 minutes, 7 secondsthis going to be our condition. So now you might noticing something with the group I we are using the country the column where we are grouping the data by
+34:1434 minutes, 14 secondsits value but with the having we are using the aggregated column the sum of the score. So this is how the syntax
+34:2134 minutes, 21 secondsworks and now let's see how is going to execute it. So as usual SQL start with the from we are getting our data and then the second step going to go and
+34:3034 minutes, 30 secondsaggregate the data by the country. So it's like before SQL going to group the rows with the same value of the country.
+34:3634 minutes, 36 secondsSo we're going to have one row for each country. And this is what going to happen if you use group I. And with that we have now aggregated values right and
+34:4434 minutes, 44 secondsafter the group IQL going to go and execute the having. So having it is like a filter. Now we have a nice condition. The total sale must be higher than 800.
+34:5334 minutes, 53 secondsAnd is going to go and check the new results after the aggregation. So in Germany we have the total sales of 850.
+35:0035 minutesSo it meets the condition and it going to stay in the results. The same thing for USA it is higher as well than 900.
+35:0635 minutes, 6 secondsBut for UK it is not meeting the condition 750. It is not higher than 800 and SQL going to go and filter out this
+35:1435 minutes, 14 secondsrow. So that means after applying the having we will get only two countries because they have values that is fulfilling the condition. And that's it.
+35:2235 minutes, 22 secondsThis is what going to happen if you are using having. It is simply filtering the data. But now you might be confused. You say you know what we have used the wear
+35:2935 minutes, 29 secondsclause to filter the data. So why we have in SQL another clause to filter my data. Can't we just use the where? Well, in SQL there are like different ways on
+35:3835 minutes, 38 secondshow to filter your data based on the scenario. So now let's go and add both of the filters in my query. We are already using the having after the group by and now let's go and add the wear.
+35:4835 minutes, 48 secondsUsually the wear comes between the from and the group by. So directly after the from and here we are saying the score must be higher than 400. So now we are
+35:5635 minutes, 56 secondsfiltering based on the scores twice, right? Once we are saying the score higher than 400 and by having we are saying the sum of score must be higher than 800. So what is the big difference?
+36:0736 minutes, 7 secondsIt is when the filter is happening. If you want to filter the data before the aggregation, you want to filter the original data, then you can go and use
+36:1536 minutes, 15 secondsthe wear clause. But if you want to filter the data after the aggregations, after the group by then you can go and use having. So it's really all about
+36:2436 minutes, 24 secondswhen the filter is happening. So let's see how is still going to execute this.
+36:2736 minutes, 27 secondsSo as usual, first the from going to be executed to get the data. Then after that the second step, the wear going to be executed. This is our first filter.
+36:3636 minutes, 36 secondsSo SQL going to filter the data using where before doing any aggregations and based on our condition the first customer will be filtered out because
+36:4436 minutes, 44 secondsscore is less than 400. And the same thing for the last customer. Now after the applying the wear clouds we will get only three rows only three customers.
+36:5336 minutes, 53 secondsAnd now next SQL going to go and execute the group by. So SQL going to go and group the data by the country. So now we have fewer data to be combined. So the
+37:0137 minutes, 1 secondvalues will not be summarized because we have only one row for each country. Now after the data is aggregated by the group by then SQL going to activate the
+37:1037 minutes, 10 secondssecond filter having. So the next step is still going to execute the having and here going to filter the new results based on the total scores and still
+37:1837 minutes, 18 secondsgoing to check one by one. So USA is meeting the condition UK going to be filtered out because it is not higher than 800 and this time Germany as well
+37:2637 minutes, 26 secondswill be filtered out because this time it is not fulfilling the condition. In the previous example without the wear, we had more scores for Germany. That's
+37:3437 minutes, 34 secondswhy it passed the test. But this time since we filtered a lot of customers using the wear, Germany will not have enough scores pass the second filter. So
+37:4337 minutes, 43 secondswith that in the output we will get only one row and that's because we are filtering a lot of data. So it is very simple where going to be executed before
+37:5037 minutes, 50 secondsthe group by before the aggregations having going to be executed after the group by after the aggregations. So now let's go back to scale in order to
+37:5837 minutes, 58 secondspractice. Okay. So now we have very interesting task. Find the average score for each country considering only customers with a score not equal to
+38:0638 minutes, 6 secondszero. So it sounds like condition and return only those countries with an average score greater than 430. So this
+38:1438 minutes, 14 secondsis again another condition. So I know there is a lot of things that's going on. Let's do it step by step. Usually I start by doing a very simple select
+38:2238 minutes, 22 secondsstatement with the columns and data that I need. So let's start with a simple select. So what do we need over here? We need a score. We need a country again.
+38:3038 minutes, 30 secondsWe need a score country. So all what we need is two columns. Now I'm going to go and select the ID just to see the customer ID. Then let's go and get the country score from our table customers.
+38:4138 minutes, 41 secondsSo let's go and query that. So now as you can see I start with the basics query the data and then build up on top of it the second step. Now what do we have in the task? We have to find the
+38:4938 minutes, 49 secondsaverage score for each country. That means we have to do some aggregations.
+38:5338 minutes, 53 secondsAnd here we have two conditions. The first condition says we need only the customers with a score not equal to zero. And the second one we need only
+39:0139 minutes, 1 secondthe countries with an average score greater than 430. Now you have to decide for each condition whether you're going to use the where or having. Now for the
+39:1039 minutes, 10 secondsfirst one we want to filter based on the scores. So that means we want to filter before the aggregations. It's not saying
+39:1739 minutes, 17 secondsthe average score, it's saying the score itself. So that means we can use for this aware condition. Now about the second one says countries with an
+39:2639 minutes, 26 secondsaverage score greater than 430. That means we want to filter the data after aggregating the score. So that means for this condition we have to use the
+39:3439 minutes, 34 secondshaving. Now what I would like to do is to implement the first condition. It's very simple. We're going to say where after the from the score is not equal to
+39:4439 minutes, 44 secondszero. So let's go and execute it. And with that we don't have any customers where the scores is not equal to zero.
+39:5139 minutes, 51 secondsSo that we have solved this part. But now for the second condition, first we have to do the aggregations. So we're going to start with the average score.
+39:5839 minutes, 58 secondsWe're going to go over here and say average and we're going to call it average score. Now we don't want to see only the average score. We want to see
+40:0640 minutes, 6 secondsthe average score for each country. So that means we have to aggregate by the country and for that we use the group by. Group by comes always after the wear clause. So group by and which column?
+40:1740 minutes, 17 secondsIt's going to be the country. So country. Now there is like an issue here. You cannot execute it like this.
+40:2240 minutes, 22 secondsWe have to go and get rid of the ID. We don't need it at all. So let's go and execute it. So with that we have the average score for each country and we
+40:3140 minutes, 31 secondshave solved the first part. So that means the first and the second part they are completed. Now we're going to talk about the last part. The average score
+40:3940 minutes, 39 secondsmust be higher than 430. And for that we're going to use the having and having comes after the group by. Now we need to specify the condition. it must be the
+40:4840 minutes, 48 secondsaggregated column. So we're going to take the average score from here and put it after the having and it should be greater than 430. So that's it with us.
+40:5740 minutes, 57 secondsWe have the last part as well. Let's go and execute it now. And with that my friends, we have filtered the data after the aggregation. So this is how I decide
+41:0641 minutes, 6 secondsbetween the where and having. It is very simple. All right. So with that you have learned how to filter the aggregated data using the having. And now next
+41:1441 minutes, 14 secondswe're going to go back to the top where we can use there the keyword distinct exactly after the select. So let's go now and learn about the
+Chapter 10: DISTINCT
+41:2541 minutes, 25 secondsdistinct. Okay. So what is exactly distinct? If you use it in SQL, it's going to go and remove duplicates in your data. Duplicates are like repeated
+41:3341 minutes, 33 secondsvalues in your data and it's going to make sure that each value appears only once in the results. So it sounds very simple and as well the syntax is easy.
+41:4241 minutes, 42 secondsSo as usual we start always with a select but directly after the select we use the keyword distinct so there is nothing between them and then the normal
+41:5041 minutes, 50 secondsstuff we specify the columns and then the from in order to get the data from table let's say that I would like to get a list of unique values of the country
+41:5841 minutes, 58 secondsso the first thing that is going to do of course is to get the data from the database using the from and now the second step is the select soc going to
+42:0642 minutes, 6 secondsexecute it and going to select only one column the country all other columns going to be excluded and removed removed from the results and now scale going to
+42:1442 minutes, 14 secondsgo to the third step. It's going to go and apply the distincts on the country values. So it acts like a filter where it's going to make sure each value
+42:2142 minutes, 21 secondshappens only once. So it's going to start with the first value Germany. Now it's going to look to the results. Do we have Germany? Well, we don't have anything yet. So that's why it's going
+42:2942 minutes, 29 secondsto include it in the results. Then the next value is going to be USA. The same thing, we don't have USA in the results.
+42:3542 minutes, 35 secondsSo it's going to go and include it. And this happens as well for the UK. We don't have UK in the final results. So that's why it's going to go as well
+42:4242 minutes, 42 secondsincluded. Now comes Germany again. Now it's going to say wait we have it already. So it will not go and add it again in the output because it must
+42:5042 minutes, 50 secondsappear only once. So we will not have Germany twice. And as well for the last value the USA we have it already in the results. That's why it will not appear
+42:5942 minutes, 59 secondsagain. And with that we have removed the duplicates or the repetition inside our data. So each value is unique. Now let's go back to SQL. Okay. The task is very
+43:0843 minutes, 8 secondssimple. It says return unique list of all countries. So let's go and do that.
+43:1343 minutes, 13 secondsIt's going to be funny. So select and now let's get the column country from our table customers like this. Now you can see we have a list of all countries but the task says we need a unique list.
+43:2343 minutes, 23 secondsSo that means I cannot have here repetitions inside it. And with that we're going to use the very nice distinct. So if you do it like this
+43:3143 minutes, 31 secondslet's go and execute. You will see there will be no duplicates in your results and all the values in the result going to be unique. So with that we have solved the task. It's it's very simple.
+43:4043 minutes, 40 secondsNow there is like one thing about the distinct that I see a lot of people using it a lot in cases that it's not really necessary. So for example let's
+43:4843 minutes, 48 secondsgo and get the ID. Now if you go and execute it you can see here we have a list of all ids and there are no duplicates. But now if I go and remove
+43:5543 minutes, 55 secondsthe distinct and execute it we will get the same results because the ids are usually unique. So it really makes no
+44:0244 minutes, 2 secondssense to go and say distinct because as you can see the database has to go and make sure each value happens only once.
+44:0844 minutes, 8 secondsSo there is like extra work for the SQL and it is usually an expensive operation. So if your data is already unique don't go and apply distinct only
+44:1744 minutes, 17 secondsif you see repetitions and duplicates and you don't want to see that only in this scenario go and apply the distinct.
+44:2344 minutes, 23 secondsDon't go blindly for each query applying distinct just in case there is duplicates. This is usually bad practices. Okay, so that's all for
+44:3044 minutes, 30 secondsdistinct. Okay my friends, so with that you have learned how to remove the duplicates using the distinct. In the next step, we're going to talk about another keyword that you can use
+44:3944 minutes, 39 secondstogether with the select. You can use top in order to limit your data. So now let's go and understand what this
+Chapter 11: TOP
+44:4844 minutes, 48 secondsmeans. Okay. So what is exactly top or in other databases we call it limit. So it is again some kind of filtering in
+44:5544 minutes, 55 secondsSQL. If you use it, it's going to go and restrict the number of rows returned in the results. So you have a control on how many rows you want to see in the
+45:0345 minutes, 3 secondsresults. The syntax is very simple as well. Directly after the selects, you're going to use the keyword top and then you specify the number of rows you want
+45:1145 minutes, 11 secondsto see in the results. So for example, three and then only after that you specify the columns that you want and then from which table. Now let's see how
+45:1945 minutes, 19 secondsgoing to execute it. So as usual the from going to be executed we will get our data and then the second step is going to go and select the columns in
+45:2645 minutes, 26 secondsthis case all the columns going to stay and then after that it's going to execute that job. So how it works? It's very simple. For each row in database,
+45:3445 minutes, 34 secondswe have a row number. It has nothing to do with your data with the ids. For example, here like in the current result, we have row number 1 2 3 4 5.
+45:4345 minutes, 43 secondsThose numbers are not your actual data.
+45:4545 minutes, 45 secondsIt is something technical from the database. So it is not equal to the ids.
+45:4945 minutes, 49 secondsFor example, the ids is actually your content your data. So here we are not filtering based on the data based on the row numbers. So since here we have defined three SQL going to count. Okay.
+46:0046 minutesrow number one 2 three and that's it. So it's going to make a cut and all the rows after number three they will be excluded from the results and you will get only the three rows at the results.
+46:1146 minutes, 11 secondsSo now as you can see this type of filtering is not based on a condition or something. It's just based on the row numbers. So whatever results you have in
+46:1946 minutes, 19 secondsyour data it will go and make a cut at specific row. So let's go to scale and practice that. Okay. So now we have a very simple task. It says retrieve only
+46:2846 minutes, 28 secondsthree customers. So let's go and do that. We're going to go and select star from our table customers and execute it.
+46:3446 minutes, 34 secondsNow as you can see in the output we have five customers. But the task says we want only three. And there is no specifications at all about any
+46:4246 minutes, 42 secondscondition. So I don't have to go and make a work clause where we write a condition based on our data. We just want three customers. So we can do that
+46:5046 minutes, 50 secondsvery simply by just adding top exactly after the select and then specify the number of rows you want to see from the output. So select top three and then the
+46:5946 minutes, 59 secondsstar. Let's go ahead and execute it. And with that we are getting three customers. That's it. It's very simple.
+47:0447 minutes, 4 secondsAll right. Now moving on to another task. It says retrieve the top three customers with the highest scores. Now of course this is like a mix between
+47:1347 minutes, 13 secondsordering the data and filtering the data. Right? So we usually sort the data by the scores from the highest to the lowest. But now it's like we are doing
+47:2047 minutes, 20 secondsboth together. So let's do it again step by step. I will just back to the select star from customers. Now what we can do we can go and sort the data by the score
+47:2947 minutes, 29 secondsfrom the highest to the lowest using the order by so order by score and then descending. So let's go and execute it.
+47:3647 minutes, 36 secondsAnd now you can see the first customer is with the highest score and then the second highest and so on. Now I think you already got it in order to get the
+47:4447 minutes, 44 secondstop three customers with the highest scores. What you have to do is to just go over here and say top three and execute it. And with that you have now a
+47:5347 minutes, 53 secondsreally nice analyzis on your data. It's like a reports where we are finding the top customers with the highest score. So this is really amazing and very easy. So
+48:0248 minutes, 2 secondsas you can see mixing the top with the sorting the data you can make top end analyzes or bottom end analyzers. So let's have this task retrieve the lowest
+48:1048 minutes, 10 secondstwo customers based on the score. So now we want to get the lowest scores in our table. And in order to do that is very simple. What we're going to do we're
+48:1848 minutes, 18 secondsgoing to flip that. So we're going to sort our data based on the scores ascending from the lowest to the highest. And since we want only the lowest two customers, we're going to
+48:2648 minutes, 26 secondsreplace the three with a two and execute it. And with that, we're going to get at the lowest two customers. It is Peter and Maria. They have the lowest scores.
+48:3348 minutes, 33 secondsAgain, it's very easy. Okay, this is fun. Let's go to the next one. Get the two most recent orders. Well, this time we are speaking about another table.
+48:4148 minutes, 41 secondsLet's go and select everything from the table orders like this. So now, as you can see, we have here four orders and we
+48:4848 minutes, 48 secondswant the two most recent orders. So most recent means we have to deal with the order dates and we can build that by
+48:5648 minutes, 56 secondssorting the data by the order dates. So order by order dates and since we are saying the most recent orders so from
+49:0449 minutes, 4 secondsthe highest date to the lowest that means descending right let's go and execute it and as you can see based on our data and now we can look to our
+49:1149 minutes, 11 secondsresult this is the last order in our business based on the order date and this one is one of the earliest orders.
+49:1749 minutes, 17 secondsSo with that we have sorted the data and since we want the two most recent orders we go over here and say we go exactly after the select and say top two and
+49:2649 minutes, 26 secondsexecute and with that we have now the last two orders in our business. So as you can see combining the top with the order by you can do amazing analyszis.
+49:3649 minutes, 36 secondsAll right so this is how you limit your data using top and with that you have learned the basics everything that you can learn and with that you have learned all the clauses the sections that you
+49:4549 minutes, 45 secondscan use in any query in SQL. Now next what we're going to do we're going to put everything together in one query in order to learn how SQL going to go and
+49:5349 minutes, 53 secondsdeal with all those clauses and how SQL going to go and executed. So let's go and do
+Chapter 12: Execution Order vs Coding Order
+50:0150 minutes, 1 secondthat. Okay. So now I'm going to show you the coding order of a query compared to the execution order that happens in the
+50:0950 minutes, 9 secondsdatabase. So the coding order of a query starts always with a select and then exactly after that you can put a distinct and then after the distinct you
+50:1650 minutes, 16 secondscan put a top. So this is the order of all those keywords and then you can go and select like few columns and after you specify the columns separated with a
+50:2450 minutes, 24 secondscomma you tell SQL from which table your data come from using the from clause.
+50:2950 minutes, 29 secondsNow after that if you want to filter the data before the aggregation you can use the where clause and this always comes directly after the from. And if you want
+50:3750 minutes, 37 secondsto group the data then you have to do it after the work clause using the group by and after the group by comes the having if you want to filter the data. And the
+50:4650 minutes, 46 secondslast thing that you can specify in query it is always the order by. So this is the order of all those components of the query. And if you don't follow this
+50:5450 minutes, 54 secondsorder you will get an error from the database. Now if you look to this query there are a lot of things that's going to filter your data. So let's check them
+51:0251 minutes, 2 secondsone by one. The first thing that you can do is to filter the columns. If you don't want to see all the columns, you want to see only specific columns, you use the select and of course you must
+51:1051 minutes, 10 secondsuse it. So the columns that you specify will be shown in the results. So it's like filtering the columns. Now there is another type of filter where you filter
+51:1851 minutes, 18 secondsout the duplicates if you want to see unique results and that's using the distinct. So this is another type of filter. Moving on, we can filter the
+51:2651 minutes, 26 secondsresult based on the row numbers. So we can limit the result using the top. But this type of filter doesn't need any conditions. It's purely based on the row
+51:3551 minutes, 35 secondsnumber in the results. Now moving on, if you want to filter your data based on conditions based on your data, you can filter the rows before the aggregation
+51:4451 minutes, 44 secondsusing the wear clause. And the last type of filtering, you can filter your rows after the aggregation using the having.
+51:5051 minutes, 50 secondsSo as you can see, we have like five different types and how to filter the results in SQL. So now let's see the execution order. As we learned the first
+51:5951 minutes, 59 secondsthing that's going to happen is that SQL going to execute the from clause. So SQL going to go and find your data in the database where all the next steps going
+52:0852 minutes, 8 secondsto be pasted on this data. Now the next step that is going to do is that it's going to go and filter the data using the wear clause. This has to be happen
+52:1652 minutes, 16 secondsbefore anything else. So before any aggregations and so on we have to make scope of the data. So once SQL apply it maybe some of the rows going to be
+52:2352 minutes, 23 secondsremoved and once the data is filtered the third step SQL going to execute the group I so going to take the results and
+52:3152 minutes, 31 secondsstart combining the similar values in one row and start aggregating the data based on the aggregate function that you have specified. So now after the group
+52:3952 minutes, 39 secondsby after aggregating the data what SQL going to do now it's going to go and apply the second type of filter the having. So based on the condition the
+52:4652 minutes, 46 secondsSQL going to go and start removing few aggregated data away and keep the rest. Now moving on to the step number five.
+52:5352 minutes, 53 secondsFinally it's going to go and execute the select distincts. So SQL going to go and start selecting the columns that we need to see in the results and remove the
+53:0153 minutes, 1 secondother stuff. And once the columns are selected SQL going to go and execute the order by. So SQL going to start sorting the data based on the column that you
+53:1053 minutes, 10 secondshave specified and the mechanism as well. So the data will be sorted differently. And my friends the last step that going to happen in your query
+53:1853 minutes, 18 secondswill be always the top statements. So based on the final final results SQL going to go and execute the top. So here we are saying top two that means we want
+53:2753 minutes, 27 secondsto keep only the first two rows without any conditions. So SQL going to count okay row number one two and after that it's going to make cuts and remove
+53:3553 minutes, 35 secondsanything after that. So this is the last filter that's going to happen and as well the last step. So now if you sit back and look at this the coding order
+53:4353 minutes, 43 secondsis completely different than the execution order in the coding we have first to specify the select actually the select going to be executed just almost
+53:5153 minutes, 51 secondsat the end. So at the step number five and once you understand how SQL execute your query you can understand how to build correct queries. Okay my friends
+53:5953 minutes, 59 secondsso with that we have learned the basics about SQL query the basic components of the select statements and with that you can talk to our database in order to get
+54:0854 minutes, 8 secondsdata. Now, in the next chapter, we're going to learn how to define the structure of our database. So, we're going to learn the data definition language, DDL. If you like this video
+54:1654 minutes, 16 secondsand you want me to create more content like this, I'm going to really appreciate it if you support the channel by subscribing, liking, sharing,
+54:2354 minutes, 23 secondscommenting, all those stuff going to help the channel with the YouTube algorithm and as well my content going to reach the others. So, thank you so
+54:3254 minutes, 32 secondsmuch for watching and I will see you in the next tutorial. Bye. Heat. Heat.
+54:4354 minutes, 43 seconds[Music]
+
+Sync to video time

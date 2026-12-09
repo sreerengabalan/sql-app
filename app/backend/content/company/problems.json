@@ -1,0 +1,7210 @@
+[
+ {
+  "n": 176,
+  "difficulty": "Medium",
+  "title": "Second Highest Salary",
+  "url": "https://leetcode.com/problems/second-highest-salary",
+  "companies": [
+   "Deloitte",
+   "Adobe",
+   "Amazon",
+   "Bloomberg",
+   "Oracle",
+   "Google",
+   "Microsoft",
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Employee",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "salary",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table.",
+     "Each row of this table contains information about the salary of an employee."
+    ]
+   }
+  ],
+  "input": {
+   "Employee": {
+    "columns": [
+     "id",
+     "salary"
+    ],
+    "rows": [
+     [
+      "1",
+      "100"
+     ],
+     [
+      "2",
+      "200"
+     ],
+     [
+      "3",
+      "300"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "SecondHighestSalary"
+   ],
+   "rows": [
+    [
+     "200"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT (\n    SELECT DISTINCT salary\n    FROM Employee\n    ORDER BY salary DESC\n    LIMIT 1, 1\n) AS SecondHighestSalary;"
+ },
+ {
+  "n": 550,
+  "difficulty": "Medium",
+  "title": "Game Play Analysis IV",
+  "url": "https://leetcode.com/problems/game-play-analysis-iv",
+  "companies": [
+   "Walmart Labs",
+   "Microsoft",
+   "Google",
+   "Amazon",
+   "Meta",
+   "Bloomberg"
+  ],
+  "schemas": [
+   {
+    "name": "Activity",
+    "columns": [
+     {
+      "name": "player_id",
+      "type": "int"
+     },
+     {
+      "name": "device_id",
+      "type": "int"
+     },
+     {
+      "name": "event_date",
+      "type": "date"
+     },
+     {
+      "name": "games_played",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(player_id, event_date) is the primary key (combination of columns with unique values) of this table.",
+     "This table shows the activity of players of some games.",
+     "Each row is a record of a player who logged in and played a number of games (possibly 0) before logging out on someday using some device."
+    ]
+   }
+  ],
+  "input": {
+   "Activity": {
+    "columns": [
+     "player_id",
+     "device_id",
+     "event_date",
+     "games_played"
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "2016-03-01",
+      "5"
+     ],
+     [
+      "1",
+      "2",
+      "2016-03-02",
+      "6"
+     ],
+     [
+      "2",
+      "3",
+      "2017-06-25",
+      "1"
+     ],
+     [
+      "3",
+      "1",
+      "2016-03-02",
+      "0"
+     ],
+     [
+      "3",
+      "4",
+      "2018-07-03",
+      "5"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "fraction"
+   ],
+   "rows": [
+    [
+     "0.33"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT ROUND(AVG(b.event_date IS NOT NULL), 2) AS fraction\nFROM (\n    SELECT player_id, MIN(event_date) AS event_date\n    FROM Activity\n    GROUP BY 1\n) AS a\nLEFT JOIN Activity AS b ON a.player_id = b.player_id AND DATEDIFF(a.event_date, b.event_date) = -1;"
+ },
+ {
+  "n": 570,
+  "difficulty": "Medium",
+  "title": "Managers with at Least 5 Direct Reports",
+  "url": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports",
+  "companies": [
+   "Deloitte",
+   "Bloomberg",
+   "Amazon",
+   "Microsoft",
+   "Google",
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Employee",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "name",
+      "type": "varchar"
+     },
+     {
+      "name": "department",
+      "type": "varchar"
+     },
+     {
+      "name": "managerId",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table.",
+     "Each row of this table indicates the name of an employee, their department, and the id of their manager.",
+     "If managerId is null, then the employee does not have a manager.",
+     "No employee will be the manager of themself."
+    ]
+   }
+  ],
+  "input": {
+   "Employee": {
+    "columns": [
+     "id",
+     "name",
+     "department",
+     "managerId"
+    ],
+    "rows": [
+     [
+      "101",
+      "John",
+      "A",
+      "null"
+     ],
+     [
+      "102",
+      "Dan",
+      "A",
+      "101"
+     ],
+     [
+      "103",
+      "James",
+      "A",
+      "101"
+     ],
+     [
+      "104",
+      "Amy",
+      "A",
+      "101"
+     ],
+     [
+      "105",
+      "Anne",
+      "A",
+      "101"
+     ],
+     [
+      "106",
+      "Ron",
+      "B",
+      "101"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "John"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT name\nFROM Employee\nJOIN (\n    SELECT managerId AS id, COUNT(1) AS cnt\n    FROM Employee\n    GROUP BY 1\n    HAVING cnt >= 5\n) AS t\n    USING (id);"
+ },
+ {
+  "n": 626,
+  "difficulty": "Medium",
+  "title": "Exchange Seats",
+  "url": "https://leetcode.com/problems/exchange-seats",
+  "companies": [
+   "Zomato",
+   "Bloomberg",
+   "Microsoft",
+   "Amazon",
+   "Google",
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Seat",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "student",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "id is the primary key (unique value) column for this table.",
+     "Each row of this table indicates the name and the ID of a student.",
+     "The ID sequence always starts from 1 and increments continuously."
+    ]
+   }
+  ],
+  "input": {
+   "Seat": {
+    "columns": [
+     "id",
+     "student"
+    ],
+    "rows": [
+     [
+      "1",
+      "Abbot"
+     ],
+     [
+      "2",
+      "Doris"
+     ],
+     [
+      "3",
+      "Emerson"
+     ],
+     [
+      "4",
+      "Green"
+     ],
+     [
+      "5",
+      "Jeames"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "id",
+    "student"
+   ],
+   "rows": [
+    [
+     "1",
+     "Doris"
+    ],
+    [
+     "2",
+     "Abbot"
+    ],
+    [
+     "3",
+     "Green"
+    ],
+    [
+     "4",
+     "Emerson"
+    ],
+    [
+     "5",
+     "Jeames"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT s1.id, COALESCE(s2.student, s1.student) AS student\nFROM Seat AS s1\nLEFT JOIN Seat AS s2 ON (s1.id + 1) ^ 1 - 1 = s2.id\nORDER BY 1;"
+ },
+ {
+  "n": 1164,
+  "difficulty": "Medium",
+  "title": "Product Price at a Given Date",
+  "url": "https://leetcode.com/problems/product-price-at-a-given-date",
+  "companies": [
+   "Walmart Labs",
+   "Bloomberg",
+   "Amazon",
+   "Google",
+   "Meta",
+   "Microsoft"
+  ],
+  "schemas": [
+   {
+    "name": "Products",
+    "columns": [
+     {
+      "name": "product_id",
+      "type": "int"
+     },
+     {
+      "name": "new_price",
+      "type": "int"
+     },
+     {
+      "name": "change_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "(product_id, change_date) is the primary key (combination of columns with unique values) of this table.",
+     "Each row of this table indicates that the price of some product was changed to a new price at some date."
+    ]
+   }
+  ],
+  "input": {
+   "Products": {
+    "columns": [
+     "product_id",
+     "new_price",
+     "change_date"
+    ],
+    "rows": [
+     [
+      "1",
+      "20",
+      "2019-08-14"
+     ],
+     [
+      "2",
+      "50",
+      "2019-08-14"
+     ],
+     [
+      "1",
+      "30",
+      "2019-08-15"
+     ],
+     [
+      "1",
+      "35",
+      "2019-08-16"
+     ],
+     [
+      "2",
+      "65",
+      "2019-08-17"
+     ],
+     [
+      "3",
+      "20",
+      "2019-08-18"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "product_id",
+    "price"
+   ],
+   "rows": [
+    [
+     "2",
+     "50"
+    ],
+    [
+     "1",
+     "35"
+    ],
+    [
+     "3",
+     "10"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    T AS (SELECT DISTINCT product_id FROM Products),\n    P AS (\n        SELECT product_id, new_price AS price\n        FROM Products\n        WHERE\n            (product_id, change_date) IN (\n                SELECT product_id, MAX(change_date) AS change_date\n                FROM Products\n                WHERE change_date <= '2019-08-16'\n                GROUP BY 1\n            )\n    )\nSELECT product_id, IFNULL(price, 10) AS price\nFROM T\nLEFT JOIN P USING (product_id);"
+ },
+ {
+  "n": 1174,
+  "difficulty": "Medium",
+  "title": "Immediate Food Delivery II",
+  "url": "https://leetcode.com/problems/immediate-food-delivery-ii",
+  "companies": [
+   "DoorDash",
+   "Bloomberg",
+   "Amazon",
+   "Meta",
+   "Google",
+   "Microsoft"
+  ],
+  "schemas": [
+   {
+    "name": "Delivery",
+    "columns": [
+     {
+      "name": "delivery_id",
+      "type": "int"
+     },
+     {
+      "name": "customer_id",
+      "type": "int"
+     },
+     {
+      "name": "order_date",
+      "type": "date"
+     },
+     {
+      "name": "customer_pref_delivery_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "delivery_id is the column of unique values of this table.",
+     "The table holds information about food delivery to customers that make orders at some date and specify a preferred delivery date (on the same order date or after it)."
+    ]
+   }
+  ],
+  "input": {
+   "Delivery": {
+    "columns": [
+     "delivery_id",
+     "customer_id",
+     "order_date",
+     "customer_pref_delivery_date"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "2019-08-01",
+      "2019-08-02"
+     ],
+     [
+      "2",
+      "2",
+      "2019-08-02",
+      "2019-08-02"
+     ],
+     [
+      "3",
+      "1",
+      "2019-08-11",
+      "2019-08-12"
+     ],
+     [
+      "4",
+      "3",
+      "2019-08-24",
+      "2019-08-24"
+     ],
+     [
+      "5",
+      "3",
+      "2019-08-21",
+      "2019-08-22"
+     ],
+     [
+      "6",
+      "2",
+      "2019-08-11",
+      "2019-08-13"
+     ],
+     [
+      "7",
+      "4",
+      "2019-08-09",
+      "2019-08-09"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "immediate_percentage"
+   ],
+   "rows": [
+    [
+     "50.00"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT ROUND(AVG(order_date = customer_pref_delivery_date) * 100, 2) AS immediate_percentage\nFROM Delivery\nWHERE\n    (customer_id, order_date) IN (\n        SELECT customer_id, MIN(order_date)\n        FROM Delivery\n        GROUP BY 1\n    );"
+ },
+ {
+  "n": 1204,
+  "difficulty": "Medium",
+  "title": "Last Person to Fit in the Bus",
+  "url": "https://leetcode.com/problems/last-person-to-fit-in-the-bus",
+  "companies": [
+   "Wayfair",
+   "Bloomberg",
+   "Microsoft",
+   "Meta",
+   "Google",
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Queue",
+    "columns": [
+     {
+      "name": "person_id",
+      "type": "int"
+     },
+     {
+      "name": "person_name",
+      "type": "varchar"
+     },
+     {
+      "name": "weight",
+      "type": "int"
+     },
+     {
+      "name": "turn",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "person_id column contains unique values.",
+     "This table has the information about all people waiting for a bus.",
+     "The person_id and turn columns will contain all numbers from 1 to n, where n is the number of rows in the table.",
+     "turn determines the order of which the people will board the bus, where turn=1 denotes the first person to board and turn=n denotes the last person to board.",
+     "weight is the weight of the person in kilograms."
+    ]
+   }
+  ],
+  "input": {
+   "Queue": {
+    "columns": [
+     "person_id",
+     "person_name",
+     "weight",
+     "turn"
+    ],
+    "rows": [
+     [
+      "5",
+      "Alice",
+      "250",
+      "1"
+     ],
+     [
+      "4",
+      "Bob",
+      "175",
+      "5"
+     ],
+     [
+      "3",
+      "Alex",
+      "350",
+      "2"
+     ],
+     [
+      "6",
+      "John Cena",
+      "400",
+      "3"
+     ],
+     [
+      "1",
+      "Winston",
+      "500",
+      "6"
+     ],
+     [
+      "2",
+      "Marie",
+      "200",
+      "4"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "person_name"
+   ],
+   "rows": [
+    [
+     "John Cena"
+    ]
+   ]
+  },
+  "solution": "SELECT person_name\nFROM (\n  SELECT person_name, turn, SUM(weight) OVER (ORDER BY turn) AS total_weight\n  FROM Queue\n) AS q\nWHERE total_weight <= 1000\nORDER BY turn DESC\nLIMIT 1;",
+  "solution_note": "rewritten to follow MySQL ONLY_FULL_GROUP_BY"
+ },
+ {
+  "n": 178,
+  "difficulty": "Medium",
+  "title": "Rank Scores",
+  "url": "https://leetcode.com/problems/rank-scores",
+  "companies": [
+   "Amazon",
+   "Bloomberg",
+   "Microsoft",
+   "Google",
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Scores",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "score",
+      "type": "decimal"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table.",
+     "Each row of this table contains the score of a game. Score is a floating point value with two decimal places."
+    ]
+   }
+  ],
+  "input": {
+   "Scores": {
+    "columns": [
+     "id",
+     "score"
+    ],
+    "rows": [
+     [
+      "1",
+      "3.50"
+     ],
+     [
+      "2",
+      "3.65"
+     ],
+     [
+      "3",
+      "4.00"
+     ],
+     [
+      "4",
+      "3.85"
+     ],
+     [
+      "5",
+      "4.00"
+     ],
+     [
+      "6",
+      "3.65"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "score",
+    "rank"
+   ],
+   "rows": [
+    [
+     "4.00",
+     "1"
+    ],
+    [
+     "4.00",
+     "1"
+    ],
+    [
+     "3.85",
+     "2"
+    ],
+    [
+     "3.65",
+     "3"
+    ],
+    [
+     "3.65",
+     "3"
+    ],
+    [
+     "3.50",
+     "4"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    score,\n    DENSE_RANK() OVER (ORDER BY score DESC) AS 'rank'\nFROM Scores;"
+ },
+ {
+  "n": 180,
+  "difficulty": "Medium",
+  "title": "Consecutive Numbers",
+  "url": "https://leetcode.com/problems/consecutive-numbers",
+  "companies": [
+   "Microsoft",
+   "Bloomberg",
+   "Amazon",
+   "Google",
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Logs",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "num",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "In SQL, id is the primary key for this table.",
+     "id is an autoincrement column starting from 1."
+    ]
+   }
+  ],
+  "input": {
+   "Logs": {
+    "columns": [
+     "id",
+     "num"
+    ],
+    "rows": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "1"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "2"
+     ],
+     [
+      "5",
+      "1"
+     ],
+     [
+      "6",
+      "2"
+     ],
+     [
+      "7",
+      "2"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "ConsecutiveNums"
+   ],
+   "rows": [
+    [
+     "1"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT DISTINCT l2.num AS ConsecutiveNums\nFROM Logs AS l1\nJOIN Logs AS l2 ON l1.id = l2.id - 1 AND l1.num = l2.num\nJOIN Logs AS l3 ON l2.id = l3.id - 1 AND l2.num = l3.num;"
+ },
+ {
+  "n": 184,
+  "difficulty": "Medium",
+  "title": "Department Highest Salary",
+  "url": "https://leetcode.com/problems/department-highest-salary",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Meta",
+   "Microsoft",
+   "Bloomberg"
+  ],
+  "schemas": [
+   {
+    "name": "Employee",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "name",
+      "type": "varchar"
+     },
+     {
+      "name": "salary",
+      "type": "int"
+     },
+     {
+      "name": "departmentId",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table.",
+     "departmentId is a foreign key (reference columns) of the ID from the <code>Department </code>table.",
+     "Each row of this table indicates the ID, name, and salary of an employee. It also contains the ID of their department."
+    ]
+   },
+   {
+    "name": "Department",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "name",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table. It is guaranteed that department name is not <code>NULL.</code>",
+     "Each row of this table indicates the ID of a department and its name."
+    ]
+   }
+  ],
+  "input": {
+   "Employee": {
+    "columns": [
+     "id",
+     "name",
+     "salary",
+     "departmentId"
+    ],
+    "rows": [
+     [
+      "1",
+      "Joe",
+      "70000",
+      "1"
+     ],
+     [
+      "2",
+      "Jim",
+      "90000",
+      "1"
+     ],
+     [
+      "3",
+      "Henry",
+      "80000",
+      "2"
+     ],
+     [
+      "4",
+      "Sam",
+      "60000",
+      "2"
+     ],
+     [
+      "5",
+      "Max",
+      "90000",
+      "1"
+     ]
+    ]
+   },
+   "Department": {
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "IT"
+     ],
+     [
+      "2",
+      "Sales"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "Department",
+    "Employee",
+    "Salary"
+   ],
+   "rows": [
+    [
+     "IT",
+     "Jim",
+     "90000"
+    ],
+    [
+     "Sales",
+     "Henry",
+     "80000"
+    ],
+    [
+     "IT",
+     "Max",
+     "90000"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT d.name AS department, e.name AS employee, salary\nFROM Employee AS e\nJOIN Department AS d ON e.departmentId = d.id\nWHERE\n    (d.id, salary) IN (\n        SELECT departmentId, MAX(salary)\n        FROM Employee\n        GROUP BY 1\n    );"
+ },
+ {
+  "n": 585,
+  "difficulty": "Medium",
+  "title": "Investments in 2016",
+  "url": "https://leetcode.com/problems/investments-in-2016",
+  "companies": [
+   "Bloomberg",
+   "Meta",
+   "Microsoft",
+   "Google",
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Insurance",
+    "columns": [
+     {
+      "name": "pid",
+      "type": "int"
+     },
+     {
+      "name": "tiv_2015",
+      "type": "float"
+     },
+     {
+      "name": "tiv_2016",
+      "type": "float"
+     },
+     {
+      "name": "lat",
+      "type": "float"
+     },
+     {
+      "name": "lon",
+      "type": "float"
+     }
+    ],
+    "notes": [
+     "pid is the primary key (column with unique values) for this table.",
+     "Each row of this table contains information about one policy where:",
+     "pid is the policyholder's policy ID.",
+     "tiv_2015 is the total investment value in 2015 and tiv_2016 is the total investment value in 2016.",
+     "lat is the latitude of the policy holder's city. It's guaranteed that lat is not NULL.",
+     "lon is the longitude of the policy holder's city. It's guaranteed that lon is not NULL."
+    ]
+   }
+  ],
+  "input": {
+   "Insurance": {
+    "columns": [
+     "pid",
+     "tiv_2015",
+     "tiv_2016",
+     "lat",
+     "lon"
+    ],
+    "rows": [
+     [
+      "1",
+      "10",
+      "5",
+      "10",
+      "10"
+     ],
+     [
+      "2",
+      "20",
+      "20",
+      "20",
+      "20"
+     ],
+     [
+      "3",
+      "10",
+      "30",
+      "20",
+      "20"
+     ],
+     [
+      "4",
+      "10",
+      "40",
+      "40",
+      "40"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "tiv_2016"
+   ],
+   "rows": [
+    [
+     "45.00"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    T AS (\n        SELECT\n            tiv_2016,\n            COUNT(1) OVER (PARTITION BY tiv_2015) AS cnt1,\n            COUNT(1) OVER (PARTITION BY lat, lon) AS cnt2\n        FROM Insurance\n    )\nSELECT ROUND(SUM(tiv_2016), 2) AS tiv_2016\nFROM T\nWHERE cnt1 > 1 AND cnt2 = 1;"
+ },
+ {
+  "n": 1070,
+  "difficulty": "Medium",
+  "title": "Product Sales Analysis III",
+  "url": "https://leetcode.com/problems/product-sales-analysis-iii",
+  "companies": [
+   "Amazon",
+   "Bloomberg",
+   "Meta",
+   "Google",
+   "Microsoft"
+  ],
+  "schemas": [
+   {
+    "name": "Sales",
+    "columns": [
+     {
+      "name": "sale_id",
+      "type": "int"
+     },
+     {
+      "name": "product_id",
+      "type": "int"
+     },
+     {
+      "name": "year",
+      "type": "int"
+     },
+     {
+      "name": "quantity",
+      "type": "int"
+     },
+     {
+      "name": "price",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(sale_id, year) is the primary key (combination of columns with unique values) of this table.",
+     "Each row records a sale of a product in a given year.",
+     "A product may have multiple sales entries in the same year.",
+     "Note that the per-unit price."
+    ]
+   }
+  ],
+  "input": {
+   "Sales": {
+    "columns": [
+     "sale_id",
+     "product_id",
+     "year",
+     "quantity",
+     "price"
+    ],
+    "rows": [
+     [
+      "1",
+      "100",
+      "2008",
+      "10",
+      "5000"
+     ],
+     [
+      "2",
+      "100",
+      "2009",
+      "12",
+      "5000"
+     ],
+     [
+      "7",
+      "200",
+      "2011",
+      "15",
+      "9000"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "product_id",
+    "first_year",
+    "quantity",
+    "price"
+   ],
+   "rows": [
+    [
+     "100",
+     "2008",
+     "10",
+     "5000"
+    ],
+    [
+     "200",
+     "2011",
+     "15",
+     "9000"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    product_id,\n    year AS first_year,\n    quantity,\n    price\nFROM Sales\nWHERE\n    (product_id, year) IN (\n        SELECT\n            product_id,\n            MIN(year) AS year\n        FROM Sales\n        GROUP BY product_id\n    );"
+ },
+ {
+  "n": 1193,
+  "difficulty": "Medium",
+  "title": "Monthly Transactions I",
+  "url": "https://leetcode.com/problems/monthly-transactions-i",
+  "companies": [
+   "Bloomberg",
+   "Amazon",
+   "Microsoft",
+   "Google",
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Transactions",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "country",
+      "type": "varchar"
+     },
+     {
+      "name": "state",
+      "type": "enum"
+     },
+     {
+      "name": "amount",
+      "type": "int"
+     },
+     {
+      "name": "trans_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "id is the primary key of this table.",
+     "The table has information about incoming transactions.",
+     "The state column is an enum of type [\"approved\", \"declined\"]."
+    ]
+   }
+  ],
+  "input": {
+   "Transactions": {
+    "columns": [
+     "id",
+     "country",
+     "state",
+     "amount",
+     "trans_date"
+    ],
+    "rows": [
+     [
+      "121",
+      "US",
+      "approved",
+      "1000",
+      "2018-12-18"
+     ],
+     [
+      "122",
+      "US",
+      "declined",
+      "2000",
+      "2018-12-19"
+     ],
+     [
+      "123",
+      "US",
+      "approved",
+      "2000",
+      "2019-01-01"
+     ],
+     [
+      "124",
+      "DE",
+      "approved",
+      "2000",
+      "2019-01-07"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "month",
+    "country",
+    "trans_count",
+    "approved_count",
+    "trans_total_amount",
+    "approved_total_amount"
+   ],
+   "rows": [
+    [
+     "2018-12",
+     "US",
+     "2",
+     "1",
+     "3000",
+     "1000"
+    ],
+    [
+     "2019-01",
+     "US",
+     "1",
+     "1",
+     "2000",
+     "2000"
+    ],
+    [
+     "2019-01",
+     "DE",
+     "1",
+     "1",
+     "2000",
+     "2000"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    DATE_FORMAT(trans_date, '%Y-%m') AS month,\n    country,\n    COUNT(1) AS trans_count,\n    SUM(state = 'approved') AS approved_count,\n    SUM(amount) AS trans_total_amount,\n    SUM(IF(state = 'approved', amount, 0)) AS approved_total_amount\nFROM Transactions\nGROUP BY 1, 2;"
+ },
+ {
+  "n": 1321,
+  "difficulty": "Medium",
+  "title": "Restaurant Growth",
+  "url": "https://leetcode.com/problems/restaurant-growth",
+  "companies": [
+   "Bloomberg",
+   "Amazon",
+   "Meta",
+   "Google",
+   "Microsoft"
+  ],
+  "schemas": [
+   {
+    "name": "Customer",
+    "columns": [
+     {
+      "name": "customer_id",
+      "type": "int"
+     },
+     {
+      "name": "name",
+      "type": "varchar"
+     },
+     {
+      "name": "visited_on",
+      "type": "date"
+     },
+     {
+      "name": "amount",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "In SQL,(customer_id, visited_on) is the primary key for this table.",
+     "This table contains data about customer transactions in a restaurant.",
+     "visited_on is the date on which the customer with ID (customer_id) has visited the restaurant.",
+     "amount is the total paid by a customer."
+    ]
+   }
+  ],
+  "input": {
+   "Customer": {
+    "columns": [
+     "customer_id",
+     "name",
+     "visited_on",
+     "amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Jhon",
+      "2019-01-01",
+      "100"
+     ],
+     [
+      "2",
+      "Daniel",
+      "2019-01-02",
+      "110"
+     ],
+     [
+      "3",
+      "Jade",
+      "2019-01-03",
+      "120"
+     ],
+     [
+      "4",
+      "Khaled",
+      "2019-01-04",
+      "130"
+     ],
+     [
+      "5",
+      "Winston",
+      "2019-01-05",
+      "110"
+     ],
+     [
+      "6",
+      "Elvis",
+      "2019-01-06",
+      "140"
+     ],
+     [
+      "7",
+      "Anna",
+      "2019-01-07",
+      "150"
+     ],
+     [
+      "8",
+      "Maria",
+      "2019-01-08",
+      "80"
+     ],
+     [
+      "9",
+      "Jaze",
+      "2019-01-09",
+      "110"
+     ],
+     [
+      "1",
+      "Jhon",
+      "2019-01-10",
+      "130"
+     ],
+     [
+      "3",
+      "Jade",
+      "2019-01-10",
+      "150"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "visited_on",
+    "amount",
+    "average_amount"
+   ],
+   "rows": [
+    [
+     "2019-01-07",
+     "860",
+     "122.86"
+    ],
+    [
+     "2019-01-08",
+     "840",
+     "120"
+    ],
+    [
+     "2019-01-09",
+     "840",
+     "120"
+    ],
+    [
+     "2019-01-10",
+     "1000",
+     "142.86"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    t AS (\n        SELECT\n            visited_on,\n            SUM(amount) OVER (\n                ORDER BY visited_on\n                ROWS 6 PRECEDING\n            ) AS amount,\n            RANK() OVER (ORDER BY visited_on) AS rk\n        FROM (\n            SELECT visited_on, SUM(amount) AS amount\n            FROM Customer\n            GROUP BY visited_on\n        ) AS tt\n    )\nSELECT visited_on, amount, ROUND(amount / 7, 2) AS average_amount\nFROM t\nWHERE rk > 6\nORDER BY visited_on;"
+ },
+ {
+  "n": 1341,
+  "difficulty": "Medium",
+  "title": "Movie Rating",
+  "url": "https://leetcode.com/problems/movie-rating",
+  "companies": [
+   "Amazon",
+   "Bloomberg",
+   "Meta",
+   "Microsoft",
+   "Google"
+  ],
+  "schemas": [
+   {
+    "name": "Movies",
+    "columns": [
+     {
+      "name": "movie_id",
+      "type": "int"
+     },
+     {
+      "name": "title",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "movie_id is the primary key (column with unique values) for this table.",
+     "title is the name of the movie.",
+     "Each movie has a unique title."
+    ]
+   },
+   {
+    "name": "Users",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "name",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "user_id is the primary key (column with unique values) for this table.",
+     "The column 'name' has unique values."
+    ]
+   },
+   {
+    "name": "MovieRating",
+    "columns": [
+     {
+      "name": "movie_id",
+      "type": "int"
+     },
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "rating",
+      "type": "int"
+     },
+     {
+      "name": "created_at",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "(movie_id, user_id) is the primary key (column with unique values) for this table.",
+     "This table contains the rating of a movie by a user in their review.",
+     "created_at is the user's review date."
+    ]
+   }
+  ],
+  "input": {
+   "Movies": {
+    "columns": [
+     "movie_id",
+     "title"
+    ],
+    "rows": [
+     [
+      "1",
+      "Avengers"
+     ],
+     [
+      "2",
+      "Frozen 2"
+     ],
+     [
+      "3",
+      "Joker"
+     ]
+    ]
+   },
+   "Users": {
+    "columns": [
+     "user_id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Daniel"
+     ],
+     [
+      "2",
+      "Monica"
+     ],
+     [
+      "3",
+      "Maria"
+     ],
+     [
+      "4",
+      "James"
+     ]
+    ]
+   },
+   "MovieRating": {
+    "columns": [
+     "movie_id",
+     "user_id",
+     "rating",
+     "created_at"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "3",
+      "2020-01-12"
+     ],
+     [
+      "1",
+      "2",
+      "4",
+      "2020-02-11"
+     ],
+     [
+      "1",
+      "3",
+      "2",
+      "2020-02-12"
+     ],
+     [
+      "1",
+      "4",
+      "1",
+      "2020-01-01"
+     ],
+     [
+      "2",
+      "1",
+      "5",
+      "2020-02-17"
+     ],
+     [
+      "2",
+      "2",
+      "2",
+      "2020-02-01"
+     ],
+     [
+      "2",
+      "3",
+      "2",
+      "2020-03-01"
+     ],
+     [
+      "3",
+      "1",
+      "3",
+      "2020-02-22"
+     ],
+     [
+      "3",
+      "2",
+      "4",
+      "2020-02-25"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "results"
+   ],
+   "rows": [
+    [
+     "Daniel"
+    ],
+    [
+     "Frozen 2"
+    ]
+   ]
+  },
+  "solution": "(\n  SELECT u.name AS results\n  FROM Users u\n  JOIN MovieRating r ON r.user_id = u.user_id\n  GROUP BY u.user_id, u.name\n  ORDER BY COUNT(*) DESC, u.name\n  LIMIT 1\n)\nUNION ALL\n(\n  SELECT m.title\n  FROM MovieRating r\n  JOIN Movies m ON m.movie_id = r.movie_id\n  WHERE r.created_at >= '2020-02-01' AND r.created_at < '2020-03-01'\n  GROUP BY m.movie_id, m.title\n  ORDER BY AVG(r.rating) DESC, m.title\n  LIMIT 1\n);",
+  "solution_note": "rewritten to follow MySQL ONLY_FULL_GROUP_BY"
+ },
+ {
+  "n": 1934,
+  "difficulty": "Medium",
+  "title": "Confirmation Rate",
+  "url": "https://leetcode.com/problems/confirmation-rate",
+  "companies": [
+   "Amazon",
+   "Bloomberg",
+   "Microsoft",
+   "Google",
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Signups",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "time_stamp",
+      "type": "datetime"
+     }
+    ],
+    "notes": [
+     "user_id is the column of unique values for this table.",
+     "Each row contains information about the signup time for the user with ID user_id."
+    ]
+   },
+   {
+    "name": "Confirmations",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "time_stamp",
+      "type": "datetime"
+     },
+     {
+      "name": "action",
+      "type": "ENUM"
+     }
+    ],
+    "notes": [
+     "(user_id, time_stamp) is the primary key (combination of columns with unique values) for this table.",
+     "user_id is a foreign key (reference column) to the Signups table.",
+     "action is an ENUM (category) of the type ('confirmed', 'timeout')",
+     "Each row of this table indicates that the user with ID user_id requested a confirmation message at time_stamp and that confirmation message was either confirmed ('confirmed') or expired without confirming ('timeout')."
+    ]
+   }
+  ],
+  "input": {
+   "Signups": {
+    "columns": [
+     "user_id",
+     "time_stamp"
+    ],
+    "rows": [
+     [
+      "3",
+      "2020-03-21 10:16:13"
+     ],
+     [
+      "7",
+      "2020-01-04 13:57:59"
+     ],
+     [
+      "2",
+      "2020-07-29 23:09:44"
+     ],
+     [
+      "6",
+      "2020-12-09 10:39:37"
+     ]
+    ]
+   },
+   "Confirmations": {
+    "columns": [
+     "user_id",
+     "time_stamp",
+     "action"
+    ],
+    "rows": [
+     [
+      "3",
+      "2021-01-06 03:30:46",
+      "timeout"
+     ],
+     [
+      "3",
+      "2021-07-14 14:00:00",
+      "timeout"
+     ],
+     [
+      "7",
+      "2021-06-12 11:57:29",
+      "confirmed"
+     ],
+     [
+      "7",
+      "2021-06-13 12:58:28",
+      "confirmed"
+     ],
+     [
+      "7",
+      "2021-06-14 13:59:27",
+      "confirmed"
+     ],
+     [
+      "2",
+      "2021-01-22 00:00:00",
+      "confirmed"
+     ],
+     [
+      "2",
+      "2021-02-28 23:59:59",
+      "timeout"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "user_id",
+    "confirmation_rate"
+   ],
+   "rows": [
+    [
+     "6",
+     "0.00"
+    ],
+    [
+     "3",
+     "0.00"
+    ],
+    [
+     "7",
+     "1.00"
+    ],
+    [
+     "2",
+     "0.50"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    user_id,\n    ROUND(IFNULL(SUM(action = 'confirmed') / COUNT(1), 0), 2) AS confirmation_rate\nFROM SignUps\nLEFT JOIN Confirmations USING (user_id)\nGROUP BY 1;"
+ },
+ {
+  "n": 608,
+  "difficulty": "Medium",
+  "title": "Tree Node",
+  "url": "https://leetcode.com/problems/tree-node",
+  "companies": [
+   "Meta",
+   "Bloomberg",
+   "Amazon",
+   "Google"
+  ],
+  "schemas": [
+   {
+    "name": "Tree",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "p_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "id is the column with unique values for this table.",
+     "Each row of this table contains information about the id of a node and the id of its parent node in a tree.",
+     "The given structure is always a valid tree."
+    ]
+   }
+  ],
+  "input": {
+   "Tree": {
+    "columns": [
+     "id",
+     "p_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "null"
+     ],
+     [
+      "2",
+      "1"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "2"
+     ],
+     [
+      "5",
+      "2"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "id",
+    "type"
+   ],
+   "rows": [
+    [
+     "1",
+     "Root"
+    ],
+    [
+     "2",
+     "Inner"
+    ],
+    [
+     "3",
+     "Leaf"
+    ],
+    [
+     "4",
+     "Leaf"
+    ],
+    [
+     "5",
+     "Leaf"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    id,\n    CASE\n        WHEN p_id IS NULL THEN 'Root'\n        WHEN id IN (SELECT p_id FROM Tree) THEN 'Inner'\n        ELSE 'Leaf'\n    END AS type\nFROM Tree;"
+ },
+ {
+  "n": 1045,
+  "difficulty": "Medium",
+  "title": "Customers Who Bought All Products",
+  "url": "https://leetcode.com/problems/customers-who-bought-all-products",
+  "companies": [
+   "Amazon",
+   "Meta",
+   "Bloomberg",
+   "Google"
+  ],
+  "schemas": [
+   {
+    "name": "Customer",
+    "columns": [
+     {
+      "name": "customer_id",
+      "type": "int"
+     },
+     {
+      "name": "product_key",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "This table may contain duplicates rows.",
+     "<code>customer_id</code> is not NULL<code>.</code>",
+     "product_key is a foreign key (reference column) to <code>Product</code> table."
+    ]
+   },
+   {
+    "name": "Product",
+    "columns": [
+     {
+      "name": "product_key",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "product_key is the primary key (column with unique values) for this table."
+    ]
+   }
+  ],
+  "input": {
+   "Customer": {
+    "columns": [
+     "customer_id",
+     "product_key"
+    ],
+    "rows": [
+     [
+      "1",
+      "5"
+     ],
+     [
+      "2",
+      "6"
+     ],
+     [
+      "3",
+      "5"
+     ],
+     [
+      "3",
+      "6"
+     ],
+     [
+      "1",
+      "6"
+     ]
+    ]
+   },
+   "Product": {
+    "columns": [
+     "product_key"
+    ],
+    "rows": [
+     [
+      "5"
+     ],
+     [
+      "6"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "customer_id"
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     "3"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT customer_id\nFROM Customer\nGROUP BY 1\nHAVING COUNT(DISTINCT product_key) = (SELECT COUNT(1) FROM Product);"
+ },
+ {
+  "n": 1907,
+  "difficulty": "Medium",
+  "title": "Count Salary Categories",
+  "url": "https://leetcode.com/problems/count-salary-categories",
+  "companies": [
+   "Bloomberg",
+   "Microsoft",
+   "Amazon",
+   "Google"
+  ],
+  "schemas": [
+   {
+    "name": "Accounts",
+    "columns": [
+     {
+      "name": "account_id",
+      "type": "int"
+     },
+     {
+      "name": "income",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "account_id is the primary key (column with unique values) for this table.",
+     "Each row contains information about the monthly income for one bank account."
+    ]
+   }
+  ],
+  "input": {
+   "Accounts": {
+    "columns": [
+     "account_id",
+     "income"
+    ],
+    "rows": [
+     [
+      "3",
+      "108939"
+     ],
+     [
+      "2",
+      "12747"
+     ],
+     [
+      "8",
+      "87709"
+     ],
+     [
+      "6",
+      "91796"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "category",
+    "accounts_count"
+   ],
+   "rows": [
+    [
+     "Low Salary",
+     "1"
+    ],
+    [
+     "Average Salary",
+     "0"
+    ],
+    [
+     "High Salary",
+     "3"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    S AS (\n        SELECT 'Low Salary' AS category\n        UNION\n        SELECT 'Average Salary'\n        UNION\n        SELECT 'High Salary'\n    ),\n    T AS (\n        SELECT\n            CASE\n                WHEN income < 20000 THEN \"Low Salary\"\n                WHEN income > 50000 THEN 'High Salary'\n                ELSE 'Average Salary'\n            END AS category,\n            COUNT(1) AS accounts_count\n        FROM Accounts\n        GROUP BY 1\n    )\nSELECT category, IFNULL(accounts_count, 0) AS accounts_count\nFROM S\nLEFT JOIN T USING (category);"
+ },
+ {
+  "n": 1158,
+  "difficulty": "Medium",
+  "title": "Market Analysis I",
+  "url": "https://leetcode.com/problems/market-analysis-i",
+  "companies": [
+   "Amazon",
+   "Bloomberg",
+   "Google"
+  ],
+  "schemas": [
+   {
+    "name": "Users",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "join_date",
+      "type": "date"
+     },
+     {
+      "name": "favorite_brand",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "user_id is the primary key (column with unique values) of this table.",
+     "This table has the info of the users of an online shopping website where users can sell and buy items."
+    ]
+   },
+   {
+    "name": "Orders",
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "int"
+     },
+     {
+      "name": "order_date",
+      "type": "date"
+     },
+     {
+      "name": "item_id",
+      "type": "int"
+     },
+     {
+      "name": "buyer_id",
+      "type": "int"
+     },
+     {
+      "name": "seller_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "order_id is the primary key (column with unique values) of this table.",
+     "item_id is a foreign key (reference column) to the Items table.",
+     "buyer_id and seller_id are foreign keys to the Users table."
+    ]
+   },
+   {
+    "name": "Items",
+    "columns": [
+     {
+      "name": "item_id",
+      "type": "int"
+     },
+     {
+      "name": "item_brand",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "item_id is the primary key (column with unique values) of this table."
+    ]
+   }
+  ],
+  "input": {
+   "Users": {
+    "columns": [
+     "user_id",
+     "join_date",
+     "favorite_brand"
+    ],
+    "rows": [
+     [
+      "1",
+      "2018-01-01",
+      "Lenovo"
+     ],
+     [
+      "2",
+      "2018-02-09",
+      "Samsung"
+     ],
+     [
+      "3",
+      "2018-01-19",
+      "LG"
+     ],
+     [
+      "4",
+      "2018-05-21",
+      "HP"
+     ]
+    ]
+   },
+   "Orders": {
+    "columns": [
+     "order_id",
+     "order_date",
+     "item_id",
+     "buyer_id",
+     "seller_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2019-08-01",
+      "4",
+      "1",
+      "2"
+     ],
+     [
+      "2",
+      "2018-08-02",
+      "2",
+      "1",
+      "3"
+     ],
+     [
+      "3",
+      "2019-08-03",
+      "3",
+      "2",
+      "3"
+     ],
+     [
+      "4",
+      "2018-08-04",
+      "1",
+      "4",
+      "2"
+     ],
+     [
+      "5",
+      "2018-08-04",
+      "1",
+      "3",
+      "4"
+     ],
+     [
+      "6",
+      "2019-08-05",
+      "2",
+      "2",
+      "4"
+     ]
+    ]
+   },
+   "Items": {
+    "columns": [
+     "item_id",
+     "item_brand"
+    ],
+    "rows": [
+     [
+      "1",
+      "Samsung"
+     ],
+     [
+      "2",
+      "Lenovo"
+     ],
+     [
+      "3",
+      "LG"
+     ],
+     [
+      "4",
+      "HP"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "buyer_id",
+    "join_date",
+    "orders_in_2019"
+   ],
+   "rows": [
+    [
+     "1",
+     "2018-01-01",
+     "1"
+    ],
+    [
+     "2",
+     "2018-02-09",
+     "2"
+    ],
+    [
+     "3",
+     "2018-01-19",
+     "0"
+    ],
+    [
+     "4",
+     "2018-05-21",
+     "0"
+    ]
+   ]
+  },
+  "solution": "SELECT u.user_id AS buyer_id, u.join_date, COUNT(o.order_id) AS orders_in_2019\nFROM Users u\nLEFT JOIN Orders o ON o.buyer_id = u.user_id AND YEAR(o.order_date) = 2019\nGROUP BY u.user_id, u.join_date;",
+  "solution_note": "rewritten to follow MySQL ONLY_FULL_GROUP_BY"
+ },
+ {
+  "n": 1270,
+  "difficulty": "Medium",
+  "title": "All People Report to the Given Manager",
+  "url": "https://leetcode.com/problems/all-people-report-to-the-given-manager",
+  "companies": [
+   "Google",
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Employees",
+    "columns": [
+     {
+      "name": "employee_id",
+      "type": "int"
+     },
+     {
+      "name": "employee_name",
+      "type": "varchar"
+     },
+     {
+      "name": "manager_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "employee_id is the column of unique values for this table.",
+     "Each row of this table indicates that the employee with ID employee_id and name employee_name reports his work to his/her direct manager with manager_id",
+     "The head of the company is the employee with employee_id = 1."
+    ]
+   }
+  ],
+  "input": {
+   "Employees": {
+    "columns": [
+     "employee_id",
+     "employee_name",
+     "manager_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "Boss",
+      "1"
+     ],
+     [
+      "3",
+      "Alice",
+      "3"
+     ],
+     [
+      "2",
+      "Bob",
+      "1"
+     ],
+     [
+      "4",
+      "Daniel",
+      "2"
+     ],
+     [
+      "7",
+      "Luis",
+      "4"
+     ],
+     [
+      "8",
+      "Jhon",
+      "3"
+     ],
+     [
+      "9",
+      "Angela",
+      "8"
+     ],
+     [
+      "77",
+      "Robert",
+      "1"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "employee_id"
+   ],
+   "rows": [
+    [
+     "2"
+    ],
+    [
+     "77"
+    ],
+    [
+     "4"
+    ],
+    [
+     "7"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT e1.employee_id\nFROM Employees AS e1\nJOIN Employees AS e2 ON e1.manager_id = e2.employee_id\nJOIN Employees AS e3 ON e2.manager_id = e3.employee_id\nWHERE e1.employee_id != 1 AND e3.manager_id = 1;"
+ },
+ {
+  "n": 1949,
+  "difficulty": "Medium",
+  "title": "Strong Friendship",
+  "url": "https://leetcode.com/problems/strong-friendship",
+  "companies": [
+   "Meta",
+   "Google"
+  ],
+  "schemas": [
+   {
+    "name": "Friendship",
+    "columns": [
+     {
+      "name": "user1_id",
+      "type": "int"
+     },
+     {
+      "name": "user2_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(user1_id, user2_id) is the primary key (combination of columns with unique values) for this table.",
+     "Each row of this table indicates that the users user1_id and user2_id are friends.",
+     "Note that user1_id < user2_id."
+    ]
+   }
+  ],
+  "input": {
+   "Friendship": {
+    "columns": [
+     "user1_id",
+     "user2_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "1",
+      "3"
+     ],
+     [
+      "2",
+      "3"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "2",
+      "4"
+     ],
+     [
+      "1",
+      "5"
+     ],
+     [
+      "2",
+      "5"
+     ],
+     [
+      "1",
+      "7"
+     ],
+     [
+      "3",
+      "7"
+     ],
+     [
+      "1",
+      "6"
+     ],
+     [
+      "3",
+      "6"
+     ],
+     [
+      "2",
+      "6"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "user1_id",
+    "user2_id",
+    "common_friend"
+   ],
+   "rows": [
+    [
+     "1",
+     "2",
+     "4"
+    ],
+    [
+     "1",
+     "3",
+     "3"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    t AS (\n        SELECT *\n        FROM Friendship\n        UNION ALL\n        SELECT\n            user2_id,\n            user1_id\n        FROM Friendship\n    )\nSELECT\n    t1.user1_id,\n    t1.user2_id,\n    COUNT(1) AS common_friend\nFROM t AS t1\nJOIN t AS t2 ON t1.user2_id = t2.user1_id\nJOIN t AS t3 ON t1.user1_id = t3.user1_id\nWHERE t3.user2_id = t2.user2_id AND t1.user1_id < t1.user2_id\nGROUP BY t1.user1_id, t1.user2_id\nHAVING COUNT(1) >= 3;"
+ },
+ {
+  "n": 2228,
+  "difficulty": "Medium",
+  "title": "Users With Two Purchases Within Seven Days",
+  "url": "https://leetcode.com/problems/users-with-two-purchases-within-seven-days",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Purchases",
+    "columns": [
+     {
+      "name": "purchase_id",
+      "type": "int"
+     },
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "purchase_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "purchase_id contains unique values.",
+     "This table contains logs of the dates that users purchased from a certain retailer."
+    ]
+   }
+  ],
+  "input": {
+   "Purchases": {
+    "columns": [
+     "purchase_id",
+     "user_id",
+     "purchase_date"
+    ],
+    "rows": [
+     [
+      "4",
+      "2",
+      "2022-03-13"
+     ],
+     [
+      "1",
+      "5",
+      "2022-02-11"
+     ],
+     [
+      "3",
+      "7",
+      "2022-06-19"
+     ],
+     [
+      "6",
+      "2",
+      "2022-03-20"
+     ],
+     [
+      "5",
+      "7",
+      "2022-06-19"
+     ],
+     [
+      "2",
+      "2",
+      "2022-06-08"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "user_id"
+   ],
+   "rows": [
+    [
+     "2"
+    ],
+    [
+     "7"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    t AS (\n        SELECT\n            user_id,\n            DATEDIFF(\n                purchase_date,\n                LAG(purchase_date, 1) OVER (\n                    PARTITION BY user_id\n                    ORDER BY purchase_date\n                )\n            ) AS d\n        FROM Purchases\n    )\nSELECT DISTINCT user_id\nFROM t\nWHERE d <= 7\nORDER BY user_id;"
+ },
+ {
+  "n": 1107,
+  "difficulty": "Medium",
+  "title": "New Users Daily Count",
+  "url": "https://leetcode.com/problems/new-users-daily-count",
+  "companies": [
+   "LinkedIn"
+  ],
+  "schemas": [
+   {
+    "name": "Traffic",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "activity",
+      "type": "enum"
+     },
+     {
+      "name": "activity_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "This table may have duplicate rows.",
+     "The activity column is an ENUM (category) type of ('login', 'logout', 'jobs', 'groups', 'homepage')."
+    ]
+   }
+  ],
+  "input": {
+   "Traffic": {
+    "columns": [
+     "user_id",
+     "activity",
+     "activity_date"
+    ],
+    "rows": [
+     [
+      "1",
+      "login",
+      "2019-05-01"
+     ],
+     [
+      "1",
+      "homepage",
+      "2019-05-01"
+     ],
+     [
+      "1",
+      "logout",
+      "2019-05-01"
+     ],
+     [
+      "2",
+      "login",
+      "2019-06-21"
+     ],
+     [
+      "2",
+      "logout",
+      "2019-06-21"
+     ],
+     [
+      "3",
+      "login",
+      "2019-01-01"
+     ],
+     [
+      "3",
+      "jobs",
+      "2019-01-01"
+     ],
+     [
+      "3",
+      "logout",
+      "2019-01-01"
+     ],
+     [
+      "4",
+      "login",
+      "2019-06-21"
+     ],
+     [
+      "4",
+      "groups",
+      "2019-06-21"
+     ],
+     [
+      "4",
+      "logout",
+      "2019-06-21"
+     ],
+     [
+      "5",
+      "login",
+      "2019-03-01"
+     ],
+     [
+      "5",
+      "logout",
+      "2019-03-01"
+     ],
+     [
+      "5",
+      "login",
+      "2019-06-21"
+     ],
+     [
+      "5",
+      "logout",
+      "2019-06-21"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "login_date",
+    "user_count"
+   ],
+   "rows": [
+    [
+     "2019-05-01",
+     "1"
+    ],
+    [
+     "2019-06-21",
+     "2"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    T AS (\n        SELECT\n            user_id,\n            MIN(activity_date) OVER (PARTITION BY user_id) AS login_date\n        FROM Traffic\n        WHERE activity = 'login'\n    )\nSELECT login_date, COUNT(DISTINCT user_id) AS user_count\nFROM T\nWHERE DATEDIFF('2019-06-30', login_date) <= 90\nGROUP BY 1;"
+ },
+ {
+  "n": 1212,
+  "difficulty": "Medium",
+  "title": "Team Scores in Football Tournament",
+  "url": "https://leetcode.com/problems/team-scores-in-football-tournament",
+  "companies": [
+   "Wayfair"
+  ],
+  "schemas": [
+   {
+    "name": "Teams",
+    "columns": [
+     {
+      "name": "team_id",
+      "type": "int"
+     },
+     {
+      "name": "team_name",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "team_id is the column with unique values of this table.",
+     "Each row of this table represents a single football team."
+    ]
+   },
+   {
+    "name": "Matches",
+    "columns": [
+     {
+      "name": "match_id",
+      "type": "int"
+     },
+     {
+      "name": "host_team",
+      "type": "int"
+     },
+     {
+      "name": "guest_team",
+      "type": "int"
+     },
+     {
+      "name": "host_goals",
+      "type": "int"
+     },
+     {
+      "name": "guest_goals",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "match_id is the column of unique values of this table.",
+     "Each row is a record of a finished match between two different teams.",
+     "Teams host_team and guest_team are represented by their IDs in the Teams table (team_id), and they scored host_goals and guest_goals goals, respectively."
+    ]
+   }
+  ],
+  "input": {
+   "Teams": {
+    "columns": [
+     "team_id",
+     "team_name"
+    ],
+    "rows": [
+     [
+      "10",
+      "Leetcode FC"
+     ],
+     [
+      "20",
+      "NewYork FC"
+     ],
+     [
+      "30",
+      "Atlanta FC"
+     ],
+     [
+      "40",
+      "Chicago FC"
+     ],
+     [
+      "50",
+      "Toronto FC"
+     ]
+    ]
+   },
+   "Matches": {
+    "columns": [
+     "match_id",
+     "host_team",
+     "guest_team",
+     "host_goals",
+     "guest_goals"
+    ],
+    "rows": [
+     [
+      "1",
+      "10",
+      "20",
+      "3",
+      "0"
+     ],
+     [
+      "2",
+      "30",
+      "10",
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "10",
+      "50",
+      "5",
+      "1"
+     ],
+     [
+      "4",
+      "20",
+      "30",
+      "1",
+      "0"
+     ],
+     [
+      "5",
+      "50",
+      "30",
+      "1",
+      "0"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "team_id",
+    "team_name",
+    "num_points"
+   ],
+   "rows": [
+    [
+     "10",
+     "Leetcode FC",
+     "7"
+    ],
+    [
+     "20",
+     "NewYork FC",
+     "3"
+    ],
+    [
+     "50",
+     "Toronto FC",
+     "3"
+    ],
+    [
+     "30",
+     "Atlanta FC",
+     "1"
+    ],
+    [
+     "40",
+     "Chicago FC",
+     "0"
+    ]
+   ]
+  },
+  "solution": "SELECT t.team_id, t.team_name,\n       COALESCE(SUM(CASE WHEN t.team_id = m.host_team  AND m.host_goals  > m.guest_goals THEN 3\n                         WHEN t.team_id = m.guest_team AND m.guest_goals > m.host_goals  THEN 3\n                         WHEN m.host_goals = m.guest_goals THEN 1\n                         ELSE 0 END), 0) AS num_points\nFROM Teams t\nLEFT JOIN Matches m ON t.team_id IN (m.host_team, m.guest_team)\nGROUP BY t.team_id, t.team_name\nORDER BY num_points DESC, t.team_id;",
+  "solution_note": "rewritten to follow MySQL ONLY_FULL_GROUP_BY"
+ },
+ {
+  "n": 185,
+  "difficulty": "Hard",
+  "title": "Department Top Three Salaries",
+  "url": "https://leetcode.com/problems/department-top-three-salaries",
+  "companies": [
+   "Intuit",
+   "Amazon",
+   "Bloomberg",
+   "Microsoft",
+   "TikTok",
+   "Meta",
+   "Google"
+  ],
+  "schemas": [
+   {
+    "name": "Employee",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "name",
+      "type": "varchar"
+     },
+     {
+      "name": "salary",
+      "type": "int"
+     },
+     {
+      "name": "departmentId",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table.",
+     "departmentId is a foreign key (reference column) of the ID from the <code>Department </code>table.",
+     "Each row of this table indicates the ID, name, and salary of an employee. It also contains the ID of their department."
+    ]
+   },
+   {
+    "name": "Department",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "name",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table.",
+     "Each row of this table indicates the ID of a department and its name."
+    ]
+   }
+  ],
+  "input": {
+   "Employee": {
+    "columns": [
+     "id",
+     "name",
+     "salary",
+     "departmentId"
+    ],
+    "rows": [
+     [
+      "1",
+      "Joe",
+      "85000",
+      "1"
+     ],
+     [
+      "2",
+      "Henry",
+      "80000",
+      "2"
+     ],
+     [
+      "3",
+      "Sam",
+      "60000",
+      "2"
+     ],
+     [
+      "4",
+      "Max",
+      "90000",
+      "1"
+     ],
+     [
+      "5",
+      "Janet",
+      "69000",
+      "1"
+     ],
+     [
+      "6",
+      "Randy",
+      "85000",
+      "1"
+     ],
+     [
+      "7",
+      "Will",
+      "70000",
+      "1"
+     ]
+    ]
+   },
+   "Department": {
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "IT"
+     ],
+     [
+      "2",
+      "Sales"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "Department",
+    "Employee",
+    "Salary"
+   ],
+   "rows": [
+    [
+     "IT",
+     "Max",
+     "90000"
+    ],
+    [
+     "IT",
+     "Joe",
+     "85000"
+    ],
+    [
+     "IT",
+     "Randy",
+     "85000"
+    ],
+    [
+     "IT",
+     "Will",
+     "70000"
+    ],
+    [
+     "Sales",
+     "Henry",
+     "80000"
+    ],
+    [
+     "Sales",
+     "Sam",
+     "60000"
+    ]
+   ]
+  },
+  "solution": "SELECT\n    Department.NAME AS Department,\n    Employee.NAME AS Employee,\n    Salary\nFROM\n    Employee,\n    Department\nWHERE\n    Employee.DepartmentId = Department.Id\n    AND (\n        SELECT COUNT(DISTINCT e2.Salary)\n        FROM Employee AS e2\n        WHERE e2.Salary > Employee.Salary AND Employee.DepartmentId = e2.DepartmentId\n    ) < 3;"
+ },
+ {
+  "n": 601,
+  "difficulty": "Hard",
+  "title": "Human Traffic of Stadium",
+  "url": "https://leetcode.com/problems/human-traffic-of-stadium",
+  "companies": [
+   "TikTok",
+   "Uber",
+   "Amazon",
+   "Bloomberg",
+   "Google",
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Stadium",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "visit_date",
+      "type": "date"
+     },
+     {
+      "name": "people",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "visit_date is the column with unique values for this table.",
+     "Each row of this table contains the visit date and visit id to the stadium with the number of people during the visit.",
+     "As the id increases, the date increases as well."
+    ]
+   }
+  ],
+  "input": {
+   "Stadium": {
+    "columns": [
+     "id",
+     "visit_date",
+     "people"
+    ],
+    "rows": [
+     [
+      "1",
+      "2017-01-01",
+      "10"
+     ],
+     [
+      "2",
+      "2017-01-02",
+      "109"
+     ],
+     [
+      "3",
+      "2017-01-03",
+      "150"
+     ],
+     [
+      "4",
+      "2017-01-04",
+      "99"
+     ],
+     [
+      "5",
+      "2017-01-05",
+      "145"
+     ],
+     [
+      "6",
+      "2017-01-06",
+      "1455"
+     ],
+     [
+      "7",
+      "2017-01-07",
+      "199"
+     ],
+     [
+      "8",
+      "2017-01-09",
+      "188"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "id",
+    "visit_date",
+    "people"
+   ],
+   "rows": [
+    [
+     "5",
+     "2017-01-05",
+     "145"
+    ],
+    [
+     "6",
+     "2017-01-06",
+     "1455"
+    ],
+    [
+     "7",
+     "2017-01-07",
+     "199"
+    ],
+    [
+     "8",
+     "2017-01-09",
+     "188"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    S AS (\n        SELECT\n            *,\n            id - (ROW_NUMBER() OVER (ORDER BY id)) AS rk\n        FROM Stadium\n        WHERE people >= 100\n    ),\n    T AS (SELECT *, COUNT(1) OVER (PARTITION BY rk) AS cnt FROM S)\nSELECT id, visit_date, people\nFROM T\nWHERE cnt >= 3\nORDER BY 1;"
+ },
+ {
+  "n": 262,
+  "difficulty": "Hard",
+  "title": "Trips and Users",
+  "url": "https://leetcode.com/problems/trips-and-users",
+  "companies": [
+   "Uber",
+   "Bloomberg",
+   "Google",
+   "Amazon",
+   "Microsoft"
+  ],
+  "schemas": [
+   {
+    "name": "Trips",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "client_id",
+      "type": "int"
+     },
+     {
+      "name": "driver_id",
+      "type": "int"
+     },
+     {
+      "name": "city_id",
+      "type": "int"
+     },
+     {
+      "name": "status",
+      "type": "enum"
+     },
+     {
+      "name": "request_at",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table.",
+     "The table holds all taxi trips. Each trip has a unique id, while client_id and driver_id are foreign keys to the users_id at the Users table.",
+     "Status is an ENUM (category) type of ('completed', 'cancelled_by_driver', 'cancelled_by_client')."
+    ]
+   },
+   {
+    "name": "Users",
+    "columns": [
+     {
+      "name": "users_id",
+      "type": "int"
+     },
+     {
+      "name": "banned",
+      "type": "enum"
+     },
+     {
+      "name": "role",
+      "type": "enum"
+     }
+    ],
+    "notes": [
+     "users_id is the primary key (column with unique values) for this table.",
+     "The table holds all users. Each user has a unique users_id, and role is an ENUM type of ('client', 'driver', 'partner').",
+     "banned is an ENUM (category) type of ('Yes', 'No')."
+    ]
+   }
+  ],
+  "input": {
+   "Trips": {
+    "columns": [
+     "id",
+     "client_id",
+     "driver_id",
+     "city_id",
+     "status",
+     "request_at"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "10",
+      "1",
+      "completed",
+      "2013-10-01"
+     ],
+     [
+      "2",
+      "2",
+      "11",
+      "1",
+      "cancelled_by_driver",
+      "2013-10-01"
+     ],
+     [
+      "3",
+      "3",
+      "12",
+      "6",
+      "completed",
+      "2013-10-01"
+     ],
+     [
+      "4",
+      "4",
+      "13",
+      "6",
+      "cancelled_by_client",
+      "2013-10-01"
+     ],
+     [
+      "5",
+      "1",
+      "10",
+      "1",
+      "completed",
+      "2013-10-02"
+     ],
+     [
+      "6",
+      "2",
+      "11",
+      "6",
+      "completed",
+      "2013-10-02"
+     ],
+     [
+      "7",
+      "3",
+      "12",
+      "6",
+      "completed",
+      "2013-10-02"
+     ],
+     [
+      "8",
+      "2",
+      "12",
+      "12",
+      "completed",
+      "2013-10-03"
+     ],
+     [
+      "9",
+      "3",
+      "10",
+      "12",
+      "completed",
+      "2013-10-03"
+     ],
+     [
+      "10",
+      "4",
+      "13",
+      "12",
+      "cancelled_by_driver",
+      "2013-10-03"
+     ]
+    ]
+   },
+   "Users": {
+    "columns": [
+     "users_id",
+     "banned",
+     "role"
+    ],
+    "rows": [
+     [
+      "1",
+      "No",
+      "client"
+     ],
+     [
+      "2",
+      "Yes",
+      "client"
+     ],
+     [
+      "3",
+      "No",
+      "client"
+     ],
+     [
+      "4",
+      "No",
+      "client"
+     ],
+     [
+      "10",
+      "No",
+      "driver"
+     ],
+     [
+      "11",
+      "No",
+      "driver"
+     ],
+     [
+      "12",
+      "No",
+      "driver"
+     ],
+     [
+      "13",
+      "No",
+      "driver"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "Day",
+    "Cancellation Rate"
+   ],
+   "rows": [
+    [
+     "2013-10-01",
+     "0.33"
+    ],
+    [
+     "2013-10-02",
+     "0.00"
+    ],
+    [
+     "2013-10-03",
+     "0.50"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    request_at AS Day,\n    ROUND(AVG(status != 'completed'), 2) AS 'Cancellation Rate'\nFROM Trips AS t\nJOIN Users AS u1 ON (t.client_id = u1.users_id AND u1.banned = 'No')\nJOIN Users AS u2 ON (t.driver_id = u2.users_id AND u2.banned = 'No')\nWHERE request_at BETWEEN '2013-10-01' AND '2013-10-03'\nGROUP BY request_at;"
+ },
+ {
+  "n": 569,
+  "difficulty": "Hard",
+  "title": "Median Employee Salary",
+  "url": "https://leetcode.com/problems/median-employee-salary",
+  "companies": [
+   "Google",
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Employee",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "company",
+      "type": "varchar"
+     },
+     {
+      "name": "salary",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "id is the primary key (column with unique values) for this table.",
+     "Each row of this table indicates the company and the salary of one employee."
+    ]
+   }
+  ],
+  "input": {
+   "Employee": {
+    "columns": [
+     "id",
+     "company",
+     "salary"
+    ],
+    "rows": [
+     [
+      "1",
+      "A",
+      "2341"
+     ],
+     [
+      "2",
+      "A",
+      "341"
+     ],
+     [
+      "3",
+      "A",
+      "15"
+     ],
+     [
+      "4",
+      "A",
+      "15314"
+     ],
+     [
+      "5",
+      "A",
+      "451"
+     ],
+     [
+      "6",
+      "A",
+      "513"
+     ],
+     [
+      "7",
+      "B",
+      "15"
+     ],
+     [
+      "8",
+      "B",
+      "13"
+     ],
+     [
+      "9",
+      "B",
+      "1154"
+     ],
+     [
+      "10",
+      "B",
+      "1345"
+     ],
+     [
+      "11",
+      "B",
+      "1221"
+     ],
+     [
+      "12",
+      "B",
+      "234"
+     ],
+     [
+      "13",
+      "C",
+      "2345"
+     ],
+     [
+      "14",
+      "C",
+      "2645"
+     ],
+     [
+      "15",
+      "C",
+      "2645"
+     ],
+     [
+      "16",
+      "C",
+      "2652"
+     ],
+     [
+      "17",
+      "C",
+      "65"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "id",
+    "company",
+    "salary"
+   ],
+   "rows": [
+    [
+     "5",
+     "A",
+     "451"
+    ],
+    [
+     "6",
+     "A",
+     "513"
+    ],
+    [
+     "12",
+     "B",
+     "234"
+    ],
+    [
+     "9",
+     "B",
+     "1154"
+    ],
+    [
+     "14",
+     "C",
+     "2645"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    t AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY company\n                ORDER BY salary ASC\n            ) AS rk,\n            COUNT(id) OVER (PARTITION BY company) AS n\n        FROM Employee\n    )\nSELECT\n    id,\n    company,\n    salary\nFROM t\nWHERE rk >= n / 2 AND rk <= n / 2 + 1;"
+ },
+ {
+  "n": 1225,
+  "difficulty": "Hard",
+  "title": "Report Contiguous Dates",
+  "url": "https://leetcode.com/problems/report-contiguous-dates",
+  "companies": [
+   "Meta",
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Failed",
+    "columns": [
+     {
+      "name": "fail_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "fail_date is the primary key (column with unique values) for this table.",
+     "This table contains the days of failed tasks."
+    ]
+   },
+   {
+    "name": "Succeeded",
+    "columns": [
+     {
+      "name": "success_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "success_date is the primary key (column with unique values) for this table.",
+     "This table contains the days of succeeded tasks."
+    ]
+   }
+  ],
+  "input": {
+   "Failed": {
+    "columns": [
+     "fail_date"
+    ],
+    "rows": [
+     [
+      "2018-12-28"
+     ],
+     [
+      "2018-12-29"
+     ],
+     [
+      "2019-01-04"
+     ],
+     [
+      "2019-01-05"
+     ]
+    ]
+   },
+   "Succeeded": {
+    "columns": [
+     "success_date"
+    ],
+    "rows": [
+     [
+      "2018-12-30"
+     ],
+     [
+      "2018-12-31"
+     ],
+     [
+      "2019-01-01"
+     ],
+     [
+      "2019-01-02"
+     ],
+     [
+      "2019-01-03"
+     ],
+     [
+      "2019-01-06"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "period_state",
+    "start_date",
+    "end_date"
+   ],
+   "rows": [
+    [
+     "succeeded",
+     "2019-01-01",
+     "2019-01-03"
+    ],
+    [
+     "failed",
+     "2019-01-04",
+     "2019-01-05"
+    ],
+    [
+     "succeeded",
+     "2019-01-06",
+     "2019-01-06"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    T AS (\n        SELECT fail_date AS dt, 'failed' AS st\n        FROM Failed\n        WHERE YEAR(fail_date) = 2019\n        UNION ALL\n        SELECT success_date AS dt, 'succeeded' AS st\n        FROM Succeeded\n        WHERE YEAR(success_date) = 2019\n    )\nSELECT\n    st AS period_state,\n    MIN(dt) AS start_date,\n    MAX(dt) AS end_date\nFROM (\n    SELECT\n        *,\n        SUBDATE(\n            dt,\n            RANK() OVER (\n                PARTITION BY st\n                ORDER BY dt\n            )\n        ) AS pt\n    FROM T\n) AS t\nGROUP BY 1, pt\nORDER BY 2;"
+ },
+ {
+  "n": 571,
+  "difficulty": "Hard",
+  "title": "Find Median Given Frequency of Numbers",
+  "url": "https://leetcode.com/problems/find-median-given-frequency-of-numbers",
+  "companies": [
+   "Pinterest"
+  ],
+  "schemas": [
+   {
+    "name": "Numbers",
+    "columns": [
+     {
+      "name": "num",
+      "type": "int"
+     },
+     {
+      "name": "frequency",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "num is the primary key (column with unique values) for this table.",
+     "Each row of this table shows the frequency of a number in the database."
+    ]
+   }
+  ],
+  "input": {
+   "Numbers": {
+    "columns": [
+     "num",
+     "frequency"
+    ],
+    "rows": [
+     [
+      "0",
+      "7"
+     ],
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "3"
+     ],
+     [
+      "3",
+      "1"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "median"
+   ],
+   "rows": [
+    [
+     "0.0"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    t AS (\n        SELECT\n            *,\n            SUM(frequency) OVER (ORDER BY num ASC) AS rk1,\n            SUM(frequency) OVER (ORDER BY num DESC) AS rk2,\n            SUM(frequency) OVER () AS s\n        FROM Numbers\n    )\nSELECT ROUND(AVG(num), 1) AS median\nFROM t\nWHERE rk1 >= s / 2 AND rk2 >= s / 2;"
+ },
+ {
+  "n": 579,
+  "difficulty": "Hard",
+  "title": "Find Cumulative Salary of an Employee",
+  "url": "https://leetcode.com/problems/find-cumulative-salary-of-an-employee",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Employee",
+    "columns": [
+     {
+      "name": "id",
+      "type": "int"
+     },
+     {
+      "name": "month",
+      "type": "int"
+     },
+     {
+      "name": "salary",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(id, month) is the primary key (combination of columns with unique values) for this table.",
+     "Each row in the table indicates the salary of an employee in one month during the year 2020."
+    ]
+   }
+  ],
+  "input": {
+   "Employee": {
+    "columns": [
+     "id",
+     "month",
+     "salary"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "20"
+     ],
+     [
+      "2",
+      "1",
+      "20"
+     ],
+     [
+      "1",
+      "2",
+      "30"
+     ],
+     [
+      "2",
+      "2",
+      "30"
+     ],
+     [
+      "3",
+      "2",
+      "40"
+     ],
+     [
+      "1",
+      "3",
+      "40"
+     ],
+     [
+      "3",
+      "3",
+      "60"
+     ],
+     [
+      "1",
+      "4",
+      "60"
+     ],
+     [
+      "3",
+      "4",
+      "70"
+     ],
+     [
+      "1",
+      "7",
+      "90"
+     ],
+     [
+      "1",
+      "8",
+      "90"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "id",
+    "month",
+    "Salary"
+   ],
+   "rows": [
+    [
+     "1",
+     "7",
+     "90"
+    ],
+    [
+     "1",
+     "4",
+     "130"
+    ],
+    [
+     "1",
+     "3",
+     "90"
+    ],
+    [
+     "1",
+     "2",
+     "50"
+    ],
+    [
+     "1",
+     "1",
+     "20"
+    ],
+    [
+     "2",
+     "1",
+     "20"
+    ],
+    [
+     "3",
+     "3",
+     "100"
+    ],
+    [
+     "3",
+     "2",
+     "40"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    id,\n    month,\n    SUM(salary) OVER (\n        PARTITION BY id\n        ORDER BY month\n        RANGE 2 PRECEDING\n    ) AS Salary\nFROM employee\nWHERE\n    (id, month) NOT IN (\n        SELECT\n            id,\n            MAX(month)\n        FROM Employee\n        GROUP BY id\n    )\nORDER BY id, month DESC;"
+ },
+ {
+  "n": 1127,
+  "difficulty": "Hard",
+  "title": "User Purchase Platform",
+  "url": "https://leetcode.com/problems/user-purchase-platform",
+  "companies": [
+   "LinkedIn"
+  ],
+  "schemas": [
+   {
+    "name": "Spending",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "spend_date",
+      "type": "date"
+     },
+     {
+      "name": "platform",
+      "type": "enum"
+     },
+     {
+      "name": "amount",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "The table logs the history of the spending of users that make purchases from an online shopping website that has a desktop and a mobile application.",
+     "(user_id, spend_date, platform) is the primary key (combination of columns with unique values) of this table.",
+     "The platform column is an ENUM (category) type of ('desktop', 'mobile')."
+    ]
+   }
+  ],
+  "input": {
+   "Spending": {
+    "columns": [
+     "user_id",
+     "spend_date",
+     "platform",
+     "amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "2019-07-01",
+      "mobile",
+      "100"
+     ],
+     [
+      "1",
+      "2019-07-01",
+      "desktop",
+      "100"
+     ],
+     [
+      "2",
+      "2019-07-01",
+      "mobile",
+      "100"
+     ],
+     [
+      "2",
+      "2019-07-02",
+      "mobile",
+      "100"
+     ],
+     [
+      "3",
+      "2019-07-01",
+      "desktop",
+      "100"
+     ],
+     [
+      "3",
+      "2019-07-02",
+      "desktop",
+      "100"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "spend_date",
+    "platform",
+    "total_amount",
+    "total_users"
+   ],
+   "rows": [
+    [
+     "2019-07-01",
+     "desktop",
+     "100",
+     "1"
+    ],
+    [
+     "2019-07-01",
+     "mobile",
+     "100",
+     "1"
+    ],
+    [
+     "2019-07-01",
+     "both",
+     "200",
+     "1"
+    ],
+    [
+     "2019-07-02",
+     "desktop",
+     "100",
+     "1"
+    ],
+    [
+     "2019-07-02",
+     "mobile",
+     "100",
+     "1"
+    ],
+    [
+     "2019-07-02",
+     "both",
+     "0",
+     "0"
+    ]
+   ]
+  },
+  "solution": "WITH per_user AS (\n  SELECT user_id, spend_date,\n         CASE WHEN COUNT(DISTINCT platform) = 2 THEN 'both' ELSE MAX(platform) END AS platform,\n         SUM(amount) AS amount\n  FROM Spending\n  GROUP BY user_id, spend_date\n),\ngrid AS (\n  SELECT d.spend_date, p.platform\n  FROM (SELECT DISTINCT spend_date FROM Spending) d\n  CROSS JOIN (SELECT 'desktop' AS platform UNION ALL SELECT 'mobile' UNION ALL SELECT 'both') p\n)\nSELECT g.spend_date, g.platform,\n       COALESCE(SUM(u.amount), 0) AS total_amount,\n       COUNT(u.user_id)           AS total_users\nFROM grid g\nLEFT JOIN per_user u ON u.spend_date = g.spend_date AND u.platform = g.platform\nGROUP BY g.spend_date, g.platform;",
+  "solution_note": "rewritten to follow MySQL ONLY_FULL_GROUP_BY"
+ },
+ {
+  "n": 1159,
+  "difficulty": "Hard",
+  "title": "Market Analysis II",
+  "url": "https://leetcode.com/problems/market-analysis-ii",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Users",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "join_date",
+      "type": "date"
+     },
+     {
+      "name": "favorite_brand",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "user_id is the primary key (column with unique values) of this table.",
+     "This table has the info of the users of an online shopping website where users can sell and buy items."
+    ]
+   },
+   {
+    "name": "Orders",
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "int"
+     },
+     {
+      "name": "order_date",
+      "type": "date"
+     },
+     {
+      "name": "item_id",
+      "type": "int"
+     },
+     {
+      "name": "buyer_id",
+      "type": "int"
+     },
+     {
+      "name": "seller_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "order_id is the primary key (column with unique values) of this table.",
+     "item_id is a foreign key (reference column) to the Items table.",
+     "buyer_id and seller_id are foreign keys to the Users table."
+    ]
+   },
+   {
+    "name": "Items",
+    "columns": [
+     {
+      "name": "item_id",
+      "type": "int"
+     },
+     {
+      "name": "item_brand",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "item_id is the primary key (column with unique values) of this table."
+    ]
+   }
+  ],
+  "input": {
+   "Users": {
+    "columns": [
+     "user_id",
+     "join_date",
+     "favorite_brand"
+    ],
+    "rows": [
+     [
+      "1",
+      "2019-01-01",
+      "Lenovo"
+     ],
+     [
+      "2",
+      "2019-02-09",
+      "Samsung"
+     ],
+     [
+      "3",
+      "2019-01-19",
+      "LG"
+     ],
+     [
+      "4",
+      "2019-05-21",
+      "HP"
+     ]
+    ]
+   },
+   "Orders": {
+    "columns": [
+     "order_id",
+     "order_date",
+     "item_id",
+     "buyer_id",
+     "seller_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2019-08-01",
+      "4",
+      "1",
+      "2"
+     ],
+     [
+      "2",
+      "2019-08-02",
+      "2",
+      "1",
+      "3"
+     ],
+     [
+      "3",
+      "2019-08-03",
+      "3",
+      "2",
+      "3"
+     ],
+     [
+      "4",
+      "2019-08-04",
+      "1",
+      "4",
+      "2"
+     ],
+     [
+      "5",
+      "2019-08-04",
+      "1",
+      "3",
+      "4"
+     ],
+     [
+      "6",
+      "2019-08-05",
+      "2",
+      "2",
+      "4"
+     ]
+    ]
+   },
+   "Items": {
+    "columns": [
+     "item_id",
+     "item_brand"
+    ],
+    "rows": [
+     [
+      "1",
+      "Samsung"
+     ],
+     [
+      "2",
+      "Lenovo"
+     ],
+     [
+      "3",
+      "LG"
+     ],
+     [
+      "4",
+      "HP"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "seller_id",
+    "2nd_item_fav_brand"
+   ],
+   "rows": [
+    [
+     "1",
+     "no"
+    ],
+    [
+     "2",
+     "yes"
+    ],
+    [
+     "3",
+     "yes"
+    ],
+    [
+     "4",
+     "no"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    u.user_id AS seller_id,\n    CASE\n        WHEN u.favorite_brand = i.item_brand THEN 'yes'\n        ELSE 'no'\n    END AS 2nd_item_fav_brand\nFROM users AS u\nLEFT JOIN (\n    SELECT\n        order_date,\n        item_id,\n        seller_id,\n        RANK() OVER (\n            PARTITION BY seller_id\n            ORDER BY order_date\n        ) AS rk\n    FROM orders\n) AS o\n    ON u.user_id = o.seller_id AND o.rk = 2\nLEFT JOIN items AS i ON o.item_id = i.item_id;"
+ },
+ {
+  "n": 1194,
+  "difficulty": "Hard",
+  "title": "Tournament Winners",
+  "url": "https://leetcode.com/problems/tournament-winners",
+  "companies": [
+   "Wayfair"
+  ],
+  "schemas": [
+   {
+    "name": "Players",
+    "columns": [
+     {
+      "name": "player_id",
+      "type": "int"
+     },
+     {
+      "name": "group_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "player_id is the primary key (column with unique values) of this table.",
+     "Each row of this table indicates the group of each player."
+    ]
+   },
+   {
+    "name": "Matches",
+    "columns": [
+     {
+      "name": "match_id",
+      "type": "int"
+     },
+     {
+      "name": "first_player",
+      "type": "int"
+     },
+     {
+      "name": "second_player",
+      "type": "int"
+     },
+     {
+      "name": "first_score",
+      "type": "int"
+     },
+     {
+      "name": "second_score",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "match_id is the primary key (column with unique values) of this table.",
+     "Each row is a record of a match, first_player and second_player contain the player_id of each match.",
+     "first_score and second_score contain the number of points of the first_player and second_player respectively.",
+     "You may assume that, in each match, players belong to the same group."
+    ]
+   }
+  ],
+  "input": {
+   "Players": {
+    "columns": [
+     "player_id",
+     "group_id"
+    ],
+    "rows": [
+     [
+      "15",
+      "1"
+     ],
+     [
+      "25",
+      "1"
+     ],
+     [
+      "30",
+      "1"
+     ],
+     [
+      "45",
+      "1"
+     ],
+     [
+      "10",
+      "2"
+     ],
+     [
+      "35",
+      "2"
+     ],
+     [
+      "50",
+      "2"
+     ],
+     [
+      "20",
+      "3"
+     ],
+     [
+      "40",
+      "3"
+     ]
+    ]
+   },
+   "Matches": {
+    "columns": [
+     "match_id",
+     "first_player",
+     "second_player",
+     "first_score",
+     "second_score"
+    ],
+    "rows": [
+     [
+      "1",
+      "15",
+      "45",
+      "3",
+      "0"
+     ],
+     [
+      "2",
+      "30",
+      "25",
+      "1",
+      "2"
+     ],
+     [
+      "3",
+      "30",
+      "15",
+      "2",
+      "0"
+     ],
+     [
+      "4",
+      "40",
+      "20",
+      "5",
+      "2"
+     ],
+     [
+      "5",
+      "35",
+      "50",
+      "1",
+      "1"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "group_id",
+    "player_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "15"
+    ],
+    [
+     "2",
+     "35"
+    ],
+    [
+     "3",
+     "40"
+    ]
+   ]
+  },
+  "solution": "WITH scores AS (\n  SELECT first_player AS player_id, first_score AS score FROM Matches\n  UNION ALL\n  SELECT second_player, second_score FROM Matches\n),\ntotals AS (\n  SELECT p.group_id, p.player_id, COALESCE(SUM(s.score), 0) AS total\n  FROM Players p\n  LEFT JOIN scores s ON s.player_id = p.player_id\n  GROUP BY p.group_id, p.player_id\n)\nSELECT group_id, player_id\nFROM (\n  SELECT group_id, player_id,\n         ROW_NUMBER() OVER (PARTITION BY group_id ORDER BY total DESC, player_id) AS rn\n  FROM totals\n) ranked\nWHERE rn = 1;",
+  "solution_note": "rewritten to follow MySQL ONLY_FULL_GROUP_BY"
+ },
+ {
+  "n": 1369,
+  "difficulty": "Hard",
+  "title": "Get the Second Most Recent Activity",
+  "url": "https://leetcode.com/problems/get-the-second-most-recent-activity",
+  "companies": [
+   "Microsoft"
+  ],
+  "schemas": [
+   {
+    "name": "UserActivity",
+    "columns": [
+     {
+      "name": "username",
+      "type": "varchar"
+     },
+     {
+      "name": "activity",
+      "type": "varchar"
+     },
+     {
+      "name": "startDate",
+      "type": "Date"
+     },
+     {
+      "name": "endDate",
+      "type": "Date"
+     }
+    ],
+    "notes": [
+     "This table may contain duplicates rows.",
+     "This table contains information about the activity performed by each user in a period of time.",
+     "A person with username performed an activity from startDate to endDate."
+    ]
+   }
+  ],
+  "input": {
+   "UserActivity": {
+    "columns": [
+     "username",
+     "activity",
+     "startDate",
+     "endDate"
+    ],
+    "rows": [
+     [
+      "Alice",
+      "Travel",
+      "2020-02-12",
+      "2020-02-20"
+     ],
+     [
+      "Alice",
+      "Dancing",
+      "2020-02-21",
+      "2020-02-23"
+     ],
+     [
+      "Alice",
+      "Travel",
+      "2020-02-24",
+      "2020-02-28"
+     ],
+     [
+      "Bob",
+      "Travel",
+      "2020-02-11",
+      "2020-02-18"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "username",
+    "activity",
+    "startDate",
+    "endDate"
+   ],
+   "rows": [
+    [
+     "Alice",
+     "Dancing",
+     "2020-02-21",
+     "2020-02-23"
+    ],
+    [
+     "Bob",
+     "Travel",
+     "2020-02-11",
+     "2020-02-18"
+    ]
+   ]
+  },
+  "solution": "SELECT\n    username,\n    activity,\n    startdate,\n    enddate\nFROM (\n    SELECT\n        *,\n        RANK() OVER (\n            PARTITION BY username\n            ORDER BY startdate DESC\n        ) AS rk,\n        COUNT(username) OVER (PARTITION BY username) AS cnt\n    FROM UserActivity\n) AS a\nWHERE a.rk = 2 OR a.cnt = 1;"
+ },
+ {
+  "n": 1479,
+  "difficulty": "Hard",
+  "title": "Sales by Day of the Week",
+  "url": "https://leetcode.com/problems/sales-by-day-of-the-week",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Orders",
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "int"
+     },
+     {
+      "name": "customer_id",
+      "type": "int"
+     },
+     {
+      "name": "order_date",
+      "type": "date"
+     },
+     {
+      "name": "item_id",
+      "type": "varchar"
+     },
+     {
+      "name": "quantity",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(ordered_id, item_id) is the primary key (combination of columns with unique values) for this table.",
+     "This table contains information on the orders placed.",
+     "order_date is the date item_id was ordered by the customer with id customer_id."
+    ]
+   },
+   {
+    "name": "Items",
+    "columns": [
+     {
+      "name": "item_id",
+      "type": "varchar"
+     },
+     {
+      "name": "item_name",
+      "type": "varchar"
+     },
+     {
+      "name": "item_category",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "item_id is the primary key (column with unique values) for this table.",
+     "item_name is the name of the item.",
+     "item_category is the category of the item."
+    ]
+   }
+  ],
+  "input": {
+   "Orders": {
+    "columns": [
+     "order_id",
+     "customer_id",
+     "order_date",
+     "item_id",
+     "quantity"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "2020-06-01",
+      "1",
+      "10"
+     ],
+     [
+      "2",
+      "1",
+      "2020-06-08",
+      "2",
+      "10"
+     ],
+     [
+      "3",
+      "2",
+      "2020-06-02",
+      "1",
+      "5"
+     ],
+     [
+      "4",
+      "3",
+      "2020-06-03",
+      "3",
+      "5"
+     ],
+     [
+      "5",
+      "4",
+      "2020-06-04",
+      "4",
+      "1"
+     ],
+     [
+      "6",
+      "4",
+      "2020-06-05",
+      "5",
+      "5"
+     ],
+     [
+      "7",
+      "5",
+      "2020-06-05",
+      "1",
+      "10"
+     ],
+     [
+      "8",
+      "5",
+      "2020-06-14",
+      "4",
+      "5"
+     ],
+     [
+      "9",
+      "5",
+      "2020-06-21",
+      "3",
+      "5"
+     ]
+    ]
+   },
+   "Items": {
+    "columns": [
+     "item_id",
+     "item_name",
+     "item_category"
+    ],
+    "rows": [
+     [
+      "1",
+      "LC Alg. Book",
+      "Book"
+     ],
+     [
+      "2",
+      "LC DB. Book",
+      "Book"
+     ],
+     [
+      "3",
+      "LC SmarthPhone",
+      "Phone"
+     ],
+     [
+      "4",
+      "LC Phone 2020",
+      "Phone"
+     ],
+     [
+      "5",
+      "LC SmartGlass",
+      "Glasses"
+     ],
+     [
+      "6",
+      "LC T-Shirt XL",
+      "T-Shirt"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "Category",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ],
+   "rows": [
+    [
+     "Book",
+     "20",
+     "5",
+     "0",
+     "0",
+     "10",
+     "0",
+     "0"
+    ],
+    [
+     "Glasses",
+     "0",
+     "0",
+     "0",
+     "0",
+     "5",
+     "0",
+     "0"
+    ],
+    [
+     "Phone",
+     "0",
+     "0",
+     "5",
+     "1",
+     "0",
+     "0",
+     "10"
+    ],
+    [
+     "T-Shirt",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    item_category AS category,\n    SUM(IF(DAYOFWEEK(order_date) = '2', quantity, 0)) AS Monday,\n    SUM(IF(DAYOFWEEK(order_date) = '3', quantity, 0)) AS Tuesday,\n    SUM(IF(DAYOFWEEK(order_date) = '4', quantity, 0)) AS Wednesday,\n    SUM(IF(DAYOFWEEK(order_date) = '5', quantity, 0)) AS Thursday,\n    SUM(IF(DAYOFWEEK(order_date) = '6', quantity, 0)) AS Friday,\n    SUM(IF(DAYOFWEEK(order_date) = '7', quantity, 0)) AS Saturday,\n    SUM(IF(DAYOFWEEK(order_date) = '1', quantity, 0)) AS Sunday\nFROM Orders AS o\nRIGHT JOIN Items AS i ON o.item_id = i.item_id\nGROUP BY category\nORDER BY category;"
+ },
+ {
+  "n": 1635,
+  "difficulty": "Hard",
+  "title": "Hopper Company Queries I",
+  "url": "https://leetcode.com/problems/hopper-company-queries-i",
+  "companies": [
+   "Uber"
+  ],
+  "schemas": [
+   {
+    "name": "Drivers",
+    "columns": [
+     {
+      "name": "driver_id",
+      "type": "int"
+     },
+     {
+      "name": "join_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "driver_id is the primary key (column with unique values) for this table.",
+     "Each row of this table contains the driver's ID and the date they joined the Hopper company."
+    ]
+   },
+   {
+    "name": "Rides",
+    "columns": [
+     {
+      "name": "ride_id",
+      "type": "int"
+     },
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "requested_at",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "ride_id is the primary key (column with unique values) for this table.",
+     "Each row of this table contains the ID of a ride, the user's ID that requested it, and the day they requested it.",
+     "There may be some ride requests in this table that were not accepted."
+    ]
+   },
+   {
+    "name": "AcceptedRides",
+    "columns": [
+     {
+      "name": "ride_id",
+      "type": "int"
+     },
+     {
+      "name": "driver_id",
+      "type": "int"
+     },
+     {
+      "name": "ride_distance",
+      "type": "int"
+     },
+     {
+      "name": "ride_duration",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "ride_id is the primary key (column with unique values) for this table.",
+     "Each row of this table contains some information about an accepted ride.",
+     "It is guaranteed that each accepted ride exists in the Rides table."
+    ]
+   }
+  ],
+  "input": {
+   "Drivers": {
+    "columns": [
+     "driver_id",
+     "join_date"
+    ],
+    "rows": [
+     [
+      "10",
+      "2019-12-10"
+     ],
+     [
+      "8",
+      "2020-1-13"
+     ],
+     [
+      "5",
+      "2020-2-16"
+     ],
+     [
+      "7",
+      "2020-3-8"
+     ],
+     [
+      "4",
+      "2020-5-17"
+     ],
+     [
+      "1",
+      "2020-10-24"
+     ],
+     [
+      "6",
+      "2021-1-5"
+     ]
+    ]
+   },
+   "Rides": {
+    "columns": [
+     "ride_id",
+     "user_id",
+     "requested_at"
+    ],
+    "rows": [
+     [
+      "6",
+      "75",
+      "2019-12-9"
+     ],
+     [
+      "1",
+      "54",
+      "2020-2-9"
+     ],
+     [
+      "10",
+      "63",
+      "2020-3-4"
+     ],
+     [
+      "19",
+      "39",
+      "2020-4-6"
+     ],
+     [
+      "3",
+      "41",
+      "2020-6-3"
+     ],
+     [
+      "13",
+      "52",
+      "2020-6-22"
+     ],
+     [
+      "7",
+      "69",
+      "2020-7-16"
+     ],
+     [
+      "17",
+      "70",
+      "2020-8-25"
+     ],
+     [
+      "20",
+      "81",
+      "2020-11-2"
+     ],
+     [
+      "5",
+      "57",
+      "2020-11-9"
+     ],
+     [
+      "2",
+      "42",
+      "2020-12-9"
+     ],
+     [
+      "11",
+      "68",
+      "2021-1-11"
+     ],
+     [
+      "15",
+      "32",
+      "2021-1-17"
+     ],
+     [
+      "12",
+      "11",
+      "2021-1-19"
+     ],
+     [
+      "14",
+      "18",
+      "2021-1-27"
+     ]
+    ]
+   },
+   "AcceptedRides": {
+    "columns": [
+     "ride_id",
+     "driver_id",
+     "ride_distance",
+     "ride_duration"
+    ],
+    "rows": [
+     [
+      "10",
+      "10",
+      "63",
+      "38"
+     ],
+     [
+      "13",
+      "10",
+      "73",
+      "96"
+     ],
+     [
+      "7",
+      "8",
+      "100",
+      "28"
+     ],
+     [
+      "17",
+      "7",
+      "119",
+      "68"
+     ],
+     [
+      "20",
+      "1",
+      "121",
+      "92"
+     ],
+     [
+      "5",
+      "7",
+      "42",
+      "101"
+     ],
+     [
+      "2",
+      "4",
+      "6",
+      "38"
+     ],
+     [
+      "11",
+      "8",
+      "37",
+      "43"
+     ],
+     [
+      "15",
+      "8",
+      "108",
+      "82"
+     ],
+     [
+      "12",
+      "8",
+      "38",
+      "34"
+     ],
+     [
+      "14",
+      "1",
+      "90",
+      "74"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "month",
+    "active_drivers",
+    "accepted_rides"
+   ],
+   "rows": [
+    [
+     "1",
+     "2",
+     "0"
+    ],
+    [
+     "2",
+     "3",
+     "0"
+    ],
+    [
+     "3",
+     "4",
+     "1"
+    ],
+    [
+     "4",
+     "4",
+     "0"
+    ],
+    [
+     "5",
+     "5",
+     "0"
+    ],
+    [
+     "6",
+     "5",
+     "1"
+    ],
+    [
+     "7",
+     "5",
+     "1"
+    ],
+    [
+     "8",
+     "5",
+     "1"
+    ],
+    [
+     "9",
+     "5",
+     "0"
+    ],
+    [
+     "10",
+     "6",
+     "0"
+    ],
+    [
+     "11",
+     "6",
+     "2"
+    ],
+    [
+     "12",
+     "6",
+     "1"
+    ]
+   ]
+  },
+  "solution": "WITH RECURSIVE months AS (\n  SELECT 1 AS month UNION ALL SELECT month + 1 FROM months WHERE month < 12\n)\nSELECT m.month,\n       (SELECT COUNT(*) FROM Drivers d\n        WHERE d.join_date < DATE_ADD(MAKEDATE(2020, 1), INTERVAL m.month MONTH)) AS active_drivers,\n       (SELECT COUNT(*) FROM AcceptedRides a JOIN Rides r ON r.ride_id = a.ride_id\n        WHERE YEAR(r.requested_at) = 2020 AND MONTH(r.requested_at) = m.month) AS accepted_rides\nFROM months m\nORDER BY m.month;",
+  "solution_note": "rewritten to follow MySQL ONLY_FULL_GROUP_BY"
+ },
+ {
+  "n": 1645,
+  "difficulty": "Hard",
+  "title": "Hopper Company Queries II",
+  "url": "https://leetcode.com/problems/hopper-company-queries-ii",
+  "companies": [
+   "Uber"
+  ],
+  "schemas": [
+   {
+    "name": "Drivers",
+    "columns": [
+     {
+      "name": "driver_id",
+      "type": "int"
+     },
+     {
+      "name": "join_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "driver_id is the column with unique values for this table.",
+     "Each row of this table contains the driver's ID and the date they joined the Hopper company."
+    ]
+   },
+   {
+    "name": "Rides",
+    "columns": [
+     {
+      "name": "ride_id",
+      "type": "int"
+     },
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "requested_at",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "ride_id is the column with unique values for this table.",
+     "Each row of this table contains the ID of a ride, the user's ID that requested it, and the day they requested it.",
+     "There may be some ride requests in this table that were not accepted."
+    ]
+   },
+   {
+    "name": "AcceptedRides",
+    "columns": [
+     {
+      "name": "ride_id",
+      "type": "int"
+     },
+     {
+      "name": "driver_id",
+      "type": "int"
+     },
+     {
+      "name": "ride_distance",
+      "type": "int"
+     },
+     {
+      "name": "ride_duration",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "ride_id is the column with unique values for this table.",
+     "Each row of this table contains some information about an accepted ride.",
+     "It is guaranteed that each accepted ride exists in the Rides table."
+    ]
+   }
+  ],
+  "input": {
+   "Drivers": {
+    "columns": [
+     "driver_id",
+     "join_date"
+    ],
+    "rows": [
+     [
+      "10",
+      "2019-12-10"
+     ],
+     [
+      "8",
+      "2020-1-13"
+     ],
+     [
+      "5",
+      "2020-2-16"
+     ],
+     [
+      "7",
+      "2020-3-8"
+     ],
+     [
+      "4",
+      "2020-5-17"
+     ],
+     [
+      "1",
+      "2020-10-24"
+     ],
+     [
+      "6",
+      "2021-1-5"
+     ]
+    ]
+   },
+   "Rides": {
+    "columns": [
+     "ride_id",
+     "user_id",
+     "requested_at"
+    ],
+    "rows": [
+     [
+      "6",
+      "75",
+      "2019-12-9"
+     ],
+     [
+      "1",
+      "54",
+      "2020-2-9"
+     ],
+     [
+      "10",
+      "63",
+      "2020-3-4"
+     ],
+     [
+      "19",
+      "39",
+      "2020-4-6"
+     ],
+     [
+      "3",
+      "41",
+      "2020-6-3"
+     ],
+     [
+      "13",
+      "52",
+      "2020-6-22"
+     ],
+     [
+      "7",
+      "69",
+      "2020-7-16"
+     ],
+     [
+      "17",
+      "70",
+      "2020-8-25"
+     ],
+     [
+      "20",
+      "81",
+      "2020-11-2"
+     ],
+     [
+      "5",
+      "57",
+      "2020-11-9"
+     ],
+     [
+      "2",
+      "42",
+      "2020-12-9"
+     ],
+     [
+      "11",
+      "68",
+      "2021-1-11"
+     ],
+     [
+      "15",
+      "32",
+      "2021-1-17"
+     ],
+     [
+      "12",
+      "11",
+      "2021-1-19"
+     ],
+     [
+      "14",
+      "18",
+      "2021-1-27"
+     ]
+    ]
+   },
+   "AcceptedRides": {
+    "columns": [
+     "ride_id",
+     "driver_id",
+     "ride_distance",
+     "ride_duration"
+    ],
+    "rows": [
+     [
+      "10",
+      "10",
+      "63",
+      "38"
+     ],
+     [
+      "13",
+      "10",
+      "73",
+      "96"
+     ],
+     [
+      "7",
+      "8",
+      "100",
+      "28"
+     ],
+     [
+      "17",
+      "7",
+      "119",
+      "68"
+     ],
+     [
+      "20",
+      "1",
+      "121",
+      "92"
+     ],
+     [
+      "5",
+      "7",
+      "42",
+      "101"
+     ],
+     [
+      "2",
+      "4",
+      "6",
+      "38"
+     ],
+     [
+      "11",
+      "8",
+      "37",
+      "43"
+     ],
+     [
+      "15",
+      "8",
+      "108",
+      "82"
+     ],
+     [
+      "12",
+      "8",
+      "38",
+      "34"
+     ],
+     [
+      "14",
+      "1",
+      "90",
+      "74"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "month",
+    "working_percentage"
+   ],
+   "rows": [
+    [
+     "1",
+     "0.00"
+    ],
+    [
+     "2",
+     "0.00"
+    ],
+    [
+     "3",
+     "25.00"
+    ],
+    [
+     "4",
+     "0.00"
+    ],
+    [
+     "5",
+     "0.00"
+    ],
+    [
+     "6",
+     "20.00"
+    ],
+    [
+     "7",
+     "20.00"
+    ],
+    [
+     "8",
+     "20.00"
+    ],
+    [
+     "9",
+     "0.00"
+    ],
+    [
+     "10",
+     "0.00"
+    ],
+    [
+     "11",
+     "33.33"
+    ],
+    [
+     "12",
+     "16.67"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH RECURSIVE\n    Month AS (\n        SELECT 1 AS month\n        UNION\n        SELECT month + 1\n        FROM Month\n        WHERE month < 12\n    ),\n    S AS (\n        SELECT month, driver_id, join_date\n        FROM Month AS m\n        LEFT JOIN Drivers AS d\n            ON YEAR(d.join_date) < 2020\n            OR (YEAR(d.join_date) = 2020 AND MONTH(d.join_date) <= month)\n    ),\n    T AS (\n        SELECT driver_id, requested_at\n        FROM Rides\n        JOIN AcceptedRides USING (ride_id)\n        WHERE YEAR(requested_at) = 2020\n    )\nSELECT\n    month,\n    IFNULL(\n        ROUND(COUNT(DISTINCT t.driver_id) * 100 / COUNT(DISTINCT s.driver_id), 2),\n        0\n    ) AS working_percentage\nFROM S AS s\nLEFT JOIN T AS t\n    ON s.driver_id = t.driver_id\n    AND s.join_date <= t.requested_at\n    AND s.month = MONTH(t.requested_at)\nGROUP BY 1;"
+ },
+ {
+  "n": 1651,
+  "difficulty": "Hard",
+  "title": "Hopper Company Queries III",
+  "url": "https://leetcode.com/problems/hopper-company-queries-iii",
+  "companies": [
+   "Uber"
+  ],
+  "schemas": [
+   {
+    "name": "Drivers",
+    "columns": [
+     {
+      "name": "driver_id",
+      "type": "int"
+     },
+     {
+      "name": "join_date",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "driver_id is the column with unique values for this table.",
+     "Each row of this table contains the driver's ID and the date they joined the Hopper company."
+    ]
+   },
+   {
+    "name": "Rides",
+    "columns": [
+     {
+      "name": "ride_id",
+      "type": "int"
+     },
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "requested_at",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "ride_id is the column with unique values for this table.",
+     "Each row of this table contains the ID of a ride, the user's ID that requested it, and the day they requested it.",
+     "There may be some ride requests in this table that were not accepted."
+    ]
+   },
+   {
+    "name": "AcceptedRides",
+    "columns": [
+     {
+      "name": "ride_id",
+      "type": "int"
+     },
+     {
+      "name": "driver_id",
+      "type": "int"
+     },
+     {
+      "name": "ride_distance",
+      "type": "int"
+     },
+     {
+      "name": "ride_duration",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "ride_id is the column with unique values for this table.",
+     "Each row of this table contains some information about an accepted ride.",
+     "It is guaranteed that each accepted ride exists in the Rides table."
+    ]
+   }
+  ],
+  "input": {
+   "Drivers": {
+    "columns": [
+     "driver_id",
+     "join_date"
+    ],
+    "rows": [
+     [
+      "10",
+      "2019-12-10"
+     ],
+     [
+      "8",
+      "2020-1-13"
+     ],
+     [
+      "5",
+      "2020-2-16"
+     ],
+     [
+      "7",
+      "2020-3-8"
+     ],
+     [
+      "4",
+      "2020-5-17"
+     ],
+     [
+      "1",
+      "2020-10-24"
+     ],
+     [
+      "6",
+      "2021-1-5"
+     ]
+    ]
+   },
+   "Rides": {
+    "columns": [
+     "ride_id",
+     "user_id",
+     "requested_at"
+    ],
+    "rows": [
+     [
+      "6",
+      "75",
+      "2019-12-9"
+     ],
+     [
+      "1",
+      "54",
+      "2020-2-9"
+     ],
+     [
+      "10",
+      "63",
+      "2020-3-4"
+     ],
+     [
+      "19",
+      "39",
+      "2020-4-6"
+     ],
+     [
+      "3",
+      "41",
+      "2020-6-3"
+     ],
+     [
+      "13",
+      "52",
+      "2020-6-22"
+     ],
+     [
+      "7",
+      "69",
+      "2020-7-16"
+     ],
+     [
+      "17",
+      "70",
+      "2020-8-25"
+     ],
+     [
+      "20",
+      "81",
+      "2020-11-2"
+     ],
+     [
+      "5",
+      "57",
+      "2020-11-9"
+     ],
+     [
+      "2",
+      "42",
+      "2020-12-9"
+     ],
+     [
+      "11",
+      "68",
+      "2021-1-11"
+     ],
+     [
+      "15",
+      "32",
+      "2021-1-17"
+     ],
+     [
+      "12",
+      "11",
+      "2021-1-19"
+     ],
+     [
+      "14",
+      "18",
+      "2021-1-27"
+     ]
+    ]
+   },
+   "AcceptedRides": {
+    "columns": [
+     "ride_id",
+     "driver_id",
+     "ride_distance",
+     "ride_duration"
+    ],
+    "rows": [
+     [
+      "10",
+      "10",
+      "63",
+      "38"
+     ],
+     [
+      "13",
+      "10",
+      "73",
+      "96"
+     ],
+     [
+      "7",
+      "8",
+      "100",
+      "28"
+     ],
+     [
+      "17",
+      "7",
+      "119",
+      "68"
+     ],
+     [
+      "20",
+      "1",
+      "121",
+      "92"
+     ],
+     [
+      "5",
+      "7",
+      "42",
+      "101"
+     ],
+     [
+      "2",
+      "4",
+      "6",
+      "38"
+     ],
+     [
+      "11",
+      "8",
+      "37",
+      "43"
+     ],
+     [
+      "15",
+      "8",
+      "108",
+      "82"
+     ],
+     [
+      "12",
+      "8",
+      "38",
+      "34"
+     ],
+     [
+      "14",
+      "1",
+      "90",
+      "74"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "month",
+    "average_ride_distance",
+    "average_ride_duration"
+   ],
+   "rows": [
+    [
+     "1",
+     "21.00",
+     "12.67"
+    ],
+    [
+     "2",
+     "21.00",
+     "12.67"
+    ],
+    [
+     "3",
+     "21.00",
+     "12.67"
+    ],
+    [
+     "4",
+     "24.33",
+     "32.00"
+    ],
+    [
+     "5",
+     "57.67",
+     "41.33"
+    ],
+    [
+     "6",
+     "97.33",
+     "64.00"
+    ],
+    [
+     "7",
+     "73.00",
+     "32.00"
+    ],
+    [
+     "8",
+     "39.67",
+     "22.67"
+    ],
+    [
+     "9",
+     "54.33",
+     "64.33"
+    ],
+    [
+     "10",
+     "56.33",
+     "77.00"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH RECURSIVE\n    Months AS (\n        SELECT 1 AS month\n        UNION ALL\n        SELECT month + 1\n        FROM Months\n        WHERE month < 12\n    ),\n    Ride AS (\n        SELECT\n            month,\n            SUM(IFNULL(ride_distance, 0)) AS ride_distance,\n            SUM(IFNULL(ride_duration, 0)) AS ride_duration\n        FROM Months AS m\n        LEFT JOIN Rides AS r ON month = MONTH(requested_at) AND YEAR(requested_at) = 2020\n        LEFT JOIN AcceptedRides AS a ON r.ride_id = a.ride_id\n        GROUP BY month\n    )\nSELECT\n    month,\n    ROUND(\n        AVG(ride_distance) OVER (\n            ORDER BY month\n            ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING\n        ),\n        2\n    ) AS average_ride_distance,\n    ROUND(\n        AVG(ride_duration) OVER (\n            ORDER BY month\n            ROWS BETWEEN CURRENT ROW AND 2 FOLLOWING\n        ),\n        2\n    ) AS average_ride_duration\nFROM Ride\nORDER BY month\nLIMIT 10;"
+ },
+ {
+  "n": 1767,
+  "difficulty": "Hard",
+  "title": "Find the Subtasks That Did Not Execute",
+  "url": "https://leetcode.com/problems/find-the-subtasks-that-did-not-execute",
+  "companies": [
+   "Google"
+  ],
+  "schemas": [
+   {
+    "name": "Tasks",
+    "columns": [
+     {
+      "name": "task_id",
+      "type": "int"
+     },
+     {
+      "name": "subtasks_count",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "task_id is the column with unique values for this table.",
+     "Each row in this table indicates that task_id was divided into subtasks_count subtasks labeled from 1 to subtasks_count.",
+     "It is guaranteed that 2 <= subtasks_count <= 20."
+    ]
+   },
+   {
+    "name": "Executed",
+    "columns": [
+     {
+      "name": "task_id",
+      "type": "int"
+     },
+     {
+      "name": "subtask_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(task_id, subtask_id) is the combination of columns with unique values for this table.",
+     "Each row in this table indicates that for the task task_id, the subtask with ID subtask_id was executed successfully.",
+     "It is <strong>guaranteed</strong> that subtask_id <= subtasks_count for each task_id."
+    ]
+   }
+  ],
+  "input": {
+   "Tasks": {
+    "columns": [
+     "task_id",
+     "subtasks_count"
+    ],
+    "rows": [
+     [
+      "1",
+      "3"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "4"
+     ]
+    ]
+   },
+   "Executed": {
+    "columns": [
+     "task_id",
+     "subtask_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "3",
+      "2"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "3",
+      "4"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "task_id",
+    "subtask_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "3"
+    ],
+    [
+     "2",
+     "1"
+    ],
+    [
+     "2",
+     "2"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH RECURSIVE\n    T(task_id, subtask_id) AS (\n        SELECT\n            task_id,\n            subtasks_count\n        FROM Tasks\n        UNION ALL\n        SELECT\n            task_id,\n            subtask_id - 1\n        FROM t\n        WHERE subtask_id > 1\n    )\nSELECT T.*\nFROM T\nLEFT JOIN Executed USING (task_id, subtask_id)\nWHERE Executed.subtask_id IS NULL;"
+ },
+ {
+  "n": 1892,
+  "difficulty": "Hard",
+  "title": "Page Recommendations II",
+  "url": "https://leetcode.com/problems/page-recommendations-ii",
+  "companies": [
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Friendship",
+    "columns": [
+     {
+      "name": "user1_id",
+      "type": "int"
+     },
+     {
+      "name": "user2_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(user1_id, user2_id) is the primary key (combination of columns with unique values) for this table.",
+     "Each row of this table indicates that the users user1_id and user2_id are friends."
+    ]
+   },
+   {
+    "name": "Likes",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "page_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(user_id, page_id) is the primary key (combination of columns with unique values) for this table.",
+     "Each row of this table indicates that user_id likes page_id."
+    ]
+   }
+  ],
+  "input": {
+   "Friendship": {
+    "columns": [
+     "user1_id",
+     "user2_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "1",
+      "3"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "2",
+      "3"
+     ],
+     [
+      "2",
+      "4"
+     ],
+     [
+      "2",
+      "5"
+     ],
+     [
+      "6",
+      "1"
+     ]
+    ]
+   },
+   "Likes": {
+    "columns": [
+     "user_id",
+     "page_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "88"
+     ],
+     [
+      "2",
+      "23"
+     ],
+     [
+      "3",
+      "24"
+     ],
+     [
+      "4",
+      "56"
+     ],
+     [
+      "5",
+      "11"
+     ],
+     [
+      "6",
+      "33"
+     ],
+     [
+      "2",
+      "77"
+     ],
+     [
+      "3",
+      "77"
+     ],
+     [
+      "6",
+      "88"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "user_id",
+    "page_id",
+    "friends_likes"
+   ],
+   "rows": [
+    [
+     "1",
+     "77",
+     "2"
+    ],
+    [
+     "1",
+     "23",
+     "1"
+    ],
+    [
+     "1",
+     "24",
+     "1"
+    ],
+    [
+     "1",
+     "56",
+     "1"
+    ],
+    [
+     "1",
+     "33",
+     "1"
+    ],
+    [
+     "2",
+     "24",
+     "1"
+    ],
+    [
+     "2",
+     "56",
+     "1"
+    ],
+    [
+     "2",
+     "11",
+     "1"
+    ],
+    [
+     "2",
+     "88",
+     "1"
+    ],
+    [
+     "3",
+     "88",
+     "1"
+    ],
+    [
+     "3",
+     "23",
+     "1"
+    ],
+    [
+     "4",
+     "88",
+     "1"
+    ],
+    [
+     "4",
+     "77",
+     "1"
+    ],
+    [
+     "4",
+     "23",
+     "1"
+    ],
+    [
+     "5",
+     "77",
+     "1"
+    ],
+    [
+     "5",
+     "23",
+     "1"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    S AS (\n        SELECT * FROM Friendship\n        UNION\n        SELECT user2_id, user1_id FROM Friendship\n    )\nSELECT user1_id AS user_id, page_id, COUNT(1) AS friends_likes\nFROM S AS s\nLEFT JOIN Likes AS l ON s.user2_id = l.user_id\nWHERE\n    NOT EXISTS (\n        SELECT 1\n        FROM Likes AS l2\n        WHERE user1_id = l2.user_id AND l.page_id = l2.page_id\n    )\nGROUP BY user1_id, page_id;"
+ },
+ {
+  "n": 1917,
+  "difficulty": "Hard",
+  "title": "Leetcodify Friends Recommendations",
+  "url": "https://leetcode.com/problems/leetcodify-friends-recommendations",
+  "companies": [
+   "Spotify"
+  ],
+  "schemas": [
+   {
+    "name": "Listens",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "song_id",
+      "type": "int"
+     },
+     {
+      "name": "day",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "This table may contain duplicates (In other words, there is no primary key for this table in SQL).",
+     "Each row of this table indicates that the user user_id listened to the song song_id on the day day."
+    ]
+   },
+   {
+    "name": "Friendship",
+    "columns": [
+     {
+      "name": "user1_id",
+      "type": "int"
+     },
+     {
+      "name": "user2_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "In SQL,(user1_id, user2_id) is the primary key for this table.",
+     "Each row of this table indicates that the users user1_id and user2_id are friends.",
+     "Note that user1_id < user2_id."
+    ]
+   }
+  ],
+  "input": {
+   "Listens": {
+    "columns": [
+     "user_id",
+     "song_id",
+     "day"
+    ],
+    "rows": [
+     [
+      "1",
+      "10",
+      "2021-03-15"
+     ],
+     [
+      "1",
+      "11",
+      "2021-03-15"
+     ],
+     [
+      "1",
+      "12",
+      "2021-03-15"
+     ],
+     [
+      "2",
+      "10",
+      "2021-03-15"
+     ],
+     [
+      "2",
+      "11",
+      "2021-03-15"
+     ],
+     [
+      "2",
+      "12",
+      "2021-03-15"
+     ],
+     [
+      "3",
+      "10",
+      "2021-03-15"
+     ],
+     [
+      "3",
+      "11",
+      "2021-03-15"
+     ],
+     [
+      "3",
+      "12",
+      "2021-03-15"
+     ],
+     [
+      "4",
+      "10",
+      "2021-03-15"
+     ],
+     [
+      "4",
+      "11",
+      "2021-03-15"
+     ],
+     [
+      "4",
+      "13",
+      "2021-03-15"
+     ],
+     [
+      "5",
+      "10",
+      "2021-03-16"
+     ],
+     [
+      "5",
+      "11",
+      "2021-03-16"
+     ],
+     [
+      "5",
+      "12",
+      "2021-03-16"
+     ]
+    ]
+   },
+   "Friendship": {
+    "columns": [
+     "user1_id",
+     "user2_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "user_id",
+    "recommended_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "3"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "1"
+    ],
+    [
+     "3",
+     "2"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    T AS (\n        SELECT user1_id, user2_id FROM Friendship\n        UNION\n        SELECT user2_id AS user1_id, user1_id AS user2_id FROM Friendship\n    )\nSELECT DISTINCT l1.user_id, l2.user_id AS recommended_id\nFROM\n    Listens AS l1,\n    Listens AS l2\nWHERE\n    l1.day = l2.day\n    AND l1.song_id = l2.song_id\n    AND l1.user_id != l2.user_id\n    AND NOT EXISTS (\n        SELECT 1\n        FROM T AS t\n        WHERE l1.user_id = t.user1_id AND l2.user_id = t.user2_id\n    )\nGROUP BY l1.day, l1.user_id, l2.user_id\nHAVING COUNT(DISTINCT l1.song_id) >= 3;"
+ },
+ {
+  "n": 1919,
+  "difficulty": "Hard",
+  "title": "Leetcodify Similar Friends",
+  "url": "https://leetcode.com/problems/leetcodify-similar-friends",
+  "companies": [
+   "Spotify"
+  ],
+  "schemas": [
+   {
+    "name": "Listens",
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "int"
+     },
+     {
+      "name": "song_id",
+      "type": "int"
+     },
+     {
+      "name": "day",
+      "type": "date"
+     }
+    ],
+    "notes": [
+     "This table may contain duplicate rows.",
+     "Each row of this table indicates that the user user_id listened to the song song_id on the day day."
+    ]
+   },
+   {
+    "name": "Friendship",
+    "columns": [
+     {
+      "name": "user1_id",
+      "type": "int"
+     },
+     {
+      "name": "user2_id",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "(user1_id, user2_id) is the primary key (combination of columns with unique values) for this table.",
+     "Each row of this table indicates that the users user1_id and user2_id are friends.",
+     "Note that user1_id < user2_id."
+    ]
+   }
+  ],
+  "input": {
+   "Listens": {
+    "columns": [
+     "user_id",
+     "song_id",
+     "day"
+    ],
+    "rows": [
+     [
+      "1",
+      "10",
+      "2021-03-15"
+     ],
+     [
+      "1",
+      "11",
+      "2021-03-15"
+     ],
+     [
+      "1",
+      "12",
+      "2021-03-15"
+     ],
+     [
+      "2",
+      "10",
+      "2021-03-15"
+     ],
+     [
+      "2",
+      "11",
+      "2021-03-15"
+     ],
+     [
+      "2",
+      "12",
+      "2021-03-15"
+     ],
+     [
+      "3",
+      "10",
+      "2021-03-15"
+     ],
+     [
+      "3",
+      "11",
+      "2021-03-15"
+     ],
+     [
+      "3",
+      "12",
+      "2021-03-15"
+     ],
+     [
+      "4",
+      "10",
+      "2021-03-15"
+     ],
+     [
+      "4",
+      "11",
+      "2021-03-15"
+     ],
+     [
+      "4",
+      "13",
+      "2021-03-15"
+     ],
+     [
+      "5",
+      "10",
+      "2021-03-16"
+     ],
+     [
+      "5",
+      "11",
+      "2021-03-16"
+     ],
+     [
+      "5",
+      "12",
+      "2021-03-16"
+     ]
+    ]
+   },
+   "Friendship": {
+    "columns": [
+     "user1_id",
+     "user2_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "2",
+      "4"
+     ],
+     [
+      "2",
+      "5"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "user1_id",
+    "user2_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT DISTINCT user1_id, user2_id\nFROM Friendship AS f\nLEFT JOIN Listens AS l1 ON user1_id = l1.user_id\nLEFT JOIN Listens AS l2 ON user2_id = l2.user_id\nWHERE l1.song_id = l2.song_id AND l1.day = l2.day\nGROUP BY 1, 2, l1.day\nHAVING COUNT(DISTINCT l1.song_id) >= 3;"
+ },
+ {
+  "n": 1972,
+  "difficulty": "Hard",
+  "title": "First and Last Call On the Same Day",
+  "url": "https://leetcode.com/problems/first-and-last-call-on-the-same-day",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Calls",
+    "columns": [
+     {
+      "name": "caller_id",
+      "type": "int"
+     },
+     {
+      "name": "recipient_id",
+      "type": "int"
+     },
+     {
+      "name": "call_time",
+      "type": "datetime"
+     }
+    ],
+    "notes": [
+     "(caller_id, recipient_id, call_time) is the primary key (combination of columns with unique values) for this table.",
+     "Each row contains information about the time of a phone call between caller_id and recipient_id."
+    ]
+   }
+  ],
+  "input": {
+   "Calls": {
+    "columns": [
+     "caller_id",
+     "recipient_id",
+     "call_time"
+    ],
+    "rows": [
+     [
+      "8",
+      "4",
+      "2021-08-24 17:46:07"
+     ],
+     [
+      "4",
+      "8",
+      "2021-08-24 19:57:13"
+     ],
+     [
+      "5",
+      "1",
+      "2021-08-11 05:28:44"
+     ],
+     [
+      "8",
+      "3",
+      "2021-08-17 04:04:15"
+     ],
+     [
+      "11",
+      "3",
+      "2021-08-17 13:07:00"
+     ],
+     [
+      "8",
+      "11",
+      "2021-08-17 22:22:22"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "user_id"
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     "4"
+    ],
+    [
+     "5"
+    ],
+    [
+     "8"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    s AS (\n        SELECT *\n        FROM Calls\n        UNION ALL\n        SELECT\n            recipient_id,\n            caller_id,\n            call_time\n        FROM Calls\n    ),\n    t AS (\n        SELECT\n            caller_id AS user_id,\n            FIRST_VALUE(recipient_id) OVER (\n                PARTITION BY DATE_FORMAT(call_time, '%Y-%m-%d'), caller_id\n                ORDER BY call_time ASC\n            ) AS first,\n            FIRST_VALUE(recipient_id) OVER (\n                PARTITION BY DATE_FORMAT(call_time, '%Y-%m-%d'), caller_id\n                ORDER BY call_time DESC\n            ) AS last\n        FROM s\n    )\nSELECT DISTINCT user_id\nFROM t\nWHERE first = last;"
+ },
+ {
+  "n": 2173,
+  "difficulty": "Hard",
+  "title": "Longest Winning Streak",
+  "url": "https://leetcode.com/problems/longest-winning-streak",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Matches",
+    "columns": [
+     {
+      "name": "player_id",
+      "type": "int"
+     },
+     {
+      "name": "match_day",
+      "type": "date"
+     },
+     {
+      "name": "result",
+      "type": "enum"
+     }
+    ],
+    "notes": [
+     "(player_id, match_day) is the primary key (combination of columns with unique values) for this table.",
+     "Each row of this table contains the ID of a player, the day of the match they played, and the result of that match.",
+     "The result column is an ENUM (category) type of ('Win', 'Draw', 'Lose')."
+    ]
+   }
+  ],
+  "input": {
+   "Matches": {
+    "columns": [
+     "player_id",
+     "match_day",
+     "result"
+    ],
+    "rows": [
+     [
+      "1",
+      "2022-01-17",
+      "Win"
+     ],
+     [
+      "1",
+      "2022-01-18",
+      "Win"
+     ],
+     [
+      "1",
+      "2022-01-25",
+      "Win"
+     ],
+     [
+      "1",
+      "2022-01-31",
+      "Draw"
+     ],
+     [
+      "1",
+      "2022-02-08",
+      "Win"
+     ],
+     [
+      "2",
+      "2022-02-06",
+      "Lose"
+     ],
+     [
+      "2",
+      "2022-02-08",
+      "Lose"
+     ],
+     [
+      "3",
+      "2022-03-30",
+      "Win"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "player_id",
+    "longest_streak"
+   ],
+   "rows": [
+    [
+     "1",
+     "3"
+    ],
+    [
+     "2",
+     "0"
+    ],
+    [
+     "3",
+     "1"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    S AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY player_id\n                ORDER BY match_day\n            ) - ROW_NUMBER() OVER (\n                PARTITION BY player_id, result\n                ORDER BY match_day\n            ) AS rk\n        FROM Matches\n    ),\n    T AS (\n        SELECT player_id, SUM(result = 'Win') AS s\n        FROM S\n        GROUP BY player_id, rk\n    )\nSELECT player_id, MAX(s) AS longest_streak\nFROM T\nGROUP BY player_id;"
+ },
+ {
+  "n": 2199,
+  "difficulty": "Hard",
+  "title": "Finding the Topic of Each Post",
+  "url": "https://leetcode.com/problems/finding-the-topic-of-each-post",
+  "companies": [
+   "Meta"
+  ],
+  "schemas": [
+   {
+    "name": "Keywords",
+    "columns": [
+     {
+      "name": "topic_id",
+      "type": "int"
+     },
+     {
+      "name": "word",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "(topic_id, word) is the primary key (combination of columns with unique values) for this table.",
+     "Each row of this table contains the id of a topic and a word that is used to express this topic.",
+     "There may be more than one word to express the same topic and one word may be used to express multiple topics."
+    ]
+   },
+   {
+    "name": "Posts",
+    "columns": [
+     {
+      "name": "post_id",
+      "type": "int"
+     },
+     {
+      "name": "content",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "post_id is the primary key (column with unique values) for this table.",
+     "Each row of this table contains the ID of a post and its content.",
+     "Content will consist only of English letters and spaces."
+    ]
+   }
+  ],
+  "input": {
+   "Keywords": {
+    "columns": [
+     "topic_id",
+     "word"
+    ],
+    "rows": [
+     [
+      "1",
+      "handball"
+     ],
+     [
+      "1",
+      "football"
+     ],
+     [
+      "3",
+      "WAR"
+     ],
+     [
+      "2",
+      "Vaccine"
+     ]
+    ]
+   },
+   "Posts": {
+    "columns": [
+     "post_id",
+     "content"
+    ],
+    "rows": [
+     [
+      "1",
+      "We call it soccer They call it football hahaha"
+     ],
+     [
+      "2",
+      "Americans prefer basketball while Europeans love handball and football"
+     ],
+     [
+      "3",
+      "stop the war and play handball"
+     ],
+     [
+      "4",
+      "warning I planted some flowers this morning and then got vaccinated"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "post_id",
+    "topic"
+   ],
+   "rows": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "1"
+    ],
+    [
+     "3",
+     "1,3"
+    ],
+    [
+     "4",
+     "Ambiguous!"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nSELECT\n    post_id,\n    IFNULL(GROUP_CONCAT(DISTINCT topic_id), 'Ambiguous!') AS topic\nFROM Posts\nLEFT JOIN Keywords ON INSTR(CONCAT(' ', content, ' '), CONCAT(' ', word, ' ')) > 0\nGROUP BY post_id;"
+ },
+ {
+  "n": 2474,
+  "difficulty": "Hard",
+  "title": "Customers With Strictly Increasing Purchases",
+  "url": "https://leetcode.com/problems/customers-with-strictly-increasing-purchases",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Orders",
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "int"
+     },
+     {
+      "name": "customer_id",
+      "type": "int"
+     },
+     {
+      "name": "order_date",
+      "type": "date"
+     },
+     {
+      "name": "price",
+      "type": "int"
+     }
+    ],
+    "notes": [
+     "order_id is the column with unique values for this table.",
+     "Each row contains the id of an order, the id of customer that ordered it, the date of the order, and its price."
+    ]
+   }
+  ],
+  "input": {
+   "Orders": {
+    "columns": [
+     "order_id",
+     "customer_id",
+     "order_date",
+     "price"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "2019-07-01",
+      "1100"
+     ],
+     [
+      "2",
+      "1",
+      "2019-11-01",
+      "1200"
+     ],
+     [
+      "3",
+      "1",
+      "2020-05-26",
+      "3000"
+     ],
+     [
+      "4",
+      "1",
+      "2021-08-31",
+      "3100"
+     ],
+     [
+      "5",
+      "1",
+      "2022-12-07",
+      "4700"
+     ],
+     [
+      "6",
+      "2",
+      "2015-01-01",
+      "700"
+     ],
+     [
+      "7",
+      "2",
+      "2017-11-07",
+      "1000"
+     ],
+     [
+      "8",
+      "3",
+      "2017-01-01",
+      "900"
+     ],
+     [
+      "9",
+      "3",
+      "2018-11-07",
+      "900"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "customer_id"
+   ],
+   "rows": [
+    [
+     "1"
+    ]
+   ]
+  },
+  "solution": "WITH yearly AS (\n  SELECT customer_id, YEAR(order_date) AS yr, SUM(price) AS total\n  FROM Orders\n  GROUP BY customer_id, YEAR(order_date)\n),\nranked AS (\n  SELECT customer_id, yr - RANK() OVER (PARTITION BY customer_id ORDER BY total) AS grp\n  FROM yearly\n)\nSELECT customer_id\nFROM ranked\nGROUP BY customer_id\nHAVING COUNT(DISTINCT grp) = 1;",
+  "solution_note": "rewritten to follow MySQL ONLY_FULL_GROUP_BY"
+ },
+ {
+  "n": 3214,
+  "difficulty": "Hard",
+  "title": "Year on Year Growth Rate",
+  "url": "https://leetcode.com/problems/year-on-year-growth-rate",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "user_transactions",
+    "columns": [
+     {
+      "name": "transaction_id",
+      "type": "integer"
+     },
+     {
+      "name": "product_id",
+      "type": "integer"
+     },
+     {
+      "name": "spend",
+      "type": "decimal"
+     },
+     {
+      "name": "transaction_date",
+      "type": "datetime"
+     }
+    ],
+    "notes": [
+     "The transaction_id column uniquely identifies each row in this table.",
+     "Each row of this table contains the transaction ID, product ID, the spend amount, and the transaction date."
+    ]
+   }
+  ],
+  "input": {
+   "user_transactions": {
+    "columns": [
+     "transaction_id",
+     "product_id",
+     "spend",
+     "transaction_date"
+    ],
+    "rows": [
+     [
+      "1341",
+      "123424",
+      "1500.60",
+      "2019-12-31 12:00:00"
+     ],
+     [
+      "1423",
+      "123424",
+      "1000.20",
+      "2020-12-31 12:00:00"
+     ],
+     [
+      "1623",
+      "123424",
+      "1246.44",
+      "2021-12-31 12:00:00"
+     ],
+     [
+      "1322",
+      "123424",
+      "2145.32",
+      "2022-12-31 12:00:00"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "year",
+    "product_id",
+    "curr_year_spend",
+    "prev_year_spend",
+    "yoy_rate"
+   ],
+   "rows": [
+    [
+     "2019",
+     "123424",
+     "1500.60",
+     "NULL",
+     "NULL"
+    ],
+    [
+     "2020",
+     "123424",
+     "1000.20",
+     "1500.60",
+     "-33.35"
+    ],
+    [
+     "2021",
+     "123424",
+     "1246.44",
+     "1000.20",
+     "24.62"
+    ],
+    [
+     "2022",
+     "123424",
+     "2145.32",
+     "1246.44",
+     "72.12"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH\n    T AS (\n        SELECT product_id, YEAR(transaction_date) year, SUM(spend) curr_year_spend\n        FROM user_transactions\n        GROUP BY 1, 2\n    ),\n    S AS (\n        SELECT t1.year, t1.product_id, t1.curr_year_spend, t2.curr_year_spend prev_year_spend\n        FROM T t1\n        LEFT JOIN T t2 ON t1.product_id = t2.product_id AND t1.year = t2.year + 1\n    )\nSELECT\n    *,\n    ROUND((curr_year_spend - prev_year_spend) / prev_year_spend * 100, 2) yoy_rate\nFROM S\nORDER BY 2, 1;"
+ },
+ {
+  "n": 3482,
+  "difficulty": "Hard",
+  "title": "Analyze Organization Hierarchy",
+  "url": "https://leetcode.com/problems/analyze-organization-hierarchy",
+  "companies": [
+   "Amazon"
+  ],
+  "schemas": [
+   {
+    "name": "Employees",
+    "columns": [
+     {
+      "name": "employee_id",
+      "type": "int"
+     },
+     {
+      "name": "employee_name",
+      "type": "varchar"
+     },
+     {
+      "name": "manager_id",
+      "type": "int"
+     },
+     {
+      "name": "salary",
+      "type": "int"
+     },
+     {
+      "name": "department",
+      "type": "varchar"
+     }
+    ],
+    "notes": [
+     "employee_id is the unique key for this table.",
+     "Each row contains information about an employee, including their ID, name, their manager's ID, salary, and department.",
+     "manager_id is null for the top-level manager (CEO)."
+    ]
+   }
+  ],
+  "input": {
+   "Employees": {
+    "columns": [
+     "employee_id",
+     "employee_name",
+     "manager_id",
+     "salary",
+     "department"
+    ],
+    "rows": [
+     [
+      "1",
+      "Alice",
+      "null",
+      "12000",
+      "Executive"
+     ],
+     [
+      "2",
+      "Bob",
+      "1",
+      "10000",
+      "Sales"
+     ],
+     [
+      "3",
+      "Charlie",
+      "1",
+      "10000",
+      "Engineering"
+     ],
+     [
+      "4",
+      "David",
+      "2",
+      "7500",
+      "Sales"
+     ],
+     [
+      "5",
+      "Eva",
+      "2",
+      "7500",
+      "Sales"
+     ],
+     [
+      "6",
+      "Frank",
+      "3",
+      "9000",
+      "Engineering"
+     ],
+     [
+      "7",
+      "Grace",
+      "3",
+      "8500",
+      "Engineering"
+     ],
+     [
+      "8",
+      "Hank",
+      "4",
+      "6000",
+      "Sales"
+     ],
+     [
+      "9",
+      "Ivy",
+      "6",
+      "7000",
+      "Engineering"
+     ],
+     [
+      "10",
+      "Judy",
+      "6",
+      "7000",
+      "Engineering"
+     ]
+    ]
+   }
+  },
+  "output": {
+   "columns": [
+    "employee_id",
+    "employee_name",
+    "level",
+    "team_size",
+    "budget"
+   ],
+   "rows": [
+    [
+     "1",
+     "Alice",
+     "1",
+     "9",
+     "84500"
+    ],
+    [
+     "3",
+     "Charlie",
+     "2",
+     "4",
+     "41500"
+    ],
+    [
+     "2",
+     "Bob",
+     "2",
+     "3",
+     "31000"
+    ],
+    [
+     "6",
+     "Frank",
+     "3",
+     "2",
+     "23000"
+    ],
+    [
+     "4",
+     "David",
+     "3",
+     "1",
+     "13500"
+    ],
+    [
+     "7",
+     "Grace",
+     "3",
+     "0",
+     "8500"
+    ],
+    [
+     "5",
+     "Eva",
+     "3",
+     "0",
+     "7500"
+    ],
+    [
+     "9",
+     "Ivy",
+     "4",
+     "0",
+     "7000"
+    ],
+    [
+     "10",
+     "Judy",
+     "4",
+     "0",
+     "7000"
+    ],
+    [
+     "8",
+     "Hank",
+     "4",
+     "0",
+     "6000"
+    ]
+   ]
+  },
+  "solution": "# Write your MySQL query statement below\nWITH RECURSIVE\n    level_cte AS (\n        SELECT employee_id, manager_id, 1 AS level, salary FROM Employees\n        UNION ALL\n        SELECT a.employee_id, b.manager_id, level + 1, a.salary\n        FROM level_cte a\n        JOIN Employees b ON b.employee_id = a.manager_id\n    ),\n    employee_with_level AS (\n        SELECT a.employee_id, a.employee_name, a.salary, b.level\n        FROM\n            Employees a,\n            (SELECT employee_id, level FROM level_cte WHERE manager_id IS NULL) b\n        WHERE a.employee_id = b.employee_id\n    )\nSELECT\n    a.employee_id,\n    a.employee_name,\n    a.level,\n    COALESCE(b.team_size, 0) AS team_size,\n    a.salary + COALESCE(b.budget, 0) AS budget\nFROM employee_with_level a\nLEFT JOIN (\n    SELECT manager_id AS employee_id, COUNT(*) AS team_size, SUM(salary) AS budget\n    FROM level_cte\n    WHERE manager_id IS NOT NULL\n    GROUP BY manager_id\n) b\n    ON a.employee_id = b.employee_id\nORDER BY level, budget DESC, employee_name;"
+ }
+]

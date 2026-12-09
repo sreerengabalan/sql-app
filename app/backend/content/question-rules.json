@@ -1,0 +1,1542 @@
+{
+ "E01": [
+  {
+   "kind": "keep",
+   "text": "products.is_discontinued = 0"
+  },
+  {
+   "kind": "sort",
+   "text": "list_price descending, then product_id ascending"
+  }
+ ],
+ "E03": [
+  {
+   "kind": "sort",
+   "text": "orders descending"
+  }
+ ],
+ "E04": [
+  {
+   "kind": "period",
+   "text": "orders.order_date on 2024-11-29"
+  },
+  {
+   "kind": "keep",
+   "text": "orders.channel = 'Mobile App'"
+  },
+  {
+   "kind": "sort",
+   "text": "order_date ascending, then order_id ascending"
+  }
+ ],
+ "E05": [
+  {
+   "kind": "keep",
+   "text": "products.product_name LIKE '%Air Fryer%'"
+  },
+  {
+   "kind": "sort",
+   "text": "list_price descending, then product_id ascending"
+  }
+ ],
+ "E06": [
+  {
+   "kind": "period",
+   "text": "employees.hire_date in 2023 (from 2023-01-01 to 2023-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "hire_date ascending, then employee_id ascending"
+  }
+ ],
+ "E07": [
+  {
+   "kind": "keep",
+   "text": "employees.employment_type = 'Full-Time'"
+  }
+ ],
+ "E08": [
+  {
+   "kind": "sort",
+   "text": "headcount descending"
+  }
+ ],
+ "E09": [
+  {
+   "kind": "sort",
+   "text": "product_id ascending"
+  }
+ ],
+ "E10": [
+  {
+   "kind": "sort",
+   "text": "customers descending"
+  }
+ ],
+ "E11": [
+  {
+   "kind": "sort",
+   "text": "customers descending"
+  }
+ ],
+ "E12": [
+  {
+   "kind": "period",
+   "text": "invoices.invoice_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "invoices.currency_code = 'USD'"
+  },
+  {
+   "kind": "sort",
+   "text": "amount descending"
+  }
+ ],
+ "E13": [
+  {
+   "kind": "sort",
+   "text": "order_year ascending"
+  }
+ ],
+ "E14": [
+  {
+   "kind": "sort",
+   "text": "employee_id ascending"
+  }
+ ],
+ "E15": [
+  {
+   "kind": "sort",
+   "text": "product_id ascending"
+  }
+ ],
+ "M01": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "revenue descending"
+  }
+ ],
+ "M02": [
+  {
+   "kind": "sort",
+   "text": "signup_year ascending"
+  }
+ ],
+ "M03": [
+  {
+   "kind": "sort",
+   "text": "employee_id ascending"
+  }
+ ],
+ "M04": [
+  {
+   "kind": "sort",
+   "text": "product_id ascending"
+  }
+ ],
+ "M05": [
+  {
+   "kind": "sort",
+   "text": "order_year ascending"
+  }
+ ],
+ "M06": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.channel = 'In-Store'"
+  },
+  {
+   "kind": "sort",
+   "text": "channel ascending"
+  }
+ ],
+ "M07": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "department ascending, then rank_in_department ascending"
+  }
+ ],
+ "M08": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "month_num ascending"
+  }
+ ],
+ "M09": [
+  {
+   "kind": "sort",
+   "text": "order_year ascending"
+  }
+ ],
+ "M12": [
+  {
+   "kind": "period",
+   "text": "invoices.invoice_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "total_usd descending"
+  }
+ ],
+ "M13": [
+  {
+   "kind": "keep",
+   "text": "invoices.status in ('Open', 'Overdue')"
+  }
+ ],
+ "M14": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "drop",
+   "text": "stores.store_type = 'Online'"
+  },
+  {
+   "kind": "sort",
+   "text": "revenue descending"
+  }
+ ],
+ "M15": [
+  {
+   "kind": "keep",
+   "text": "attendance.status = 'Late'"
+  },
+  {
+   "kind": "sort",
+   "text": "late_days descending, then employee_id ascending"
+  }
+ ],
+ "M16": [
+  {
+   "kind": "sort",
+   "text": "month_num ascending"
+  }
+ ],
+ "H01": [
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "signup_year ascending"
+  }
+ ],
+ "H02": [
+  {
+   "kind": "sort",
+   "text": "longest_streak descending, then employee_id ascending"
+  }
+ ],
+ "H03": [
+  {
+   "kind": "sort",
+   "text": "org_size descending, then employee_id ascending"
+  }
+ ],
+ "H04": [
+  {
+   "kind": "keep",
+   "text": "products.is_discontinued = 0"
+  },
+  {
+   "kind": "sort",
+   "text": "category_path ascending"
+  }
+ ],
+ "H05": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "payments.payment_status = 'Completed'"
+  },
+  {
+   "kind": "sort",
+   "text": "spend_quartile ascending"
+  }
+ ],
+ "H06": [
+  {
+   "kind": "period",
+   "text": "journal_entries.entry_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "variance_pct descending"
+  }
+ ],
+ "H07": [
+  {
+   "kind": "sort",
+   "text": "total_debit descending"
+  }
+ ],
+ "H08": [
+  {
+   "kind": "period",
+   "text": "orders.order_date from 2025-12-01 to 2025-12-31 (both days included)"
+  },
+  {
+   "kind": "sort",
+   "text": "orders_together descending, then category_a ascending, then category_b ascending"
+  }
+ ],
+ "H09": [
+  {
+   "kind": "period",
+   "text": "orders.order_date from 2025-12-01 to 2025-12-31 (both days included)"
+  },
+  {
+   "kind": "keep",
+   "text": "orders.channel in ('Online', 'Mobile App')"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "order_day ascending"
+  }
+ ],
+ "H10": [
+  {
+   "kind": "period",
+   "text": "employees.hire_date on or before 2015-12-31"
+  },
+  {
+   "kind": "sort",
+   "text": "avg_growth_pct descending, then department_name ascending"
+  }
+ ],
+ "H11": [
+  {
+   "kind": "period",
+   "text": "orders.order_date from 2024-01-01 to 2025-12-31 (both days included)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "return_rate_pct descending, then category_name ascending"
+  }
+ ],
+ "H12": [
+  {
+   "kind": "keep",
+   "text": "payments.payment_status = 'Completed'"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  }
+ ],
+ "H13": [
+  {
+   "kind": "sort",
+   "text": "department_name ascending, then employee_id ascending"
+  }
+ ],
+ "H14": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "orders.channel = 'In-Store'"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "revenue descending"
+  }
+ ],
+ "M17": [
+  {
+   "kind": "sort",
+   "text": "direct_reports descending, then manager_id ascending"
+  }
+ ],
+ "M18": [
+  {
+   "kind": "sort",
+   "text": "below_band_pct descending"
+  }
+ ],
+ "M19": [
+  {
+   "kind": "keep",
+   "text": "products.is_discontinued = 0"
+  },
+  {
+   "kind": "sort",
+   "text": "products descending, then supplier_name ascending"
+  }
+ ],
+ "M20": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "orders descending"
+  }
+ ],
+ "M21": [
+  {
+   "kind": "sort",
+   "text": "customers descending"
+  }
+ ],
+ "M22": [
+  {
+   "kind": "keep",
+   "text": "invoices.status = 'Overdue'"
+  },
+  {
+   "kind": "sort",
+   "text": "overdue_usd descending"
+  }
+ ],
+ "M23": [
+  {
+   "kind": "keep",
+   "text": "attendance.status in ('Present', 'Late', 'Remote')"
+  },
+  {
+   "kind": "sort",
+   "text": "remote_pct descending"
+  }
+ ],
+ "M24": [
+  {
+   "kind": "period",
+   "text": "leave_requests.start_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "leave_requests.status = 'Approved'"
+  },
+  {
+   "kind": "sort",
+   "text": "total_days descending"
+  }
+ ],
+ "M25": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "revenue descending"
+  }
+ ],
+ "M26": [
+  {
+   "kind": "sort",
+   "text": "to_restock descending, then store_name ascending"
+  }
+ ],
+ "M27": [
+  {
+   "kind": "sort",
+   "text": "pct descending, then department ascending"
+  }
+ ],
+ "M28": [
+  {
+   "kind": "sort",
+   "text": "avg_age descending"
+  }
+ ],
+ "M29": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "hour_of_day ascending"
+  }
+ ],
+ "M30": [
+  {
+   "kind": "period",
+   "text": "invoices.paid_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "invoices.status = 'Paid'"
+  },
+  {
+   "kind": "sort",
+   "text": "paid_late_pct descending"
+  }
+ ],
+ "M31": [
+  {
+   "kind": "period",
+   "text": "journal_entries.entry_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "total_debits descending"
+  }
+ ],
+ "M32": [
+  {
+   "kind": "period",
+   "text": "salary_history.effective_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "salary_history.change_reason = 'Promotion'"
+  },
+  {
+   "kind": "sort",
+   "text": "promoted_pct descending"
+  }
+ ],
+ "M33": [
+  {
+   "kind": "period",
+   "text": "employees.hire_date on or before 2024-12-31"
+  },
+  {
+   "kind": "sort",
+   "text": "attrition_pct descending"
+  }
+ ],
+ "M34": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "avg_units descending"
+  }
+ ],
+ "M35": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "lapsed_customers descending"
+  }
+ ],
+ "M36": [
+  {
+   "kind": "sort",
+   "text": "avg_rating descending, then brand ascending"
+  }
+ ],
+ "M37": [
+  {
+   "kind": "sort",
+   "text": "total_size_sqft descending"
+  }
+ ],
+ "M38": [
+  {
+   "kind": "sort",
+   "text": "disputed descending, then disputed_pct descending, then vendor_name ascending"
+  }
+ ],
+ "M39": [
+  {
+   "kind": "keep",
+   "text": "attendance.status = 'Absent'"
+  },
+  {
+   "kind": "sort",
+   "text": "employees_3plus_absences descending, then department_name ascending"
+  }
+ ],
+ "M40": [
+  {
+   "kind": "sort",
+   "text": "customers descending"
+  }
+ ],
+ "H15": [
+  {
+   "kind": "sort",
+   "text": "avg_raise_pct descending"
+  }
+ ],
+ "H16": [
+  {
+   "kind": "sort",
+   "text": "gap descending, then employee_id ascending"
+  }
+ ],
+ "H17": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "payments.payment_status = 'Completed'"
+  },
+  {
+   "kind": "sort",
+   "text": "channel ascending"
+  }
+ ],
+ "H18": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "regions.region_name = 'Europe'"
+  },
+  {
+   "kind": "sort",
+   "text": "store_name ascending"
+  }
+ ],
+ "H19": [
+  {
+   "kind": "period",
+   "text": "customers.signup_date in 2024 (from 2024-01-01 to 2024-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "signup_quarter ascending"
+  }
+ ],
+ "H20": [
+  {
+   "kind": "period",
+   "text": "invoices.invoice_date from 2024-01-01 to 2025-12-31 (both days included)"
+  },
+  {
+   "kind": "sort",
+   "text": "growth_pct descending, then vendor_name ascending"
+  }
+ ],
+ "H21": [
+  {
+   "kind": "period",
+   "text": "journal_entries.entry_date from 2024-01-01 to 2025-12-31 (both days included)"
+  },
+  {
+   "kind": "keep",
+   "text": "accounts.account_type = 'Expense'"
+  },
+  {
+   "kind": "sort",
+   "text": "expense_2025 descending"
+  }
+ ],
+ "H22": [
+  {
+   "kind": "keep",
+   "text": "leave_requests.status = 'Approved'"
+  },
+  {
+   "kind": "keep",
+   "text": "attendance.status in ('Present', 'Late')"
+  },
+  {
+   "kind": "sort",
+   "text": "conflicting_days descending"
+  }
+ ],
+ "H23": [
+  {
+   "kind": "sort",
+   "text": "sub_category ascending"
+  }
+ ],
+ "H24": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "drop",
+   "text": "orders.order_status = 'Cancelled'"
+  },
+  {
+   "kind": "sort",
+   "text": "pct_of_products ascending, then department ascending"
+  }
+ ],
+ "H25": [
+  {
+   "kind": "sort",
+   "text": "level ascending"
+  }
+ ],
+ "H26": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "single_method_customers descending"
+  }
+ ],
+ "H27": [
+  {
+   "kind": "sort",
+   "text": "top_earners descending, then department_name ascending"
+  }
+ ],
+ "H28": [
+  {
+   "kind": "period",
+   "text": "orders.order_date from 2024-01-01 to 2025-12-31 (both days included)"
+  },
+  {
+   "kind": "sort",
+   "text": "change_pct ascending, then store_name ascending"
+  }
+ ],
+ "H29": [
+  {
+   "kind": "period",
+   "text": "invoices.invoice_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "longest_gap_days descending, then vendor_name ascending"
+  }
+ ],
+ "H30": [
+  {
+   "kind": "period",
+   "text": "journal_entries.entry_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "accounts.account_name = 'Sales Revenue - Online'"
+  },
+  {
+   "kind": "sort",
+   "text": "month ascending"
+  }
+ ],
+ "CW-E1": [
+  {
+   "kind": "sort",
+   "text": "store_id ascending"
+  }
+ ],
+ "CW-E3": [
+  {
+   "kind": "period",
+   "text": "invoices.invoice_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "invoices descending"
+  }
+ ],
+ "CW-M1": [
+  {
+   "kind": "sort",
+   "text": "headcount descending"
+  }
+ ],
+ "CW-M2": [
+  {
+   "kind": "period",
+   "text": "returns.return_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "severity ascending, then returns descending"
+  }
+ ],
+ "CW-M3": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "orders descending"
+  }
+ ],
+ "CW-H1": [
+  {
+   "kind": "period",
+   "text": "expense_claims.expense_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "month ascending"
+  }
+ ],
+ "SQ-E1": [
+  {
+   "kind": "keep",
+   "text": "products.is_discontinued = 0"
+  }
+ ],
+ "SQ-E2": [
+  {
+   "kind": "sort",
+   "text": "employees descending, then department_name ascending"
+  }
+ ],
+ "SQ-E3": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "promotions.free_shipping = 1"
+  },
+  {
+   "kind": "sort",
+   "text": "orders descending"
+  }
+ ],
+ "SQ-E4": [
+  {
+   "kind": "sort",
+   "text": "employees descending"
+  }
+ ],
+ "SQ-M1": [
+  {
+   "kind": "sort",
+   "text": "never_reviewed_pct descending"
+  }
+ ],
+ "SQ-M2": [
+  {
+   "kind": "period",
+   "text": "invoices.invoice_date from 2025-12-01 to 2025-12-31 (both days included)"
+  },
+  {
+   "kind": "keep",
+   "text": "vendors.is_active = 1"
+  },
+  {
+   "kind": "sort",
+   "text": "no_december_invoice descending, then vendor_category ascending"
+  }
+ ],
+ "SQ-M3": [
+  {
+   "kind": "keep",
+   "text": "departments.department_name in ('Information Technology', 'Data & Analytics')"
+  },
+  {
+   "kind": "sort",
+   "text": "above_job_avg descending, then job_title ascending"
+  }
+ ],
+ "SQ-M4": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "payments.payment_status = 'Completed'"
+  },
+  {
+   "kind": "sort",
+   "text": "amount descending"
+  }
+ ],
+ "SQ-M5": [
+  {
+   "kind": "sort",
+   "text": "department ascending"
+  }
+ ],
+ "SQ-H1": [
+  {
+   "kind": "keep",
+   "text": "products.is_discontinued = 0"
+  },
+  {
+   "kind": "sort",
+   "text": "pricier_than_all_toys descending, then department ascending"
+  }
+ ],
+ "SQ-H2": [
+  {
+   "kind": "sort",
+   "text": "pct descending"
+  }
+ ],
+ "SQ-H3": [
+  {
+   "kind": "sort",
+   "text": "month ascending"
+  }
+ ],
+ "SQ-H4": [
+  {
+   "kind": "sort",
+   "text": "department ascending, then launch_date descending, then product_id descending"
+  }
+ ],
+ "CT-E1": [
+  {
+   "kind": "sort",
+   "text": "signup_year ascending"
+  }
+ ],
+ "CT-E2": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "region_name ascending"
+  }
+ ],
+ "CT-E3": [
+  {
+   "kind": "period",
+   "text": "expense_claims.expense_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "avg_amount descending"
+  }
+ ],
+ "CT-M1": [
+  {
+   "kind": "sort",
+   "text": "avg_salary descending"
+  }
+ ],
+ "CT-M2": [
+  {
+   "kind": "period",
+   "text": "orders.order_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "orders.channel = 'Mobile App'"
+  },
+  {
+   "kind": "sort",
+   "text": "month ascending"
+  }
+ ],
+ "CT-M3": [
+  {
+   "kind": "period",
+   "text": "invoices.invoice_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "sort",
+   "text": "times_avg descending, then vendor_name ascending"
+  }
+ ],
+ "CT-H1": [
+  {
+   "kind": "sort",
+   "text": "steps_up ascending"
+  }
+ ],
+ "CT-H2": [
+  {
+   "kind": "keep",
+   "text": "departments.department_name = 'Legal & Compliance'"
+  },
+  {
+   "kind": "sort",
+   "text": "people_below descending, then manager_id ascending"
+  }
+ ],
+ "CT-H3": [
+  {
+   "kind": "period",
+   "text": "invoices.invoice_date in 2025 (from 2025-01-01 to 2025-12-31)"
+  },
+  {
+   "kind": "keep",
+   "text": "vendors.vendor_category = 'Training'"
+  },
+  {
+   "kind": "keep",
+   "text": "invoices.status = 'Disputed'"
+  }
+ ],
+ "CT-H4": [
+  {
+   "kind": "period",
+   "text": "leave_requests.end_date on or after 2025-10-01"
+  },
+  {
+   "kind": "period",
+   "text": "leave_requests.start_date on or before 2025-12-31"
+  },
+  {
+   "kind": "keep",
+   "text": "leave_requests.status = 'Approved'"
+  },
+  {
+   "kind": "sort",
+   "text": "q4_days descending"
+  }
+ ],
+ "SEL-E1": [
+  {
+   "kind": "sort",
+   "text": "last_name ascending"
+  }
+ ],
+ "SEL-E2": [
+  {
+   "kind": "sort",
+   "text": "price ascending, then product_name ascending"
+  }
+ ],
+ "SEL-E3": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "SEL-E4": [
+  {
+   "kind": "sort",
+   "text": "product_id ascending"
+  }
+ ],
+ "SEL-E5": [
+  {
+   "kind": "period",
+   "text": "orders.order_date from 2025-03-01 to 2025-03-31 (both days included)"
+  },
+  {
+   "kind": "sort",
+   "text": "order_id ascending"
+  }
+ ],
+ "SEL-M1": [
+  {
+   "kind": "sort",
+   "text": "orders descending, then payment_method ascending"
+  }
+ ],
+ "SEL-M2": [
+  {
+   "kind": "sort",
+   "text": "customers descending, then country ascending"
+  }
+ ],
+ "SEL-M3": [
+  {
+   "kind": "sort",
+   "text": "units descending, then product_id ascending"
+  }
+ ],
+ "SEL-M4": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "SEL-M5": [
+  {
+   "kind": "sort",
+   "text": "promo_code ascending"
+  }
+ ],
+ "SEL-H1": [
+  {
+   "kind": "sort",
+   "text": "store_name ascending, then last_name ascending"
+  }
+ ],
+ "SEL-H2": [
+  {
+   "kind": "sort",
+   "text": "sales descending"
+  }
+ ],
+ "SEL-H3": [
+  {
+   "kind": "sort",
+   "text": "month ascending"
+  }
+ ],
+ "CASE-E1": [
+  {
+   "kind": "sort",
+   "text": "stock_qty ascending, then product_name ascending"
+  }
+ ],
+ "CASE-E2": [
+  {
+   "kind": "sort",
+   "text": "customers descending"
+  }
+ ],
+ "CASE-M1": [
+  {
+   "kind": "sort",
+   "text": "store_id ascending"
+  }
+ ],
+ "CASE-M3": [
+  {
+   "kind": "period",
+   "text": "orders.order_date on or before 2025-01-31"
+  },
+  {
+   "kind": "sort",
+   "text": "order_id ascending"
+  }
+ ],
+ "CASE-H1": [
+  {
+   "kind": "sort",
+   "text": "category_name ascending"
+  }
+ ],
+ "CASE-H2": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "CASE-H3": [
+  {
+   "kind": "sort",
+   "text": "month ascending"
+  }
+ ],
+ "SUB-E1": [
+  {
+   "kind": "sort",
+   "text": "price ascending, then product_name ascending"
+  }
+ ],
+ "SUB-E2": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "SUB-E3": [
+  {
+   "kind": "sort",
+   "text": "order_id ascending"
+  }
+ ],
+ "SUB-E4": [
+  {
+   "kind": "sort",
+   "text": "salary descending"
+  }
+ ],
+ "SUB-M1": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "SUB-M2": [
+  {
+   "kind": "sort",
+   "text": "employee_id ascending"
+  }
+ ],
+ "SUB-M4": [
+  {
+   "kind": "sort",
+   "text": "product_id ascending"
+  }
+ ],
+ "SUB-H1": [
+  {
+   "kind": "sort",
+   "text": "category_id ascending, then price descending"
+  }
+ ],
+ "SUB-H2": [
+  {
+   "kind": "sort",
+   "text": "biggest_order descending, then customer_id ascending"
+  }
+ ],
+ "SUB-H3": [
+  {
+   "kind": "sort",
+   "text": "salary ascending, then first_name ascending"
+  }
+ ],
+ "CTE-E1": [
+  {
+   "kind": "sort",
+   "text": "staff descending, then job_title ascending"
+  }
+ ],
+ "CTE-E2": [
+  {
+   "kind": "sort",
+   "text": "last_name ascending"
+  }
+ ],
+ "CTE-E3": [
+  {
+   "kind": "sort",
+   "text": "units descending, then product_id ascending"
+  }
+ ],
+ "CTE-M1": [
+  {
+   "kind": "sort",
+   "text": "completed_sales descending"
+  }
+ ],
+ "CTE-M3": [
+  {
+   "kind": "sort",
+   "text": "month_no ascending"
+  }
+ ],
+ "CTE-M4": [
+  {
+   "kind": "sort",
+   "text": "category_name ascending, then product_name ascending"
+  }
+ ],
+ "CTE-H1": [
+  {
+   "kind": "sort",
+   "text": "level ascending"
+  }
+ ],
+ "CTE-H2": [
+  {
+   "kind": "sort",
+   "text": "steps_up ascending"
+  }
+ ],
+ "CTE-H4": [
+  {
+   "kind": "sort",
+   "text": "team_size descending, then employee_id ascending"
+  }
+ ],
+ "IQ-10351": [
+  {
+   "kind": "sort",
+   "text": "total_emails descending, then from_user ascending"
+  }
+ ],
+ "IQ-10554": [
+  {
+   "kind": "keep",
+   "text": "amazon_support_tickets.resolution_status = 'resolved'"
+  },
+  {
+   "kind": "sort",
+   "text": "employee_rank ascending, then employee_id ascending"
+  }
+ ],
+ "IQ-10324": [
+  {
+   "kind": "sort",
+   "text": "traveled_distance descending, then user_id ascending"
+  }
+ ],
+ "IQ-10315": [
+  {
+   "kind": "sort",
+   "text": "city ascending"
+  }
+ ],
+ "IQ-9750": [
+  {
+   "kind": "keep",
+   "text": "oscar_nominees.winner = 1"
+  }
+ ],
+ "IQ-9743": [
+  {
+   "kind": "sort",
+   "text": "top10_songs descending, then artist ascending"
+  }
+ ],
+ "DL-2": [
+  {
+   "kind": "keep",
+   "text": "activities.activity_type in ('send', 'open')"
+  }
+ ],
+ "DL-5": [
+  {
+   "kind": "sort",
+   "text": "artist_rank ascending, then artist_name ascending"
+  }
+ ],
+ "DL-6": [
+  {
+   "kind": "keep",
+   "text": "texts.signup_action = 'Confirmed'"
+  }
+ ],
+ "DL-9": [
+  {
+   "kind": "sort",
+   "text": "transaction_date ascending, then user_id ascending"
+  }
+ ],
+ "DL-11": [
+  {
+   "kind": "sort",
+   "text": "issued_amount descending"
+  }
+ ],
+ "DL-14": [
+  {
+   "kind": "sort",
+   "text": "ticker ascending"
+  }
+ ],
+ "DL-15": [
+  {
+   "kind": "sort",
+   "text": "combo_num descending, then product1 ascending, then product2 ascending"
+  }
+ ],
+ "DL-17": [
+  {
+   "kind": "sort",
+   "text": "profile_id ascending"
+  }
+ ],
+ "DL-18": [
+  {
+   "kind": "period",
+   "text": "songs_weekly.listen_time on or before 2022-08-04"
+  },
+  {
+   "kind": "sort",
+   "text": "song_plays descending, then user_id ascending, then song_id ascending"
+  }
+ ],
+ "DL-19": [
+  {
+   "kind": "sort",
+   "text": "product_id ascending"
+  }
+ ],
+ "DL-20": [
+  {
+   "kind": "period",
+   "text": "sessions.start_date from 2022-01-01 to 2022-01-31 (both days included)"
+  }
+ ],
+ "LC-626": [
+  {
+   "kind": "sort",
+   "text": "id ascending"
+  }
+ ],
+ "LC-1164": [
+  {
+   "kind": "period",
+   "text": "products.change_date on or before 2019-08-16"
+  }
+ ],
+ "LC-1321": [
+  {
+   "kind": "sort",
+   "text": "visited_on ascending"
+  }
+ ],
+ "LC-1341": [
+  {
+   "kind": "period",
+   "text": "movierating.created_at from 2020-02-01 to 2020-02-29 (both days included)"
+  }
+ ],
+ "LC-2228": [
+  {
+   "kind": "sort",
+   "text": "user_id ascending"
+  }
+ ],
+ "LC-1107": [
+  {
+   "kind": "keep",
+   "text": "traffic.activity = 'login'"
+  }
+ ],
+ "LC-1212": [
+  {
+   "kind": "sort",
+   "text": "num_points descending, then team_id ascending"
+  }
+ ],
+ "IQ-2007": [
+  {
+   "kind": "period",
+   "text": "fb_comments_count.created_at from 2019-12-01 to 2020-01-31 (both days included)"
+  }
+ ],
+ "IQ-10173": [
+  {
+   "kind": "keep",
+   "text": "spotify_worldwide_daily_song_ranking.region = 'global'"
+  },
+  {
+   "kind": "sort",
+   "text": "trackname ascending"
+  }
+ ],
+ "DL-23": [
+  {
+   "kind": "period",
+   "text": "user_actions.event_date from 2022-06-01 to 2022-06-30 (both days included)"
+  }
+ ],
+ "DL-26": [
+  {
+   "kind": "sort",
+   "text": "total_cost descending, then pizza ascending"
+  }
+ ],
+ "DL-29": [
+  {
+   "kind": "period",
+   "text": "salary.payment_date from 2024-03-01 to 2024-03-31 (both days included)"
+  }
+ ],
+ "DL-30": [
+  {
+   "kind": "sort",
+   "text": "user_id ascending"
+  }
+ ],
+ "DL-31": [
+  {
+   "kind": "sort",
+   "text": "transaction_day ascending"
+  }
+ ],
+ "DL-32": [
+  {
+   "kind": "period",
+   "text": "customers.signup_timestamp from 2022-06-01 to 2022-06-30 (both days included)"
+  }
+ ],
+ "LC-601": [
+  {
+   "kind": "sort",
+   "text": "id ascending"
+  }
+ ],
+ "LC-262": [
+  {
+   "kind": "period",
+   "text": "trips.request_at from 2013-10-01 to 2013-10-03 (both days included)"
+  }
+ ],
+ "LC-1225": [
+  {
+   "kind": "sort",
+   "text": "start_date ascending"
+  }
+ ],
+ "LC-579": [
+  {
+   "kind": "sort",
+   "text": "id ascending, then month descending"
+  }
+ ],
+ "LC-1479": [
+  {
+   "kind": "sort",
+   "text": "category ascending"
+  }
+ ],
+ "LC-1635": [
+  {
+   "kind": "sort",
+   "text": "month ascending"
+  }
+ ],
+ "LC-1651": [
+  {
+   "kind": "sort",
+   "text": "month ascending"
+  }
+ ],
+ "LC-3482": [
+  {
+   "kind": "sort",
+   "text": "level ascending, then budget descending, then employee_name ascending"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+Chapter 1: Intro
+0:000 secondsOkay, so now I'm going to show you all the steps on how to download install SQL server locally at your PC and at the end we're going to go and create a database
+0:077 secondsin order to practice [music] SQL. So let's go.
+Chapter 2: SQL Server & SSMS
+0:1414 secondsAll right. [music] Now the first step we have to go and download SQL server locally at our PC. Of course, if you want to use SQL, you need a database
+0:2222 secondssystem. It is like brain or engine in order to store your data and then use SQL to work with your data. So now let's
+0:2929 secondsdo it. Of course, you can find all the links in the course materials or you can go and Google the downloads. So what we're going to do, we're going to go and
+0:3737 secondssay download SQL server and then we're going to go and open Microsoft pages. So now I am at this page where I can see all the different downloads for the SQL
+0:4646 secondsserver. So I'm going to say the first two if you are working at company and you need a professional server. So the first one if your company working on
+0:5353 secondsonrem so that mean they have their own hardware then we use usually this version of SQL on the on premises or if your company already working on the
+1:021 minute, 2 secondscloud on the Azure so they're going to install this version of SQL server and then we have the SQL server for developers where you have all the
+1:091 minute, 9 secondsfeatures so you have the standard and the enterprise edition but the last one is what we want the SQL server express
+1:161 minute, 16 secondsof course it is totally for free it is light edition and it has all the things that we need. So now let's go and download it and then start the .exe. By
+1:251 minute, 25 secondsthe way, just a quick note, SQL Server is only available for Windows. So if you are using Mac, you cannot go and install
+1:321 minute, 32 secondsit. So now, what are your options as a Mac user? Either you're going to go and install a Docker. It's like a window machine that you can install on it any
+1:411 minute, 41 secondsWindows application. I'm going to leave a link to a quick written guide about it or you can use another app like the Azure data studio or even you can go and
+1:501 minute, 50 secondsuse completely different database like the posress SQL and the MySQL. Now the thing is in this course I am focusing on
+1:571 minute, 57 secondsteaching SQL. So it is very generic. You can follow me using any database and you might have like minor syntax issues. You can go and translate it maybe using AI.
+2:082 minutes, 8 secondsBut the thing is, I'm going to teach you here how SQL works and how to use it in real projects. Doesn't matter which database you use. Pick your option as a
+2:162 minutes, 16 secondsMac user, but for Windows users, it's going to be easier for you. Now, once we started, we're going to get those three options. I'm going to say stick with the first one, the basics, and then you're
+2:252 minutes, 25 secondsgoing to get the terms of use, and then say accept. Now quick thing before we hit install in case you have like multiple users on your Windows account
+2:342 minutes, 34 secondshere you have to be careful with which user you are installing the server because if you install it with one because if you install it with one user
+2:422 minutes, 42 secondsit going to be really hard to use it from another one. You have to go and start granting access and you're going to get a lot of permissions issue. So
+2:502 minutes, 50 secondsmake sure you are using the same window users for the installation and as well for practicing. But if you have only one then don't worry about it. So now let's
+2:592 minutes, 59 secondsgo and hit install. And now it's going to start installing the server locally at your PC. It might take few minutes.
+3:103 minutes, 10 secondsPerfect. Now if you get it like this that means you have installed SQL server successfully at your PC. So now what happens actually there is an engine
+3:183 minutes, 18 secondsthere is a service that is running locally at your PC called the SQL server. It is your database but it is something that runs quietly behind the
+3:263 minutes, 26 secondsscenes in the background and we cannot now like interact with it. That's why we need a second app a client in order to
+3:333 minutes, 33 secondsstart interacting with the database in a very easy way. So for that we're going to go and download now something called SQL Server Management Studio. For a
+3:423 minutes, 42 secondsshortcut we call it SS SMS. Either use the course materials or Google it or we're going to go and click over here
+3:493 minutes, 49 secondsinstall SS SMS. So let's go and click on it. Now we're going to land in Microsoft official documentations and you can see here the SQL Server Management Studio.
+3:583 minutes, 58 secondsAnd now we have here a nice installer.
+4:004 minutesSo this is the latest version. Maybe if you are checking the video later you might get a new one. So let's click on it and let's run the EXE in order to
+4:084 minutes, 8 secondsinstall it. Okay. So let's say continue and it going to start downloading and installing.
+4:184 minutes, 18 secondsGreat. So now if you get it like this that means you have as well installed SS SMS successfully at your PC and now it is recommending me to restart my PC. So I'm going to do it and get back to you.
+Chapter 3: Connect SSMS to SQL Server
+4:284 minutes, 28 secondsOkay. So now after restarting we're going to go and start ours SMS. So SQL server management studio. So let's go
+4:364 minutes, 36 secondsand start it. Now we are inside the client and comes very important window.
+4:404 minutes, 40 secondsSo here we have to tell how to connect the client the SS SMS with the SQL server. now and we do that by specifying the connection informations. I'm going
+4:484 minutes, 48 secondsto leave everything as a default. So just compare what you have with me. The first thing that we have to tell is the SQL server name. Since we are using
+4:574 minutes, 57 secondsexpress, it's going to be the local host SQL Express. And now next we have to specify the type of the authentications.
+5:035 minutes, 3 secondsIf you go to the drop-down, you can see we have different types. As a default, it's going to be the Windows authentication. So the client going to use the Windows credentials in order to
+5:125 minutes, 12 secondslog to the database. Now we have other options that we usually use in the projects like the SQL server, the Microsoft accounts. But now for
+5:195 minutes, 19 secondspracticing we're going to stick with the Windows authentication. Now next we have the username and password but they are grayed out because it is using the
+5:285 minutes, 28 secondsWindows credential and that's why it was very important to use the same user for the installation and for using the clients. If you are using different
+5:355 minutes, 35 secondsusers, you might get errors until you grant it an access. But if you are like me, you have only one user, then it's going to be fine. Then we have the database name and the encryptions. We're
+5:445 minutes, 44 secondsgoing to leave them as it is. And now comes something very important. Make sure the trust server certificate is checked like me here. If it is not
+5:535 minutes, 53 secondschecked, then you're going to get connection issue. So make sure this is marked. And actually that's it. So all you have to do is now to click connect.
+6:006 minutesNow if you don't get any errors, then congrats, you have connected yourself with the SQL server without any issue.
+6:076 minutes, 7 secondsSo I don't have here anything else. And on the left side on the object explorer you can see I am connected to the local host SQL Express using my Windows
+6:166 minutes, 16 secondsauthentication. Now of course if you want to disconnect it from the SQL server you're going to click on this icon disconnect. We are not connected anymore to the server but if you want to
+6:246 minutes, 24 secondsconnect again then we click on the icon beside it and we're going to get the same window over here and then click connect. We are now again connected to
+6:316 minutes, 31 secondsour SQL Express. So now with that we have done now the two steps. We have installed the SQL server that is running in the background. So we have the
+6:396 minutes, 39 secondsengine, we have the client in order to write our SQL queries easily. But the thing is we don't have any data. We don't have any databases. So now if you
+6:486 minutes, 48 secondsgo to the left side over here to the databases and expand it, you will not find anything. So now we're going to do the third step where we're going to create a database and insert the data
+6:566 minutes, 56 secondsinside it. And in SQL Server, we have many different options on how to do that. I'm going to guide you in all options. But if one of them worked for
+7:047 minutes, 4 secondsyou, then you don't have to do the others. So the first option is by just running an SQL script. So that means we need some files right in order to do
+7:127 minutes, 12 secondsthat go and download the course materials and I have prepared there everything for you. So let's go.
+Chapter 4: Create Database - Option1
+7:217 minutes, 21 secondsSo now once [music] you installed the course materials it is the SQL ultimate course zip file. You have to go first and extract it. So we're going to go and unpack everything and then say extract.
+7:317 minutes, 31 secondsAnd now we got a main folder. If you go inside it you're going to find three other folders. Let me guide you quickly inside them one by one. Let's start with the scripts. If you go inside it here,
+7:407 minutes, 40 secondsyou're going to find all the queries that are used in the course. So everything I show you during the course, you can find it here documented. So for
+7:477 minutes, 47 secondsexample, if I open the first chapter over here. So here you can find all the documentations and explanations about the SQL queries that are used. So you
+7:567 minutes, 56 secondscan use it as a reference. Let's go to another folder to the docs. So here we have documentations or let's say the course materials where you're going to
+8:038 minutes, 3 secondsfind a lot of PDFs and inside them you're going to find my notes and the sketches that I show. Now let's go back to the second folder to the docs. You're
+8:128 minutes, 12 secondsgoing to find different PDF files. Those are the materials or let's say the notes and sketches that I present during the course. For example, if you go to the
+8:208 minutes, 20 secondsfirst one, you're going to find here all the sketches of the first chapter. But for now, we don't need all those stuff.
+8:268 minutes, 26 secondsAll what we need is the database and the data. That's why we have this folder the data sets. So now we go inside it. Now we can find a lot of things like the
+8:348 minutes, 34 secondsMySQL and the poss. I have prepared the data as well for other databases in case you want to practice using the MySQL or
+8:428 minutes, 42 secondsthe posress. So now I'm going to show you how to do it for the SQL server. So let's go inside it. And here you're going to find two SQL files and two
+8:508 minutes, 50 secondsbackup files. And that's because I'm going to show you all the different options. Now, of course, I'm going to show you the first option where we going to run a script in order to create the
+8:588 minutes, 58 secondsdatabase. That means we need those two files. So, now let's start with the first one with the my database. Just open it using any editor that you have
+9:069 minutes, 6 secondslike like for example I'm going to use now the notepad. Now, you don't have to understand all the details inside it.
+9:129 minutes, 12 secondsJust copy the whole thing and go back to our client. What we're going to do, we're going to go to a new query here in the menu. So, click on that and paste
+9:219 minutes, 21 secondsthe whole thing over here. So now of course the next step with that we're going to go and execute it. So we're going to click on this over here
+9:289 minutes, 28 secondsexecute. Now we're going to get here a message saying for rows affected and completion time. That's mean everything went successfully. So now let's see
+9:379 minutes, 37 secondswhether we have the database. If go to the left side to the object explorer and refresh you're going to see we have a new database called my database and we
+9:459 minutes, 45 secondshave this nice icon. That means with that we have a database inside the server. So now interesting to go and extend it and then go to the tables.
+9:539 minutes, 53 secondsYou're going to find here we have two tables the customers and the orders. Now of course in order to check the data just click on the customers over here
+10:0110 minutes, 1 secondfor example right click on it and say select the top 1,000 rows. So now with that you can see over here we have a
+10:0810 minutes, 8 secondsdata. So those are the five customers that we have inside the database and inside the table customers. So that means we have the database and we have
+10:1610 minutes, 16 secondsthe data inside it. And now before we go to the next step, I will just give you a quick tour in the interface. So as you can see the client is very simple. On
+10:2310 minutes, 23 secondsthe left side we have the object explorer. We're going to browse the whole structure, the server, the database, the tables. And if you extend
+10:3210 minutes, 32 secondsthis as well, you're going to see as well the columns. So we are seeing the structure but of course not the data. It just help you to understand what is
+10:4010 minutes, 40 secondsinside the server. Then on the right side you have here a section called the SQL editor. It is like a free text and you're going to write here your skill
+10:4810 minutes, 48 secondsquery. Now once we write our query what we're going to do we're going to go and execute it where it's going to be sent to the database executed and return a
+10:5610 minutes, 56 secondsresults over here. So you can see the output the outcome of this query in this result grid. And of course here we have the menus. So here we have like quick
+11:0511 minutes, 5 secondsactions that you can do. The most important one is creating a new query brand new one. And we have here the execute. And as well make sure here you are always selecting the right database.
+11:1611 minutes, 16 secondsOnce you have like multiple databases, it is important to select the right one.
+11:2011 minutes, 20 secondsSo currently we have created the my database and the master is like the admin database that you can use in order to administrate all the other databases.
+11:2911 minutes, 29 secondsSo this is about the menu and on the right side you can sign in if you have a Microsoft account or you can connect yourself to your repository in the
+11:3711 minutes, 37 secondsGitHub. If you want to sync all your queries and scripts that you are working on with your repository you can do that by connecting it to GitHub. But for now
+11:4611 minutes, 46 secondswe will not do this. So this is the interface. It is very simple. So now we have created the first database my database where we can use it for the
+11:5411 minutes, 54 secondsbasic level of the SQL. But I want you as well now to install the second one for the next levels in SQL. So that we have everything. So again we have to do
+12:0312 minutes, 3 secondsthe same steps. We're going to go back to the course materials. And here we have the init SQL server sales DB. Let's go and open it again using any editor.
+12:1112 minutes, 11 secondsSo we don't have to understand everything. Just copy the whole thing and then go back to the client and let's go and say new query and paste the whole
+12:1912 minutes, 19 secondsthing. Now before we execute this, I want you to switch this from my database back to the master just in order to not
+12:2712 minutes, 27 secondsget any issues. Now all what you have to do is to just click execute. Now you can see in the messages there are like five tables created and the data inserted
+12:3512 minutes, 35 secondsinside it and everything is completed successfully. Now in order to browse it, I don't see it yet. So I'm going to click on the server, right click on it
+12:4312 minutes, 43 secondsand then say refresh. So let's go back again to the databases and with that I can see it. So sales DB. Well, if you see it like this, congrats, you have
+12:5112 minutes, 51 secondscreated the second one. But let's go inside it and see the tables. Now, you can see here we have like five tables, customers, employees, orders and stuff
+13:0013 minuteslike that. So, now if you see it like this, then congrats, you have created your second database. Now, let's go inside it and browse the tables. Now, we can see we have here like five tables.
+13:0913 minutes, 9 secondsAgain, we have the customers, employees, orders, and stuff. Now, let's go and browse, for example, the orders. So, right click on it and say select top
+13:1713 minutes, 17 seconds1,000 rows. Now, look at this. We are able as well to see the data in the result grid. All those stuff are data about the orders. So now my friends I
+13:2513 minutes, 25 secondscan say we have created the two databases. We have the data inside it.
+13:2913 minutes, 29 secondsAnd if you are following me and everything was successfully then I can say everything is prepared for you to practice SQL. We have the SQL server up
+13:3713 minutes, 37 secondsand running. We have the client in order to interact with the data and the database. And as well we have the two databases that we're going to use in
+13:4513 minutes, 45 secondsorder to practice SQL. So everything is ready and we can go to the next step.
+13:5013 minutes, 50 secondsBut now let's say that you struggled with creating the database and inserting the data by running the script for some reason. I'm going to show you now other
+13:5713 minutes, 57 secondsoptions on how to create databases. But again if everything successfully you don't have to do it just you can watch and see the other options. It is nice
+14:0514 minutes, 5 secondsinfo for you. So the second option to have a database is by just creating an empty database and import to it flat files. So let me show you how to do it.
+Chapter 5: Create Database - Option2
+14:1514 minutes, 15 secondsSo now what we're going to do, we're going to go to the object explorer and go to the databases over here. Right click on it and say new database. So
+14:2214 minutes, 22 secondswe're going to call it like for example the sales DB. But I'm going to say two since I have already one. Now I'm going to leave all the other options as a
+14:3014 minutes, 30 secondsdefault. So all I have to do is to just say okay. Now look at this. On the left side we have sales DB2 and we created our third database. But this one if you
+14:3914 minutes, 39 secondsgo inside it you're going to find it empty. So we don't have tables, we don't have data. It is just a brand new database. Now what we want to do is to
+14:4614 minutes, 46 secondsput our data inside it. So right click on the database and then say tasks and over here we have something at the end
+14:5414 minutes, 54 secondscalled import flat file. So you're going to get a new window that's going to help you to import the files. At the start we're going to say next. And now we have to specify the locations for the files.
+15:0315 minutes, 3 secondsSo click browse. So now browse to the course materials and we're going to go to the data sets over here. And now you can see those flat files or CSV files.
+15:1215 minutes, 12 secondsWe're going to go and import those row files inside the database. Now let's go and import the first table, the customers. So click on it and say open.
+15:2015 minutes, 20 secondsNow you can see we have now a path and very important to check the table name. So it's going to be called customers.
+15:2615 minutes, 26 secondsAnd then below we're going to have something called table schema. It is just like a logical thing that's going to group up my tables. And as a default
+15:3415 minutes, 34 secondswe have the DBU. But of course we can go and create our own schema if you want.
+15:3815 minutes, 38 secondsI'm just going to leave it now as a default. So let's go and hit next. Now it's still going to show you like a preview of the data just to make sure that everything is correct. So it looks
+15:4715 minutes, 47 secondsnice. So let's go and click next. Now we're going to get like a meta data or let's say description for the structure of our table. So we have the column
+15:5515 minutes, 55 secondsname, the data type, primary keys and allow nulls. And of course you can go and rename your columns over here or change the data type. I'm just going to
+16:0316 minutes, 3 secondsleave everything as a default because it is correct. Then go next. We have here summary about the import. So I'm going to say finish and as you can see it is
+16:1116 minutes, 11 secondssuccessful. So let's close it. Of course I'm not seeing anything in the object explorer. Let's go and refresh the database. So over here refresh and then
+16:1916 minutes, 19 secondsgo again to the tables. And you can see now our new table the customers. So right click on it and say select top 10,00 rows. And with that we have our
+16:2816 minutes, 28 secondsfirst table inside our new database. And of course we have done this for only one table. In order to get all other tables we have to repeat the process again. So
+16:3616 minutes, 36 secondsright click on the sales DB the new one the two and then we're going to go to the task and the same thing import flat file. So you go through the five files
+16:4516 minutes, 45 secondsin order to get the whole database. So this is a second way on how to create a database but now we have a third way on how to do it by restoring a backup file.
+Chapter 6: Create Database - Option3
+16:5416 minutes, 54 secondsSo how we going to do it? We're going to go again to the object explorer over here to the databases. Right click on it and this time we will not create a new database. We're going to say we want to
+17:0317 minutes, 3 secondsrestore it. So restore database. Now we're going to get a window in order to help you restoring the database. For the sources, we're going to say device and
+17:1117 minutes, 11 secondsthen we're going to go over here to those three dot points. So click on it. You're going to get a second window.
+17:1617 minutes, 16 secondsYou're going to say add over here. So click on that. And now we're going to see the locations where the server is storing the backups. So you can see we
+17:2417 minutes, 24 secondsdon't have anything yet, but we're going to put our backups exactly in this location. So what you have to do first to go and copy the whole path over here
+17:3217 minutes, 32 secondsand then go open this folder. So now I am over here. It of course depends where you install the SQL server and the version of the express edition. So we
+17:4017 minutes, 40 secondsdon't have anything yet. But if you go to the course materials and then go to data sets then SQL server you're going to find those two backup files the my
+17:4917 minutes, 49 secondsdatabase and the sales DB. So we have to copy them and go to the backup and just paste everything over here. For that we
+17:5617 minutes, 56 secondshave now the backup files inside the database folder. And now we have to go and just restore them. Let's go back to the clients. Now, of course, we don't see anything. We have to refresh first.
+18:0718 minutes, 7 secondsAnd now, as you can see, we are able to see the backups. Now, let's go and pick, for example, the sales DB. And then hit okay. And then another okay. Now, before
+18:1518 minutes, 15 secondswe start restoring, I'm going to put another location for the database. So, I'm going to say it is database 3 since I have everything already. With that,
+18:2418 minutes, 24 secondsit's going to go and create a new database for it. So, everything is ready for the restore. And just hit okay. Now, look at this. It says database is
+18:3218 minutes, 32 secondsrestored successfully. Let's just click okay over here and you can see it on the left side. If not then just refresh. So let's go inside it to the tables. You're
+18:4018 minutes, 40 secondsgoing to find exactly the same data. So of course if you want the other database you just have to do and repeat the same steps. And with that I showed you the
+18:4818 minutes, 48 secondsthree different ways on how to create databases in SQL Server. The first one and the easiest one is just running the SQL scripts. Another one you have to
+18:5618 minutes, 56 secondscreate brand new database and import files to it. And a third option if you have the backup files then you just go and restore the database. So those are
+19:0419 minutes, 4 secondsthe three options and I hope the first option already worked for you. Now about the third option it is one way on how we communicate databases between each
+19:1119 minutes, 11 secondsothers. So if I have a nice database I can just go and create a backup and send it to you and then from your side you can go and restore it. And now if you
+19:1919 minutes, 19 secondswant to get other databases that you want to practice you can search for example for download adventure works. So if you search for this and then you go
+19:2819 minutes, 28 secondsto the Microsoft link, you're going to find in the Microsoft documentations, you have here a lot of backup files. So here you have like different types of
+19:3619 minutes, 36 secondsdatabases. The first one called OLTP. It is very similar to real life applications. It is transactional system where the data is not yet prepared for
+19:4519 minutes, 45 secondsanalyzes. But if you want something that is easy to analyze then you have to go and get the data warehouse is perfectly
+19:5219 minutes, 52 secondsprepared for you to do analytics and as well you can use it in order to connect it to powerbi and a third type called lightweight if you want just few tables.
+20:0020 minutesSo you can download this backup file put it in the database and restore it. If you like this type of content where I'm sketching stuff and I'm showing you all
+20:0820 minutes, 8 secondsthings behind the scenes then support my work by subscribing liking and commenting and sharing it with other people like you. And you can check my
+20:1520 minutes, 15 secondswebsite for the other courses like the SQL and Tableau. You can follow my written content in my newsletter and LinkedIn. If you still here, thank you
+20:2320 minutes, 23 secondsso much for watching and I will [music] see you in the next video. Bye-bye.
+20:3220 minutes, 32 seconds[music]

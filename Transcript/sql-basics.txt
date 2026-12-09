@@ -1,0 +1,118 @@
+Chapter 1: What is SQL & Database
+0:000 secondsso what is exactly SQL everything generate data and data is everywhere your first name is data your mobile and everything inside the mobile is data car
+0:099 secondsis as well generating a lot of data Bank your Finance statements everything is data and now of course the question is where do we store our data personally we
+0:1616 secondsstore a lot of our data in like excels spreadsheets in a text file so you store a lot of your data in different files
+0:2424 secondsnow how about companies they have a lot of things that generate a lot of data that the products that they produce they're customers as well generating a
+0:3131 secondslot of data and sales informations and a lot of things so companies generate massive amount of data so now the big question is how they handle the data how
+0:4040 secondsthey store it of course they cannot go and use like simple files they need something bigger stronger and smarter and here where the database comes in so
+0:4848 secondsthink about the database it's like a container for storing data but instead of just dumping files into folders the
+0:5555 secondsdatabase organize the data so it is easy to access to manage and to ser sech so a database simply it is a container that
+1:021 minute, 2 secondsstores data so now you might ask why we are using database can't we just use files like I do it personally well let me tell you why we use databases imagine
+1:111 minute, 11 secondsthat someone ask the following question go and find the total spending in your data so now in order for Mike to find the total spending and the costs he will
+1:191 minute, 19 secondsbe opening each of those files one by one searching for the cost trying to combine the data and it's going to be very long and Missy process but now in
+1:281 minute, 28 secondsthe other side if you your data in database and you want to ask a question it's going to be very easy so all what you have to do is to talk to the database to ask a question and the
+1:371 minute, 37 secondsdatabase can answer your question with a result and now comes of course the question how do we talk to a database
+1:441 minute, 44 secondswell we use SQL SQL is the language that you use in order to talk to the database
+1:511 minute, 51 secondsit stands for structured query language SQL and here you have people that call it SQL like me and others that call it
+1:591 minute, 59 secondsSQL there is no right and wrong but if you follow me through the course I think you will start saying SQL so by using
+2:052 minutes, 5 secondsSQL you can ask the database you can ask your data and the database going to answer your question by sending you a result so this process is very easy
+2:152 minutes, 15 secondssimple and fast and this is way better than having your data stored in different files another reason why we use databases is that they can handle
+2:232 minutes, 23 secondsreally huge amount of data so sometimes we have like millions of data inside our database but in the other side if you are storing your data inside
+2:302 minutes, 30 secondsspreadsheets and you have like massive amount of data what can to happen your spreadsheets going to just break they simply can't handle big data and another
+2:382 minutes, 38 secondsreason why we use databases is that it is just secure it is safer to store important and critical data inside the database than just storing it in
+2:472 minutes, 47 secondsspreadsheets and files so the databases are secure and you can control who is accessing what so it is just more professional to store the data inside a
+2:552 minutes, 55 secondsdatabase all right my friends so far what we have learned most of the companies stores their data inside a container called a database and for you
+3:043 minutes, 4 secondsin order to ask questions and to talk to your database you have to speak the language of
+Chapter 2: What is DBMS & SQL Server
+3:123 minutes, 12 secondsSQL now I'm going to show you how it looks like usually in companies so we have our data inside the database and then you will have multiple people with
+3:203 minutes, 20 secondsmultiple roles that are just writing different sqls in order to talk to the data but now not only employees and people interact with the database you
+3:283 minutes, 28 secondscould build a website or an application that as well interacts with the database by sending different sqls and of course depends on how many people are
+3:363 minutes, 36 secondsinteracting with the application at the websites it might generate really massive amount of sqls that sends to the database and not only that you might has
+3:453 minutes, 45 secondsas well Tools in order to do data visualizations where you have like a dashboard or a report maybe created using powerbi or Tableau and it is used
+3:543 minutes, 54 secondsby Stack holders and managers in order to make decisions and as well those tools will be connected to the database and creating sqls so now as you can see
+4:034 minutes, 3 secondswe have a lot of interactions with the database from people applications tools a lot of things are generating sqls and
+4:114 minutes, 11 secondsinteracting with the database but the database is just a container and storage right so we need something software that
+4:184 minutes, 18 secondsmanage all those requests and that's why we have something called database management system DPMS so it is a software that going to manage all those
+4:264 minutes, 26 secondsdifferent request to our database and it going to make the priority which SQL must be executed first this software can as well manage the security whether the
+4:354 minutes, 35 secondsSQL is allowed to be executed in the first place so my friends the DPMS is the software that going to manage the database and now we are not done yet
+4:444 minutes, 44 secondsthere is something missing so we have our data we have the software what is missing here is the hardware so in real companies we cannot run that on our PC
+4:524 minutes, 52 secondsbecause first our PC is weak and as well it goes offline that's why we need a server server it is like very powerful
+4:594 minutes, 59 secondspiece and as well it lives 24/7 so it is always available and here we can decide whether we're going to have a server inside the company or we can use cloud
+5:085 minutes, 8 secondsservices in order to run our database so my friends so far what we have learned the database it is container to store the data the SQL it is the language in
+5:175 minutes, 17 secondsorder to talk to the database the DPMS it is the manager it manages the database and the server it is the physical machine where the database
+5:255 minutes, 25 secondslives so this is how it looks like and now my friends there are different
+Chapter 3: Database Types
+5:335 minutes, 33 secondstypes of databases so let's see what do we have the first and the most famous one it is the relational database it is very simple it is like spreadsheets call
+5:425 minutes, 42 secondsthem table where we have columns and rows and then there is like a relationship between those tables to describe how they relate to each other and that's why we call it relational
+5:515 minutes, 51 secondsdatabase so if people hear a database they're going to think about this one now we have another type of databases called key value this time the data is
+5:585 minutes, 58 secondsorganized complet completely different where you have pairs of keys and values think about it it's like a big dictionary where you have a word like
+6:066 minutes, 6 secondsthe key and the definition of the word this is the value and now moving on to the next one this is as well important column based so now instead of grouping
+6:146 minutes, 14 secondsthe data by the rows this type of databases group the data into columns that's why it's called column based and this is very Advanced database in order
+6:236 minutes, 23 secondsto handle huge amount of data where the main purpose is to search for data moving on to another database called graph database case the main focus here
+6:306 minutes, 30 secondsis the relationship between objects so the main idea here is how to connect my data points and now finally we have the
+6:376 minutes, 37 secondsdocument database the data is stored as entire documents where the structure of the data is not that important what is more important is to fit everything in
+6:466 minutes, 46 secondsone page in one documents and now if you look to those five types we can group the document graph column based key value all those databases called nosql
+6:556 minutes, 55 secondsdatabases and the relational database SQL database and in this course we will be focusing of course on the relational database and I'm sure you have heard
+7:047 minutes, 4 secondsabout like the Microsoft SQL Server the MySQL the BOS Chris SQL all those databases they are SQL relational
+7:127 minutes, 12 secondsdatabase and for the key value you have the Rus the Amazon Den DB and we have for the column based we have the Cassandra and the rshift for the graph
+7:207 minutes, 20 secondsdatabase we have the Neo 4G and the very famous database the mongodb as a document database now my friends for this course we're going to be focusing
+7:297 minutes, 29 secondson the SQL relational databases because it is the most famous one and the most used one in companies and I will be
+7:367 minutes, 36 secondsfocusing on the Microsoft SQL Server so those are the different types of databases now the databases are very
+7:467 minutes, 46 secondsstructured and organized it has the following hierarchy the starting point is the server as you learned it is powerful PC and it is where the database
+7:547 minutes, 54 secondslives and inside it we can have multiple databases so maybe you have a database for the sales and another one for the HR
+8:028 minutes, 2 secondsso the server can host multiple databases and as we learned a database is a container of your data now moving on to the next level in each database we
+8:108 minutes, 10 secondscan have multiple schemas a schema it is like category or you can call it a logical container that we can use it in order to group up related objects like
+8:198 minutes, 19 secondslet's say you have hundred of tables so you can split all the tables that has to do with the orders in one schema and then another group of tables with the
+8:278 minutes, 27 secondsschema customers and so on so it help you to organize your tables and your objects in the database and now if you go inside the schema you can have
+8:358 minutes, 35 secondsmultiple objects like tables so now of course the question is what is a table it is like spreadsheet it organize your data into columns the column Define the
+8:448 minutes, 44 secondsdata that you store inside it so you have one column about the customer ID another column about the names the scores the birthday so each column is
+8:528 minutes, 52 secondsabout one type of data and sometimes we call the columns as Fields now the other thing that you have in tables is the rows or sometimes we call it records it
+9:019 minutes, 1 secondis where actually the data is stored now in this example each record represent One customer one person so we have one
+9:089 minutes, 8 secondsrecord for Maria John and pet those we call them rows now in each table there is like one very important column called
+9:159 minutes, 15 secondsthe primary key it is always very important to have like one unique identifier for each customer for each rle and we use it for different purposes
+9:249 minutes, 24 secondsin order to combine it with another table in order to identify quickly One customer so it is unique it's like fingerprint and there is no two
+9:319 minutes, 31 secondscustomers having the same ID now the overlapping between the columns and the rows we have a single value a cell and each value each column stores specific
+9:419 minutes, 41 secondsdata type a data type it is like what kind of data we are storing like an integer 1 2 30 or a decimal where you
+9:489 minutes, 48 secondshave a decimal point 3.14 now if you want to store characters we have different data types for thats like you want to store the name or the
+9:569 minutes, 56 secondsdescription so here we can use the Char or the VAR Char so you store inside them like the first name Maria or something now you might ask what is a Char or VAR
+10:0510 minutes, 5 secondscharar so the Char always a fixed one so if you define it like five characters always it's going to go and Reserve five characters from the space but if you
+10:1310 minutes, 13 secondswant things more Dynamic then you go with the varar and now moving on we have another data types called the date and time so if you want to store a date like
+10:2110 minutes, 21 secondsthe birth dates and if you want to store the time information you can use the time data type so we call those stuff int decimal chart date time they are
+10:2910 minutes, 29 secondsdata types so my friends as you can see SQL databases are very organized and
+Chapter 4: SQL Commands
+10:3710 minutes, 37 secondsstructured okay so now let's focus more about the SQL itself we have in SQL different type of commands so let's say that we have a database and this
+10:4510 minutes, 45 secondsdatabase is empty so we have nothing inside it now of course the first thing that you have to do is to write an SQL with the command create in order to
+10:5410 minutes, 54 secondscreate brand new table in the database so once you executed the database going to go and build one but this table is empty so we have nothing inside it so
+11:0211 minutes, 2 secondsnow what you have done here is you have defined something new right and we call this type of commands the data definition language that ddl we have
+11:1011 minutes, 10 secondscreate to create something new alter in order to edit something that already exists and drop in order to delete something to drop for example a table so
+11:1911 minutes, 19 secondsthis is the first family of commands now if you looked at our table it is empty what do we need we need data so let's say that we have a website or an
+11:2611 minutes, 26 secondsapplication now this application is generating a lot of of data now in order for this application to move the data inside our new table it must use the SQL
+11:3511 minutes, 35 secondscommand insert so if you execute inserts you can add new data inside your table this type of commands we call it data
+11:4211 minutes, 42 secondsmanipulation language and here we have three commands insert in order to insert a new data update in order to update an already existing data and delete in
+11:5011 minutes, 50 secondsorder to go and delete data from your table and that's why we call it data manipulation language because you are manipulating your data so what we have
+11:5811 minutes, 58 secondsnow we have table we have data inside the table now what we can do we can start asking questions so let's say that you have analytical question about your
+12:0612 minutes, 6 secondsdata now all what you have to do is to write something called SQL query and inside it you use the command select but the whole thing we call it a query so
+12:1412 minutes, 14 secondsyou send a query to the database you have a question and the database can return for you the result the data
+12:2112 minutes, 21 secondsanswering your query your question and we call this type of activities using SQL the data query language and here we
+12:2812 minutes, 28 secondshave only one and it is very famous we have the select we can use it in order to query our data so those are the three
+12:3512 minutes, 35 secondsdifferent commands in SQL and of course we're going to learn all of them but we will spend most of our time learning how to write the correct query for the
+12:4412 minutes, 44 secondscorrect answer and now you might ask me bar why we have to learn SQL and if the time
+Chapter 5: Why SQL
+12:5212 minutes, 52 secondsgoes back are you going to learn SQL again well for sure of course and here are the top three reasons that I have the first one you have to learn it in
+13:0013 minutesorder to talk to the data you know most of the companies stores their data in databases and this is a standard way this is how they do it and if you want
+13:0813 minutes, 8 secondsto work on the company in the data field and you want to talk to their data then you have to use SQL it's like you move to another country where they speak
+13:1513 minutes, 15 secondsanother language and you want to live there for a long time you have to speak their language the same thing here if you want to work with data you have to learn the language in order to speak to
+13:2413 minutes, 24 secondsthe database the SQL so this is for me the most important reason why we have to learn SQL and SQL it is in high demand if you go now and check the job
+13:3213 minutes, 32 secondsdescription of the software developer data analyst data engineer data scientist I promise you you will find there that they going to demand for SQL
+13:4013 minutes, 40 secondsso you will find they going to ask for SQL skills almost in each job description so if you check for any data related jobs you will find that they
+13:4813 minutes, 48 secondsgoing to ask for SQL skills now another reason that I have is it is industry standard so if you go and check multiple modern data platforms and tools like
+13:5713 minutes, 57 secondspowerbi tblo Kafka spark synapse you will understand that there will be always a section where you have to enter
+14:0414 minutes, 4 secondsSQL codes so most of those vendors adapt SQL because it is the standard it is widely used it is like selling points
+14:1214 minutes, 12 secondsthat their tools are easy so those are my top three reasons why SQL is still relevant and why you have to learn it okay my friends so with that we have now
+14:2014 minutes, 20 secondsclear understanding what is an SQL why we need it what are databases and their different types why do we have DPMS
+14:2714 minutes, 27 secondsservers and as well now we have understanding how things are very organized and structured inside the databases so that's all this is SQL all
+14:3614 minutes, 36 secondsright so with that we have covered the basics about what is SQL and databases now in The Next Step we're going to go and set up our environments so that
+14:4414 minutes, 44 secondsmeans we're going to prepare your PC with the data with the databases and all the tools that you need in order to learn SQL
+14:5014 minutes, 50 seconds[Music]
+
+Sync to video time

@@ -1,0 +1,11 @@
+# secrets: passwords, mail account, default login
+.env
+# installed by start.bat (npm install)
+app/node_modules/
+# made by the app while it runs (expected answers, column values); rebuilt automatically
+app/backend/cache/
+# Python byte code from the SQL translator
+__pycache__/
+*.pyc
+# logs
+*.log

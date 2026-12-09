@@ -1,0 +1,96 @@
+
+Search transcript
+
+Chapter 1: CREATE TABLE
+0:000 secondsall right my friends so now we can to learn how to modify the structure of our database by using commands of the data definition language ddl so we're going
+0:088 secondsto learn how to create a new table update the content of a table and as well how to drop a table so let's
+0:1717 secondsgo okay so usually if you have like an empty database what you want to do is to go and Define the structure of your data so one of the fa things that we usually
+0:2626 secondsdo is we go and create a new tables so here we have a command called create and if you use it you can create a new object inside the database like for
+0:3535 secondsexample a table so once you executed you're going to get brand new table and usually the table going to be empty without any data so it is very simple
+0:4343 secondsthis is what the create command does and now let's go to SQL in order to create a new table so my friends we have the following task create a new table called
+0:5151 secondspersons with columns ID person name birth date and phone okay so this time we will not start by select we will
+0:5959 secondsstart with the Comm and create table so we are telling scl to create a table and after that we have to define the name of
+1:061 minute, 6 secondsthe table so in this task we have to call it persons now we have to go and open two parentheses like this and in between we have to define the columns so
+1:151 minute, 15 secondswhat do we need first we need an ID so this is the first column name and next we have to Define which data type for this column it's going to be an inch so
+1:231 minute, 23 secondsit is a number does not contain any characters and now next we can Define some constraints and we cannot have a person without an ID so it's it should
+1:301 minute, 30 secondsnot be a null so not null this is the First Column so we have defined the name of the column the data type and the constraint okay so let's go to the
+1:371 minute, 37 secondssecond column and here we're going to have a comma and the next one name going to be person name so this is the column name and the person name we can have and
+1:461 minute, 46 secondsnow the data type for this column is going to be a varar because the person name contains characters so VAR charar and now we have to define the length so
+1:541 minute, 54 secondsI'm going to go with 50 characters and now I would say this is a must so each person should has a name so we're going to say not null as well so with that we
+2:022 minutes, 2 secondshave the name the type and the constraint now let's move to the third column it's going to be Perth dates now which type of informations we have
+2:102 minutes, 10 secondsinside the birth dates so it's going to be a date not a number not characters so we're going to go with the data up date and now about the constraint well
+2:182 minutes, 18 secondsdepends I would say in our application it is an optional because this is very personal information and maybe some persons will not provide their birth
+2:262 minutes, 26 secondsdates so this is an optional and I will not say it is not knowledge so nulls are allowed now let's move on to the next one it's going to be the phone so now
+2:342 minutes, 34 secondswhat is the data type of a phone well we have some types numbers we have characters special characters so we could have anything so that's why I'm
+2:422 minutes, 42 secondsgoing to go with the farar and here you can specify the length that you think it's okay I'm going to go with 15 now of course depend on the system that you are
+2:482 minutes, 48 secondsbuilding I would say the phones are very important in order to validate whether this is a real person so we're going to
+2:552 minutes, 55 secondssay not null so we are not allowing nulls in this field perfect so with that we have covered all the columns that are
+3:023 minutes, 2 secondsrequired we have defined the data types and as well the constraints now the last thing in each database table we should have a primary key in order to make sure
+3:113 minutes, 11 secondsthis table has an integrity and maybe as well connectable to other tables so now what we're going to do we're going to go and add the primary key constraint comma
+3:193 minutes, 19 secondsfor the last column and then we're going to say constraints now we have to give a primary key name this is only going to be visible for the database so I'm going
+3:273 minutes, 27 secondsto call it PK for primary key and here here persons and then after that we're going to say primary key and between two
+3:343 minutes, 34 secondsparentheses we're going to go and pick which one is the primary key and of course it's going to be the ID so we can go over here and say ID so again we are
+3:423 minutes, 42 secondssaying there is a new constraint this is the name of it it's only internal for the database and then we are saying this one is a primary key on the FI ID so
+3:513 minutes, 51 secondsthat's it with that we have defined a primary key for our table let's go and execute it so as you can see it is successful let's go and check our
+3:583 minutes, 58 secondsdatabase for our new table so if you don't see it already you have to right click on the database and then go and refresh so let's go to the tables and
+4:064 minutes, 6 secondsnow we have a brand new table called persons so with us we have created our new table now of course for the ddl commands you will not get results or
+4:154 minutes, 15 secondsdata all what you are getting is a message from the database and the message says here the command completed successfully and then we have a date
+4:224 minutes, 22 secondswhen this is completed so that means the ddl commands will never return data it is changing the structure of your database it's not about retrieving any
+4:314 minutes, 31 secondsdata and so on so this command did change something in our database and in this scenario it created a new table and that's why we call this data definition
+4:404 minutes, 40 secondslanguage ddl because we are defining the database now of course if you go and say select star from our new table persons
+4:484 minutes, 48 secondsso let's go highlight it and then execute it you will see we are getting of course the columns so the ID the person name birth date the phone but we
+4:574 minutes, 57 secondsdon't have any rows that means our table is empty now what is very important to that you go and save those informations
+Chapter 2: Generate a CREATE Script
+5:045 minutes, 4 secondsin an SQL script because maybe later you have to redefine this table but let's say that you have created different queries and you have lost the scripts
+5:125 minutes, 12 secondsand now I would like to see again the create statements for this table well there is trick for that if you go to the left side you see the person is right
+5:205 minutes, 20 secondshere right click on it and then you have here script table as and now we have here different options that you can run on the table and the first one says
+5:295 minutes, 29 secondscreate to then let's go to new query editor so now what happened the database did read the metadata informations about
+5:375 minutes, 37 secondsthe person and created your ddl query with many extra stuff that we haven't done but this is the template that the database uses so now we can see a lot of
+5:455 minutes, 45 secondsstuff but what is interesting is this create table so we can see create table the schema TPU the default one then the
+5:535 minutes, 53 secondspersons and then we have our columns the data type and as well the constraints so with that you got back your your ddl statements and many other stuff about
+6:026 minutes, 2 secondsthe table which is now not interesting but now what I really need is to see the create statements about this table so this is how you can get back your ddl
+6:106 minutes, 10 secondscommand but of course what I recommend you is always put your code inside a get repository and always keep it up to dat so that always you can check your work
+6:186 minutes, 18 secondsand extend it okay so now what else you can do with the structure of your database if you
+Chapter 3: ALTER TABLE: Add a Column
+6:266 minutes, 26 secondshave already a table what you can do you can go and edit and change the definition of the table so for example let's say I would like to add a new
+6:346 minutes, 34 secondscolumn in order to do that we can use the command alter alter means you want to edit the definition of your table and
+6:426 minutes, 42 secondsyou want to change it like adding a new column or maybe changing the data type and anything in the definition of the table so the alter command you can use
+6:506 minutes, 50 secondsit in order to change the definition of your table and now let's go back to scale and try to change something all right now the task says add a new column
+6:576 minutes, 57 secondscalled email to the person's table so it is very simple what you going to do we can use the alter table command so we are not creating new table we want to
+7:067 minutes, 6 secondsedit already existing table so which table we want to modify it's going to be the persons so we are telling SQL we want to change something in the table
+7:147 minutes, 14 secondspersons and of course we have to tell SQL what we want to change are we removing a column are we adding column in this scenario we want to add a new
+7:217 minutes, 21 secondscolumn so let's go and add the email information so this is the column name and as you are creating a table you have to Define column name name the data type
+7:307 minutes, 30 secondsand the constraint so now for the emails we're going to have like characters numers special characters so we're going to go with the varart and about the
+7:377 minutes, 37 secondslength it's going to be let's say 50 and I'm going to say each person has to has an email so it's going to be not null so with that we are adding completely a new
+7:467 minutes, 46 secondscolumn so that's it let's go and execute it now again this is not a query this is a ddl command and in the output we will
+7:537 minutes, 53 secondsnot get data we will get a message whether everything went correctly so it says commands completed successfully and the time when this is completed now we
+8:018 minutes, 1 secondcan go and do simple query just to have a check to the table so and now you can see we have our columns and at the end we have a new column called emails this
+8:108 minutes, 10 secondsis very important if you are adding a new column it's going to be always at the end of the table but now you might say you know what I would like to have
+8:178 minutes, 17 secondsthe email like something in the middle maybe after the person name well in order to do that you have completely to delete the androp the table and create
+8:258 minutes, 25 secondsit from the scratch using Create command which is might be bad if you have that inside the table so if you are fine by adding your new column at the end you
+8:338 minutes, 33 secondscan use the alter table but if you say I would like it in the middle then sadly you have to go and drop everything and start from the scratch okay so now let's
+Chapter 4: ALTER TABLE: Drop a Column
+8:408 minutes, 40 secondshave another task and it says remove the column phone from the person's table so now we're going to do exactly the opposite we're going to go remove it
+8:478 minutes, 47 secondscompletely with its data from the table so we're going to still saying alter table persons we are saying we want to edit the definition of the table persons
+8:568 minutes, 56 secondsand now instead of adding we will be dropping a column and then after that we have to specify as well the column name
+9:039 minutes, 3 secondsit's going to be the phone but we don't have to mention again the data type and the constraint and that's because the database already knows those
+9:119 minutes, 11 secondsinformations so we need those informations if we are creating something new that's why we can get rid of that we just need the column name and the databas is going to do the rest so
+9:209 minutes, 20 secondslet's go and do that now you can see successful and now let's go and check our table and now as you can see we have the ID person name birth date email and
+9:289 minutes, 28 secondswe don't have the column phone be careful if you are deleting column you will be losing as well all the data inside this column so as you can see
+9:369 minutes, 36 secondsthis is very simple this is how we can edit the definition of our table by adding and removing
+9:459 minutes, 45 secondscolumns okay now moving on to the last one in this group of commands so now so far what we have done we have created something new in the database we have
+Chapter 5: DROP TABLE
+9:539 minutes, 53 secondschanged the definition of something inside our database and now the last one you can go and drop some something from the database let's say we have another
+10:0110 minutes, 1 secondtable and we don't need it anymore so we can go and use the drop command in order to remove the table completely from the
+10:0910 minutes, 9 secondsdatabase and this means as well removing everything that table and the data inside it so now let's go to SQL and let's drop something from our database
+10:1810 minutes, 18 secondsokay so now our task says delete the table persons from the database this is the simplest form of command in SQL but
+10:2510 minutes, 25 secondsyet the most risky one so what we need we have to delete and drop drop the whole table persons we don't need it anymore we're going to say drop table
+10:3410 minutes, 34 secondsand then all what you have to do is to give the name of the table persons so three words we don't have to specify anything just destroy the table persons
+10:4310 minutes, 43 secondslet's go and execute it it is successful so as you can see it is very simple now on the left side to your database go refresh and go to the tables and you
+10:5110 minutes, 51 secondswill not see the table persons so the drop command it is very simple but yet very risky so if you compare now create table with a drop table
+10:5910 minutes, 59 secondsyou can see destroying things is way easier than building it those are the commands create alter drop those
+11:0611 minutes, 6 secondscommands we use in order to define the structure of our database the ddl commands that's why it's very simple all
+11:1311 minutes, 13 secondsright so that's all about the data definition language ddl and with that you have learned how to define new stuff in your database now moving on to the next one we're going to learn about the
+11:2211 minutes, 22 secondsdata manipulation language and here we can learn how to manipulate our data inside the database let's go
+11:2911 minutes, 29 secondshe
+
