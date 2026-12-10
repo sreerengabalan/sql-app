@@ -8,6 +8,8 @@
 
 Think of a library. Before any book goes in, somebody **builds the shelves**: how many, how tall, which label goes on each. Later the shelves can be **rebuilt** (add a shelf, remove one), or **taken away** completely.
 
+![CREATE, ALTER, TRUNCATE and DROP](pics/ddl-commands.svg)
+
 **DDL** (*data definition language*) is the shelf-building part of SQL. It works on the **structure**, not on the rows inside:
 
 | Command | Library version | In SQL |
@@ -460,6 +462,8 @@ Result:
 ## 11. Linking tables: FOREIGN KEY
 
 `loyalty_cards.customer_id` should always be a real customer. A **foreign key** makes the database check that:
+
+![A foreign key points at a row of another table](pics/table-anatomy.svg)
 
 ```sql
 ALTER TABLE loyalty_cards

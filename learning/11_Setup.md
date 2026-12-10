@@ -17,7 +17,7 @@ Many courses use Microsoft SQL Server instead of MySQL. The ideas are the same; 
 | Database | Size | Used for |
 |---|---|---|
 | `shop` | 7 tables, about 200 rows | Every topic in the learning path. Small enough to check every answer by eye. |
-| `retail`, `hr`, `finance` | About 10 million rows | **Full practice**: realistic data of a whole company, once you've finished the topics |
+| `retail`, `hr`, `finance` | About 10 million rows | The final stage and **Full practice**: realistic data of a whole company |
 | `sandbox` | Your own copy of `shop` | The topics on building tables and changing data. Change anything; **Reset sandbox** gives you a fresh copy. |
 
 `shop`, `retail`, `hr` and `finance` can be read but not changed, so you can't break anything while you learn. The **Data models** page shows every table and how they link.
@@ -38,6 +38,8 @@ A topic is **completed** when you have read its notes and solved all of its prac
 ## Your first queries
 
 The editor in the **SQL Playground** works like this:
+
+![What happens when you press Run](pics/query-journey.svg)
 
 - Pick the database in the **Database** list. For the learning path, that is **shop**.
 - Type a query and press **Run** (or Ctrl+Enter).
@@ -130,5 +132,5 @@ Each topic ends with practice questions. Write your answer in the editor and pre
 ## Recap
 
 - MySQL is the database engine; you type SQL in the platform's editors.
-- Every topic uses the small `shop` database; your `sandbox` is your own copy of it for changing tables and data. The big `retail`, `hr` and `finance` databases are for **Full practice** afterwards.
+- The learning path uses the small `shop` database; the big `retail`, `hr` and `finance` databases are the final stage; your `sandbox` is for changing tables and data.
 - In the editor: choose the database, **Run** to try, **Submit** to check; selected text runs alone.

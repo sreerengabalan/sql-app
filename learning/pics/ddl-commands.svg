@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="DDL: building the containers">
+<style>
+  text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .t { font-size: 22px; font-weight: 700; } .st { font-size: 14px; }
+  .h { font-size: 13px; font-weight: 700; } .c { font-size: 12.5px; } .s { font-size: 11.5px; }
+  .m { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; }
+  .big { font-size: 16px; font-weight: 700; } .lab { font-size: 12px; font-weight: 700; letter-spacing: .6px; }
+</style>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6578"/></marker>
+  <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b5bd6"/></marker>
+  <marker id="arOk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12a594"/></marker>
+  <marker id="arNo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/></marker>
+  <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8890c"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="318" rx="16" fill="#fffdf8" stroke="#d9dce5"/>
+<text x="28" y="40" class="t">DDL: building the containers</text>
+<path d="M28 48 q 168 6 322 0" stroke="#e8890c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
+
+
+    <text x="40" y="104" class="big" fill="#12a594">CREATE TABLE</text><text x="40" y="124" class="s"  fill="#5d6578">a new, empty table</text><rect x="40" y="140" width="124" height="72" rx="8" fill="#ffffff" stroke="#12a594" /><path d="M40 148 q0 -8 8 -8 h108 q8 0 8 8 v20 h-124 z" fill="#dcf6f1" stroke="#12a594"/><text x="48" y="159" class="h"  fill="#1f2433">id</text><text x="110" y="159" class="h"  fill="#1f2433">name</text><path d="M40 168 h124" stroke="#d9dce5"/><text x="48" y="185.5" class="c"  fill="#1f2433"></text><text x="110" y="185.5" class="c"  fill="#1f2433"></text><path d="M40 190 h124" stroke="#d9dce5"/><text x="48" y="207.5" class="c"  fill="#1f2433"></text><text x="110" y="207.5" class="c"  fill="#1f2433"></text><path d="M102 140 v72" stroke="#d9dce5"/>
+    <text x="270" y="104" class="big" fill="#e8890c">ALTER TABLE</text><text x="270" y="124" class="s"  fill="#5d6578">change its design</text><rect x="270" y="140" width="186" height="72" rx="8" fill="#ffffff" stroke="#e8890c" /><path d="M270 148 q0 -8 8 -8 h170 q8 0 8 8 v20 h-186 z" fill="#fff1dc" stroke="#e8890c"/><text x="278" y="159" class="h"  fill="#1f2433">id</text><text x="340" y="159" class="h"  fill="#1f2433">name</text><text x="402" y="159" class="h"  fill="#1f2433">email</text><path d="M270 168 h186" stroke="#d9dce5"/><text x="278" y="185.5" class="c"  fill="#1f2433">1</text><text x="340" y="185.5" class="c"  fill="#1f2433">Ava</text><rect x="397" y="171" width="56" height="16" rx="5" fill="#ffe0a8" stroke="none" /><text x="402" y="185.5" class="c"  fill="#1f2433"></text><path d="M270 190 h186" stroke="#d9dce5"/><text x="278" y="207.5" class="c"  fill="#1f2433">2</text><text x="340" y="207.5" class="c"  fill="#1f2433">Ben</text><rect x="397" y="193" width="56" height="16" rx="5" fill="#ffe0a8" stroke="none" /><text x="402" y="207.5" class="c"  fill="#1f2433"></text><path d="M332 140 v72" stroke="#d9dce5"/><path d="M394 140 v72" stroke="#d9dce5"/>
+    <text x="270" y="240" class="m"  fill="#1f2433">+ ADD COLUMN email</text>
+    <text x="520" y="104" class="big" fill="#8e4ec6">TRUNCATE</text><text x="520" y="124" class="s"  fill="#5d6578">keep the table, empty it</text><rect x="520" y="140" width="124" height="72" rx="8" fill="#ffffff" stroke="#8e4ec6" /><path d="M520 148 q0 -8 8 -8 h108 q8 0 8 8 v20 h-124 z" fill="#f3e8fd" stroke="#8e4ec6"/><text x="528" y="159" class="h"  fill="#1f2433">id</text><text x="590" y="159" class="h"  fill="#1f2433">name</text><path d="M520 168 h124" stroke="#d9dce5"/><text x="528" y="185.5" class="c"  fill="#1f2433"></text><text x="590" y="185.5" class="c"  fill="#1f2433"></text><path d="M520 190 h124" stroke="#d9dce5"/><text x="528" y="207.5" class="c"  fill="#1f2433"></text><text x="590" y="207.5" class="c"  fill="#1f2433"></text><path d="M582 140 v72" stroke="#d9dce5"/>
+    <text x="740" y="104" class="big" fill="#e5484d">DROP TABLE</text><text x="740" y="124" class="s"  fill="#5d6578">table and rows are gone</text><rect x="740" y="140" width="124" height="72" rx="8" fill="#fff" stroke="#e5484d" stroke-dasharray="5 4"/><text x="802" y="182" class="big" text-anchor="middle" fill="#e5484d">✗</text>
+    <text x="40" y="296" class="s"  fill="#5d6578">DDL changes the STRUCTURE (tables, columns, keys, rules). DML changes the ROWS inside. DDL cannot be rolled back in MySQL.</text>
+  
+</svg>

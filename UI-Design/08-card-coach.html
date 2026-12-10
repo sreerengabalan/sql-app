@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Card coach · SQL Practice Lab UI sample</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{-webkit-font-smoothing:antialiased}
+code{font-family:"Cascadia Code",Consolas,monospace}
+.ln{display:flex;gap:14px;white-space:pre;font:13px/1.7 "Cascadia Code",Consolas,monospace}.ln i{opacity:.4;font-style:normal;width:16px;text-align:right;user-select:none}
+.null{opacity:.5;font-style:italic}
+.sample-tag{position:fixed;right:12px;bottom:12px;z-index:99;font:600 11px system-ui;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff}
+.sample-tag a{color:#fff}
+body{font:15px/1.55 "Segoe UI",system-ui;background:linear-gradient(160deg,#ecfeff,#f0f9ff 40%,#fdf4ff);color:#172033;min-height:100vh}
+  .wrap{max-width:1180px;margin:0 auto;padding:30px 24px;display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+  .qcard{background:#fff;border-radius:24px;padding:26px 28px;box-shadow:0 20px 50px rgba(30,60,120,.12)}
+  .lvl{display:inline-block;background:#fef3c7;color:#92400e;font-weight:800;font-size:12px;padding:3px 10px;border-radius:99px}h1{font-size:25px;margin:10px 0}
+  .ed{background:#0f172a;color:#e2e8f0;border-radius:16px;padding:16px;margin-top:16px}.kw{color:#67e8f9;font-weight:700}.str{color:#fda4af}
+  .acts{display:flex;gap:10px;margin-top:14px}.btn{border-radius:12px;padding:10px 18px;font-weight:700;border:2px solid #172033;background:#fff}.btn.p{background:#172033;color:#fff}
+  .hints h3{margin:4px 0 12px}.hint{background:#fff;border-radius:18px;padding:14px 18px;margin-bottom:12px;box-shadow:0 6px 20px rgba(30,60,120,.08);display:flex;gap:14px;align-items:flex-start}
+  .hint .no{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;flex:none}
+  .h1 .no{background:#cffafe;color:#0e7490}.h2 .no{background:#e0e7ff;color:#4338ca}.h3 .no{background:#fae8ff;color:#a21caf}.h4 .no{background:#fee2e2;color:#b91c1c}
+  .hint.locked{opacity:.55}.hint.locked .body{filter:blur(3px)}.hint small{color:#64748b;display:block}
+  .filters{padding-left:18px;margin:6px 0 0}.steps{list-style:none;padding:0;margin:6px 0 0;font-size:13.5px}.steps li{display:flex;gap:8px;margin:5px 0}.steps .sq{display:none}.n{font-weight:800;color:#a21caf}.tag{font-size:10.5px;font-weight:800}
+  .runorder{display:none}.miniER{width:100%;max-width:330px}.erA{fill:#e0e7ff;stroke:#4338ca}.erB{fill:#cffafe;stroke:#0e7490}.erL{stroke:#64748b;stroke-width:1.5}
+  .grid{border-collapse:collapse;width:100%;font-size:13px;margin-top:16px}.grid th{text-align:left;color:#64748b;padding:6px}.grid td{padding:6px;border-top:1px solid #eef2f7}
+  .xp{position:fixed;top:18px;right:24px;background:#fff;border-radius:99px;padding:7px 16px;font-weight:800;box-shadow:0 6px 20px rgba(30,60,120,.1)}
+</style></head><body>
+<div class="xp">⭐ 340 XP · 🔥 5</div><div class="wrap"><div class="qcard"><span class="lvl">Medium · Joining tables</span><h1>April orders, their store and who served them</h1><p>List every order placed in April 2025 with the store it was placed in and the first name of the employee who served it. Online orders have no employee: keep them, with an empty name.</p>
+  <div class="ed"><div class="ln"><i>1</i><span><span class="kw">SELECT</span> o.order_id, s.store_name, e.first_name <span class="kw">AS</span> served_by</span></div><div class="ln"><i>2</i><span><span class="kw">FROM</span> orders o</span></div><div class="ln"><i>3</i><span><span class="kw">JOIN</span> stores s <span class="kw">ON</span> s.store_id = o.store_id</span></div><div class="ln"><i>4</i><span><span class="kw">LEFT</span> <span class="kw">JOIN</span> employees e <span class="kw">ON</span> e.employee_id = o.employee_id</span></div><div class="ln"><i>5</i><span><span class="kw">WHERE</span> o.order_date <span class="kw">BETWEEN</span> <span class="str">'2025-04-01'</span> <span class="kw">AND</span> <span class="str">'2025-04-30'</span></span></div><div class="ln"><i>6</i><span><span class="kw">ORDER</span> <span class="kw">BY</span> o.order_id;</span></div></div><div class="acts"><span class="btn p">Run ▸</span><span class="btn">Submit</span></div><table class="grid"><thead><tr><th>order_id</th><th>store_name</th><th>served_by</th></tr></thead><tbody><tr><td>241</td><td>Riverside</td><td>Mia</td></tr><tr><td>242</td><td>Old Town</td><td>Noah</td></tr><tr><td>243</td><td>Online</td><td class="null">NULL</td></tr><tr><td>244</td><td>Riverside</td><td>Mia</td></tr><tr><td>245</td><td>Harbour</td><td>Liam</td></tr><tr><td>246</td><td>Online</td><td class="null">NULL</td></tr><tr><td>247</td><td>Old Town</td><td>Emma</td></tr></tbody></table></div>
+  <div class="hints"><h3>Stuck? Turn over one card at a time</h3>
+  <div class="hint h1"><div class="no">1</div><div class="body"><b>Filters to apply</b><ul class="filters"><li>Orders from 1 to 30 April 2025 (order_date)</li><li>Keep orders without an employee (online): LEFT JOIN employees</li><li>Sort by order_id</li></ul></div></div>
+  <div class="hint h2"><div class="no">2</div><div class="body"><b>The tables you need</b><small>orders → stores, orders → employees</small><svg viewBox="0 0 330 170" class="miniER"><g font-family="inherit" font-size="11">
+  <rect x="115" y="10" width="100" height="62" rx="8" class="erA"/><text x="125" y="28" font-weight="700">orders</text><text x="125" y="46">store_id FK</text><text x="125" y="62">employee_id FK</text>
+  <rect x="8" y="100" width="100" height="50" rx="8" class="erB"/><text x="18" y="118" font-weight="700">stores</text><text x="18" y="136">store_id PK</text>
+  <rect x="222" y="100" width="100" height="50" rx="8" class="erB"/><text x="232" y="118" font-weight="700">employees</text><text x="232" y="136">employee_id PK</text>
+  <path d="M140 72 L70 100" class="erL"/><path d="M190 72 L260 100" class="erL"/></g></svg></div></div>
+  <div class="hint h3"><div class="no">3</div><div class="body"><b>How it works</b><ol class="steps"><li data-t="FROM"><b class="n">1</b><div><span class="tag">FROM</span> Start with every row of <code>orders</code> (called <code>o</code>).<code class="sq">FROM orders o</code></div></li><li data-t="JOIN"><b class="n">2</b><div><span class="tag">JOIN</span> Bring in <code>stores</code> where the store ids match. An inner join keeps only rows that find a match.<code class="sq">JOIN stores s ON s.store_id = o.store_id</code></div></li><li data-t="JOIN"><b class="n">3</b><div><span class="tag">JOIN</span> Bring in <code>employees</code>. LEFT JOIN keeps every order even when no employee matches; then <code>first_name</code> is NULL.<code class="sq">LEFT JOIN employees e ON ...</code></div></li><li data-t="WHERE"><b class="n">4</b><div><span class="tag">WHERE</span> Keep only the rows where <code>order_date</code> is between 1 and 30 April 2025.<code class="sq">WHERE o.order_date BETWEEN ...</code></div></li><li data-t="SELECT"><b class="n">5</b><div><span class="tag">SELECT</span> Build each output row: <code>order_id</code>, <code>store_name</code>, <code>first_name</code> as <code>served_by</code>.<code class="sq">SELECT o.order_id, ...</code></div></li><li data-t="ORDER BY"><b class="n">6</b><div><span class="tag">ORDER BY</span> Sort the result by <code>order_id</code>, from low to high.<code class="sq">ORDER BY o.order_id</code></div></li></ol></div></div>
+  <div class="hint h4 locked"><div class="no">4</div><div class="body"><b>The full solution</b><small>Turn over to see the SQL (no XP for this question)</small></div></div></div></div>
+<div class="sample-tag">Sample 8 of 10 · Card coach · <a href="index.html">all samples</a></div>
+</body></html>

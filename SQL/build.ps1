@@ -7,7 +7,7 @@ param([switch]$ShopOnly)
 $ErrorActionPreference = 'Stop'
 $root    = Split-Path -Parent $PSScriptRoot
 $envFile = Join-Path $root '.env'
-$sqlFiles = @((Join-Path $PSScriptRoot '02_learning_shop.sql'), (Join-Path $PSScriptRoot '03_company_questions.sql'), (Join-Path $PSScriptRoot '04_interview_questions.sql'), (Join-Path $PSScriptRoot '05_datalemur_questions.sql'))   # 03: one tiny lc_<n> database per company question
+$sqlFiles = @((Join-Path $PSScriptRoot '02_learning_shop.sql'), (Join-Path $PSScriptRoot '03_company_questions.sql'), (Join-Path $PSScriptRoot '04_interview_questions.sql'), (Join-Path $PSScriptRoot '05_datalemur_questions.sql'), (Join-Path $PSScriptRoot '06_app_database.sql'))   # 06: only creates what is missing, never touches accounts   # 03: one tiny lc_<n> database per company question
 if (-not $ShopOnly) { $sqlFiles += (Join-Path $PSScriptRoot '00_master_build.sql'), (Join-Path $PSScriptRoot '01_pipeline_ready.sql') }
 
 $cfg = @{}

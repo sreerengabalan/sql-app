@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 # logs
 *.log
+# course PDFs used as reference: kept on this PC only
+pic samples/

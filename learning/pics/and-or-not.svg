@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="AND, OR, NOT: combining conditions">
+<style>
+  text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .t { font-size: 22px; font-weight: 700; } .st { font-size: 14px; }
+  .h { font-size: 13px; font-weight: 700; } .c { font-size: 12.5px; } .s { font-size: 11.5px; }
+  .m { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; }
+  .big { font-size: 16px; font-weight: 700; } .lab { font-size: 12px; font-weight: 700; letter-spacing: .6px; }
+</style>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6578"/></marker>
+  <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b5bd6"/></marker>
+  <marker id="arOk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12a594"/></marker>
+  <marker id="arNo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/></marker>
+  <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8890c"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="308" rx="16" fill="#fffdf8" stroke="#d9dce5"/>
+<text x="28" y="40" class="t">AND, OR, NOT: combining conditions</text>
+<path d="M28 48 q 204 6 391 0" stroke="#e8890c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
+
+
+    <text x="160" y="102" class="big" text-anchor="middle"  fill="#1f2433">AND</text><defs><clipPath id="v1L"><circle cx="136.6" cy="175" r="52"/></clipPath><clipPath id="v1R"><circle cx="183.4" cy="175" r="52"/></clipPath>
+    <mask id="v1nR"><rect x="4" y="71" width="312" height="208" fill="white"/><circle cx="183.4" cy="175" r="52" fill="black"/></mask>
+    <mask id="v1nL"><rect x="4" y="71" width="312" height="208" fill="white"/><circle cx="136.6" cy="175" r="52" fill="black"/></mask></defs><circle cx="183.4" cy="175" r="52" fill="#12a594cc" clip-path="url(#v1L)"/><circle cx="136.6" cy="175" r="52" fill="none" stroke="#5b5bd6" stroke-width="2.2"/><circle cx="183.4" cy="175" r="52" fill="none" stroke="#e8890c" stroke-width="2.2"/><text x="113.19999999999999" y="181" class="big" text-anchor="middle" fill="#5b5bd6" stroke="#fff" stroke-width="4" paint-order="stroke">A</text><text x="206.8" y="181" class="big" text-anchor="middle" fill="#e8890c" stroke="#fff" stroke-width="4" paint-order="stroke">B</text><text x="160" y="262" class="m" text-anchor="middle"  fill="#1f2433">A AND B</text><text x="160" y="284" class="s" text-anchor="middle"  fill="#5d6578">both must be true</text>
+    <text x="480" y="102" class="big" text-anchor="middle"  fill="#1f2433">OR</text><defs><clipPath id="v2L"><circle cx="456.6" cy="175" r="52"/></clipPath><clipPath id="v2R"><circle cx="503.4" cy="175" r="52"/></clipPath>
+    <mask id="v2nR"><rect x="324" y="71" width="312" height="208" fill="white"/><circle cx="503.4" cy="175" r="52" fill="black"/></mask>
+    <mask id="v2nL"><rect x="324" y="71" width="312" height="208" fill="white"/><circle cx="456.6" cy="175" r="52" fill="black"/></mask></defs><circle cx="456.6" cy="175" r="52" fill="#12a594cc" mask="url(#v2nR)"/><circle cx="503.4" cy="175" r="52" fill="#12a594cc" mask="url(#v2nL)"/><circle cx="503.4" cy="175" r="52" fill="#12a594cc" clip-path="url(#v2L)"/><circle cx="456.6" cy="175" r="52" fill="none" stroke="#5b5bd6" stroke-width="2.2"/><circle cx="503.4" cy="175" r="52" fill="none" stroke="#e8890c" stroke-width="2.2"/><text x="433.20000000000005" y="181" class="big" text-anchor="middle" fill="#5b5bd6" stroke="#fff" stroke-width="4" paint-order="stroke">A</text><text x="526.8" y="181" class="big" text-anchor="middle" fill="#e8890c" stroke="#fff" stroke-width="4" paint-order="stroke">B</text><text x="480" y="262" class="m" text-anchor="middle"  fill="#1f2433">A OR B</text><text x="480" y="284" class="s" text-anchor="middle"  fill="#5d6578">at least one is true</text>
+    <text x="800" y="102" class="big" text-anchor="middle"  fill="#1f2433">NOT</text><defs><clipPath id="v3L"><circle cx="776.6" cy="175" r="52"/></clipPath><clipPath id="v3R"><circle cx="823.4" cy="175" r="52"/></clipPath>
+    <mask id="v3nR"><rect x="644" y="71" width="312" height="208" fill="white"/><circle cx="823.4" cy="175" r="52" fill="black"/></mask>
+    <mask id="v3nL"><rect x="644" y="71" width="312" height="208" fill="white"/><circle cx="776.6" cy="175" r="52" fill="black"/></mask></defs><rect x="710.6" y="111" width="178.8" height="128" rx="12" fill="#dcf6f1"/><circle cx="823.4" cy="175" r="52" fill="#12a59455" mask="url(#v3nL)"/><circle cx="776.6" cy="175" r="52" fill="none" stroke="#5b5bd6" stroke-width="2.2"/><circle cx="823.4" cy="175" r="52" fill="none" stroke="#e8890c" stroke-width="2.2"/><text x="753.2" y="181" class="big" text-anchor="middle" fill="#5b5bd6" stroke="#fff" stroke-width="4" paint-order="stroke">A</text><text x="846.8" y="181" class="big" text-anchor="middle" fill="#e8890c" stroke="#fff" stroke-width="4" paint-order="stroke">B</text><text x="800" y="262" class="m" text-anchor="middle"  fill="#1f2433">NOT A</text><text x="800" y="284" class="s" text-anchor="middle"  fill="#5d6578">turns true into false</text>
+    <text x="28" y="72" class="st"  fill="#5d6578">A = status is Completed  ·  B = total is over 50  ·  green = the rows that are kept</text>
+  
+</svg>

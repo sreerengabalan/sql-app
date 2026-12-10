@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" width="940" height="340" role="img" aria-label="A table: columns, rows and keys">
+<style>
+  text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .t { font-size: 22px; font-weight: 700; } .st { font-size: 14px; }
+  .h { font-size: 13px; font-weight: 700; } .c { font-size: 12.5px; } .s { font-size: 11.5px; }
+  .m { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; }
+  .big { font-size: 16px; font-weight: 700; } .lab { font-size: 12px; font-weight: 700; letter-spacing: .6px; }
+</style>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6578"/></marker>
+  <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b5bd6"/></marker>
+  <marker id="arOk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12a594"/></marker>
+  <marker id="arNo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/></marker>
+  <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8890c"/></marker>
+</defs>
+<rect x="1" y="1" width="938" height="338" rx="16" fill="#fffdf8" stroke="#d9dce5"/>
+<text x="28" y="40" class="t">A table: columns, rows and keys</text>
+<path d="M28 48 q 186 6 356.5 0" stroke="#e8890c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
+<text x="28" y="72" class="st">Every row has the same columns. Keys link the tables together.</text>
+<text x="70" y="116" class="h" fill="#5b5bd6">customers</text><rect x="70" y="124" width="410" height="106" rx="8" fill="#ffffff" stroke="#5b5bd6" /><path d="M70 132 q0 -8 8 -8 h394 q8 0 8 8 v20 h-410 z" fill="#ecebff" stroke="#5b5bd6"/><text x="78" y="143" class="h" fill="#5b5bd6">customer_id</text><text x="188" y="143" class="h"  fill="#1f2433">first_name</text><text x="298" y="143" class="h"  fill="#1f2433">city</text><text x="398" y="143" class="h"  fill="#1f2433">store_id</text><path d="M70 152 h410" stroke="#d9dce5"/><text x="78" y="169.5" class="c"  fill="#1f2433">1</text><text x="188" y="169.5" class="c"  fill="#1f2433">Ava</text><text x="298" y="169.5" class="c"  fill="#1f2433">Berlin</text><text x="398" y="169.5" class="c"  fill="#1f2433">2</text><rect x="71" y="178" width="408" height="26" fill="#ecebff" /><path d="M70 178 h410" stroke="#d9dce5"/><text x="78" y="195.5" class="c"  fill="#1f2433">2</text><text x="188" y="195.5" class="c"  fill="#1f2433">Ben</text><text x="298" y="195.5" class="c"  fill="#1f2433">Paris</text><text x="398" y="195.5" class="c"  fill="#1f2433">1</text><path d="M70 204 h410" stroke="#d9dce5"/><text x="78" y="221.5" class="c"  fill="#1f2433">3</text><text x="188" y="221.5" class="c"  fill="#1f2433">Cara</text><text x="298" y="221.5" class="c" fill="#9aa1b1" font-style="italic">NULL</text><text x="398" y="221.5" class="c"  fill="#1f2433">2</text><path d="M180 124 v106" stroke="#d9dce5"/><path d="M290 124 v106" stroke="#d9dce5"/><path d="M390 124 v106" stroke="#d9dce5"/><text x="690" y="142" class="h" fill="#e8890c">stores</text><rect x="690" y="150" width="190" height="80" rx="8" fill="#ffffff" stroke="#e8890c" /><path d="M690 158 q0 -8 8 -8 h174 q8 0 8 8 v20 h-190 z" fill="#fff1dc" stroke="#e8890c"/><text x="698" y="169" class="h" fill="#e8890c">store_id</text><text x="778" y="169" class="h"  fill="#1f2433">store_name</text><path d="M690 178 h190" stroke="#d9dce5"/><text x="698" y="195.5" class="c"  fill="#1f2433">1</text><text x="778" y="195.5" class="c"  fill="#1f2433">Riverside</text><path d="M690 204 h190" stroke="#d9dce5"/><text x="698" y="221.5" class="c"  fill="#1f2433">2</text><text x="778" y="221.5" class="c"  fill="#1f2433">Old Town</text><path d="M770 150 v80" stroke="#d9dce5"/>
+    <path d="M235 98 L235 122" stroke="#5b5bd6" stroke-width="2" fill="none" marker-end="url(#arA)" /><text x="244" y="104" class="s"  fill="#5d6578">a column: one kind of fact</text>
+    <path d="M540 191 L486 191" stroke="#5b5bd6" stroke-width="2" fill="none" marker-end="url(#arA)" /><text x="546" y="195" class="s"  fill="#5d6578">a row: one customer</text>
+    <path d="M455 217 Q570.5 257 686 217" stroke="#e8890c" stroke-width="2" fill="none" marker-end="url(#arB)" />
+    <text x="296" y="252" class="s"  fill="#5d6578">↑ NULL: no value (unknown or missing)</text>
+    <rect x="70" y="280" width="327.1" height="22" rx="11" fill="#ecebff" stroke="#5b5bd6" /><text x="79" y="295.5" class="lab" fill="#5b5bd6">PRIMARY KEY: a unique id for each row</text>
+    <rect x="440" y="280" width="393.50000000000006" height="22" rx="11" fill="#fff1dc" stroke="#e8890c" /><text x="449" y="295.5" class="lab" fill="#e8890c">FOREIGN KEY: points at a row of another table</text>
+  
+</svg>

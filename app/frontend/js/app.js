@@ -177,6 +177,7 @@ function makeEditor(textarea, onRun, onSubmit, getDb) {
       get: () => cm.getValue(), set: v => cm.setValue(v), onChange: f => cm.on('change', f), refresh: () => cm.refresh(),
       setMode: m => cm.setOption('mode', m),
       selection: () => cm.getSelection(),
+      insert: text => { cm.replaceSelection(text); cm.focus(); },
     };
   }
   textarea.addEventListener('keydown', e => {
@@ -186,6 +187,7 @@ function makeEditor(textarea, onRun, onSubmit, getDb) {
   return {
     get: () => textarea.value, set: v => { textarea.value = v; }, onChange: f => textarea.addEventListener('input', f), refresh() {},
     selection: () => textarea.value.slice(textarea.selectionStart, textarea.selectionEnd),
+    insert: text => { textarea.focus(); document.execCommand('insertText', false, text); },
   };
 }
 // The SQL engine the learner writes in. PostgreSQL and SQL Server are translated to MySQL by the server.
@@ -384,7 +386,9 @@ function showOverview() {
   const next = qs.find(q => !solved.has(q.id));
   const t = setTopic(filter.set);
   const st = t ? topicStatus(t) : null;
-  const grid = `<div class="pq-grid">${DIFFS.map(d => `<div class="pq-col"><div class="pq-head ${d}">${d} · ${qs.filter(q => q.difficulty === d && solved.has(q.id)).length}/${qs.filter(q => q.difficulty === d).length}</div>` +
+  // only the levels this set has (company questions have no Easy ones), so no empty column
+  const diffs = DIFFS.filter(d => qs.some(q => q.difficulty === d));
+  const grid = `<div class="pq-grid" style="--cols: ${diffs.length || 1}">${diffs.map(d => `<div class="pq-col"><div class="pq-head ${d}">${d} · ${qs.filter(q => q.difficulty === d && solved.has(q.id)).length}/${qs.filter(q => q.difficulty === d).length}</div>` +
     qs.filter(q => q.difficulty === d).map(q => `<a href="#${q.id}" class="pq st-${store.status(q.id)}" title="${Q_STATUS[store.status(q.id)]}"><span class="pid">${q.id}${q.company ? ' · ' + esc(q.company) : ''}</span>${esc(q.title)}</a>`).join('') + '</div>').join('')}</div>`;
   const tried = qs.filter(q => store.status(q.id) === 'tried').length, opened = qs.filter(q => store.status(q.id) === 'opened').length;
   const statusLine = `<div class="ov-status"><span class="sdot st-solved"></span>${done} solved <span class="sdot st-tried"></span>${tried} attempted <span class="sdot st-opened"></span>${opened} opened <span class="sdot st-new"></span>${qs.length - done - tried - opened} not started</div>`;
@@ -409,6 +413,8 @@ function showOverview() {
     <div class="ov-actions">${next ? `<a class="primary btnlink" href="#${next.id}">${done ? 'Continue' : 'Start'}: ${esc(next.id)} ${esc(next.title)} &rarr;</a>` : '<span class="all-done">&#10003; Every question in this set is solved.</span>'}
       ${t ? `<a class="ghost btnlink" href="#learn/${t.slug}">Read the notes</a>` : ''}</div>
     ${statusLine}${grid}${areas}`;
+  // a fresh overview starts at its top, not where the last question was scrolled to
+  const ws = el.closest('.workspace'); if (ws) ws.scrollTop = 0;
   el.querySelectorAll('.area').forEach(b => b.onclick = () => { filter.topic = b.dataset.area; setQuestionSet(filter.set); });
   renderList();
   const hash = practiceMode === 'full' ? '#full-practice' : practiceMode === 'company' ? '#company-practice' : '#topic-practice/' + filter.set;
@@ -473,13 +479,25 @@ async function openQuestion(id) {
   $('#qPrompt').innerHTML = q.prompt;
   // the rules the answer depends on, spelled out (period and date column, rows kept / left out, row order)
   const RULE_LABEL = { period: 'Time period', keep: 'Only rows where', drop: 'Leave out rows where', sort: 'Row order' };
-  const rules = (q.rules || []).slice();
-  if (q.mode !== 'write' && !rules.some(r => r.kind === 'sort') && !q.ordered) rules.push({ kind: 'sort', text: 'any order is fine' });
   const ruleText = t => esc(t).replace(/^([a-z_0-9]+\.[a-z_0-9]+)/i, '<code>$1</code>').replace(/('[^']*')/g, '<code>$1</code>')
     .replace(/(\w+) (ascending|descending)/g, '<code>$1</code> $2');
+  // The brief: the request in business words, then a checklist of the filters (or, for questions that
+  // change tables, of what must be true afterwards). Written per question; questions without one
+  // (company questions) get the filters read from the model solution.
+  const autoFilters = (q.rules || []).filter(r => r.kind !== 'sort').map(r => `<b>${RULE_LABEL[r.kind]}:</b> ${ruleText(r.text)}`);
+  const filters = q.filters || autoFilters;
+  const write = q.mode === 'write';
+  $('#qBrief').classList.toggle('hidden', !q.ask && !filters.length);
+  $('#qBrief').innerHTML = (q.ask ? `<div class="qb-ask"><span class="qb-label">The ask</span><p>${q.ask}</p></div>` : '') +
+    `<div class="qb-filters"><div class="qb-label">${write ? 'Checklist' : 'Filters to apply'}</div>` +
+    (filters.length ? `<ul class="qb-check">${filters.map(f => `<li>${f}</li>`).join('')}</ul>`
+      : `<p class="muted qb-none">${write ? 'See the details below.' : 'No filter: every row counts.'}</p>`) + '</div>' +
+    `<div class="qb-label qb-details">The details</div>`;
+  // the row order (the filters are in the brief above)
+  const rules = (q.rules || []).filter(r => r.kind === 'sort');
+  if (!write && !rules.length && !q.ordered) rules.push({ kind: 'sort', text: 'any order is fine' });
   $('#qRules').classList.toggle('hidden', !rules.length);
-  $('#qRules').innerHTML = rules.length ? '<div class="q-rules-h">Rules your answer must follow</div><ul>' +
-    rules.map(r => `<li><b>${RULE_LABEL[r.kind]}:</b> ${ruleText(r.text)}</li>`).join('') + '</ul>' : '';
+  $('#qRules').innerHTML = rules.length ? '<ul>' + rules.map(r => `<li><b>${RULE_LABEL[r.kind]}:</b> ${ruleText(r.text)}</li>`).join('') + '</ul>' : '';
   // the tables this question needs, with their columns (company questions show their tables in the prompt)
   const need = q.track === 'company' ? [] : (q.tableInfo && q.tableInfo.length ? q.tableInfo : (q.tables || []).map(name => ({ name })));
   $('#qTables').classList.toggle('hidden', !need.length);
@@ -507,6 +525,7 @@ async function openQuestion(id) {
     $('#expCount').textContent = '';
     renderError($('#expTable'), 'The expected result is not available right now. Please try again in a moment.');
   }
+  if (typeof onQuestionShown === 'function') onQuestionShown();
 }
 
 editor.onChange(() => { if (current && !settingEditor) store.draft(current.id, editor.get()); });
@@ -599,7 +618,6 @@ async function submit() {
 
 $('#btnRun').onclick = run;
 $('#btnSubmit').onclick = submit;
-$('#btnSchema').onclick = () => { if (current) { modelDb = current.db === 'sandbox' ? CONFIG.learningDb : current.db; location.hash = '#schema'; } };
 let solutionArmed = null;
 $('#btnSolution').onclick = async () => {
   const b = $('#solutionBox'), btn = $('#btnSolution');
@@ -607,18 +625,43 @@ $('#btnSolution').onclick = async () => {
   // two clicks instead of a pop-up: "are you sure?" without blocking the page
   if (solutionArmed !== current.id) {
     solutionArmed = current.id; btn.textContent = 'Click again to show';
-    setTimeout(() => { if (solutionArmed) { solutionArmed = null; btn.textContent = 'Show solution'; } }, 3000);
+    const armedFor = current.id;
+    setTimeout(() => { if (solutionArmed === armedFor) { solutionArmed = null; btn.textContent = 'Show solution'; } }, 3000);
     return;
   }
   solutionArmed = null; btn.textContent = 'Hide solution';
   const s = await api(`/api/questions/${current.id}/solution?engine=${engine}`);
   if (s.engineSolution) s.solution = s.engineSolution;
   b.innerHTML = `<strong>One possible solution${s.engineSolution ? ` (${esc(s.engine)}, translated automatically from MySQL)` : ''}</strong><pre>${esc(s.solution)}</pre>` +
-    (s.explanation ? `<div>${s.explanation}</div>` : '') +
-    `<div class="actions"><button id="copySol" class="ghost">Copy into editor</button></div>`;
+    `<div class="actions"><button id="copySol" class="ghost">Copy into editor</button></div>` +
+    (s.explanation ? `<div>${s.explanation}</div>` : '') + renderSolutionSteps(s.steps, !!s.engineSolution, current.mode === 'write');
   b.classList.remove('hidden');
   $('#copySol').onclick = () => editor.set(s.solution);
 };
+
+// "How it works, step by step": the model solution walked through in the order the database runs it.
+// Above the steps, a strip of the clauses in run order, with the ones this query uses lit up.
+const RUN_ORDER = ['FROM', 'JOIN', 'WHERE', 'GROUP BY', 'HAVING', 'SELECT', 'DISTINCT', 'ORDER BY', 'LIMIT'];
+const tickCode = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+function renderSolutionSteps(steps, translated, write) {
+  if (!steps || !steps.length) return '';
+  const used = new Set(steps.map(x => x.tag));
+  const strip = write ? '' : `<div class="run-order" aria-label="The order the database runs a query">${RUN_ORDER.map((t, i) =>
+    `<span class="ro ${used.has(t) ? 'on' : ''}" data-tag="${t}">${i + 1}. ${t}</span>`).join('<span class="ro-arrow">&rarr;</span>')}</div>
+    <p class="muted small">You write <code>SELECT</code> first, but the database runs it almost last: it first finds the rows (FROM, JOIN), filters them (WHERE), groups them (GROUP BY, HAVING), and only then builds the columns, sorts and cuts.</p>`;
+  let n = 0;
+  const cards = steps.map(x => {
+    const plain = !x.sql && !RUN_ORDER.includes(x.tag);
+    const num = plain ? '' : `<span class="st-n">${++n}</span>`;
+    return `<li class="st depth-${Math.min(x.depth, 3)} ${plain ? 'st-note' : ''}" data-tag="${esc(x.tag)}">
+      ${num}<div class="st-main"><span class="st-tag">${esc(x.tag)}</span> <span class="st-text">${tickCode(x.text)}</span>
+      ${x.items ? `<ul class="st-items">${x.items.map(i => `<li>${tickCode(i)}</li>`).join('')}</ul>` : ''}
+      ${x.sql ? `<code class="st-sql">${esc(x.sql)}</code>` : ''}</div></li>`;
+  }).join('');
+  return `<div class="sol-steps"><h4>How it works, step by step</h4>${strip}
+    ${translated ? '<p class="muted small">The steps follow the MySQL version of the solution; the other engine runs the same steps.</p>' : ''}
+    <ol class="st-list">${cards}</ol></div>`;
+}
 
 // ---------- playground ----------
 async function pgRun() {
@@ -947,6 +990,8 @@ $('#tblDetail').addEventListener('click', e => { const a = e.target.closest('.dm
 // ---------- My Learning ----------
 if (window.marked) marked.setOptions({ gfm: true });
 let learnSlug = null;
+let learnPart = 'notes';   // 'notes' (small shop data) or 'guide' (the deep-dive guide on the big data)
+const learnHash = (slug, part) => '#learn/' + slug + (part === 'guide' ? '/guide' : '');
 
 function renderTopicList() {
   let lastStage = null, step = 0;
@@ -977,39 +1022,43 @@ function levelOf(levels, num) {
 }
 
 // A topic page is built once (Markdown -> HTML, highlighting, diagrams) and kept, so coming back is instant.
-const topicCache = new Map();   // slug -> { t, html, toc, examples }
+const topicCache = new Map();   // "slug|part" -> { t, html, toc, examples }
 async function openTopic(slug, opts = {}) {
-  learnSlug = slug;
+  const part = opts.part === 'guide' ? 'guide' : 'notes';
+  learnSlug = slug; learnPart = part;
+  const key = slug + '|' + part;
   renderTopicList();
   $('#learnEmpty').classList.add('hidden');
   $('#learnPane').classList.remove('hidden');
-  history.replaceState(null, '', '#learn/' + slug);
-  let c = topicCache.get(slug);
+  history.replaceState(null, '', learnHash(slug, part));
+  let c = topicCache.get(key);
   if (!c) {
     $('#learnHero').innerHTML = '';
+    $('#learnTabs').classList.add('hidden');
     $('#learnToc').innerHTML = '';
     $('#learnPractice').innerHTML = '';
     $('#learnNav').innerHTML = '';
-    $('#learnDoc').innerHTML = '<div class="status">Loading notes...</div>';
-    try { c = await buildTopic(slug); }
-    catch (err) { if (learnSlug === slug) renderError($('#learnDoc'), err.message); return; }
-    topicCache.set(slug, c);
-    if (learnSlug !== slug) return;   // the reader moved on meanwhile
+    $('#learnDoc').innerHTML = `<div class="status">Loading ${part === 'guide' ? 'the guide' : 'notes'}...</div>`;
+    try { c = await buildTopic(slug, part); }
+    catch (err) { if (learnSlug === slug && learnPart === part) renderError($('#learnDoc'), err.message); return; }
+    topicCache.set(key, c);
+    if (learnSlug !== slug || learnPart !== part) return;   // the reader moved on meanwhile
   }
   $('#learnDoc').innerHTML = c.html;
   $('#learnToc').innerHTML = c.toc;
   renderTopicChrome(c);
   if (!store.topics[slug]) { store.visitTopic(slug); renderTopicList(); renderTopicChrome(c); }
   const ws = $('#view-learning .workspace');
-  const target = opts.resume && store.topics[slug] && store.topics[slug].lastSection && document.getElementById(store.topics[slug].lastSection);
+  // reading position and "notes read" belong to the notes; the guide always opens at the top
+  const target = part === 'notes' && opts.resume && store.topics[slug] && store.topics[slug].lastSection && document.getElementById(store.topics[slug].lastSection);
   ws.scrollTop = 0;
   headTops = null;
   if (target) target.scrollIntoView({ block: 'start' });
   onLearnScroll();
 }
 
-async function buildTopic(slug) {
-  const t = await api('/api/learning/' + slug);
+async function buildTopic(slug, part = 'notes') {
+  const t = await api('/api/learning/' + slug + (part === 'guide' ? '?part=guide' : ''));
   const doc = document.createElement('div');
   doc.innerHTML = window.marked ? marked.parse(t.markdown) : `<pre>${esc(t.markdown)}</pre>`;
   const h1 = doc.querySelector('h1'); if (h1) h1.remove();   // the hero shows the title
@@ -1029,7 +1078,7 @@ async function buildTopic(slug) {
         if (lvl && lvl !== prevLvl) {
           // a banner where a new level starts, and a group title in the contents menu
           const intro = (t.levelIntro || {})[lvl] || '';
-          h.insertAdjacentHTML('beforebegin', `<div class="level-banner ${lvl}"><div class="lb-kicker">Level ${LEVEL_NUM[lvl]} of 3</div>` +
+          h.insertAdjacentHTML('beforebegin', `<div class="level-banner ${lvl}" id="lvl-${lvl}"><div class="lb-kicker">Level ${LEVEL_NUM[lvl]} of 3</div>` +
             `<div class="lb-title">${LEVEL_NAMES[lvl]}</div>${intro ? `<div class="lb-text">${esc(intro)}</div>` : ''}</div>`);
           toc.push(`<div class="toc-level ${lvl}">${LEVEL_NAMES[lvl]}</div>`);
         }
@@ -1059,6 +1108,12 @@ async function buildTopic(slug) {
       card.className = 'result-card error';
       card.innerHTML = `<div class="result-head"><span>MySQL error</span></div><div class="result-body err">${esc(next.textContent.trim())}</div>`;
       p.replaceWith(card); next.remove();
+    } else if (next && next.tagName === 'PRE') {
+      // a statement MySQL gives back (SHOW CREATE TABLE): shown as text in a result card
+      card.className = 'result-card';
+      card.innerHTML = '<div class="result-head"><span>Result</span></div>';
+      const wrap = document.createElement('div'); wrap.className = 'result-body pre';
+      p.replaceWith(card); wrap.appendChild(next); next.classList.add('result-pre'); card.appendChild(wrap);
     } else if (next && /no rows/.test(next.textContent)) {
       card.className = 'result-card empty';
       card.innerHTML = '<div class="result-head"><span>Result</span><span class="muted">0 rows</span></div><div class="result-body none">No rows returned</div>';
@@ -1106,6 +1161,7 @@ async function buildTopic(slug) {
   let n = 0, examples = 0;
   for (const code of [...doc.querySelectorAll('pre > code')]) {
     const pre = code.parentElement;
+    if (pre.classList.contains('result-pre')) continue;
     const src = code.textContent.replace(/\n$/, '');
     if (code.classList.contains('language-mermaid')) {
       const box = document.createElement('div'); box.className = 'mermaid-box';
@@ -1123,7 +1179,7 @@ async function buildTopic(slug) {
     const startRe = t.db === 'sandbox'
       ? /^\s*(SELECT|WITH|\(|SHOW|DESCRIBE|DESC|CREATE|ALTER|DROP|TRUNCATE|RENAME|INSERT|REPLACE|UPDATE|DELETE|START|BEGIN|COMMIT|ROLLBACK)\b/i
       : /^\s*(SELECT|WITH|\()/i;
-    const runnable = isSql && startRe.test(src.replace(/^\s*--.*$/gm, '')) && !/\.\.\./.test(src) && !/\b(table_name|column_name|condition)\b/.test(src);
+    const runnable = t.runnable !== false && isSql && startRe.test(src.replace(/^\s*--.*$/gm, '')) && !/\.\.\./.test(src) && !/\b(table_name|column_name|condition)\b/.test(src);
     if (isSql && window.CodeMirror && CodeMirror.runMode) {
       code.innerHTML = '';
       CodeMirror.runMode(src, 'text/x-mysql', code);
@@ -1141,7 +1197,7 @@ async function buildTopic(slug) {
     if (runnable) examples++;
   }
   const words = doc.textContent.split(/\s+/).length;
-  return { t, html: doc.innerHTML, toc: tocHtml, examples, mins: Math.max(1, Math.round(words / 200)), sections: doc.querySelectorAll('h2').length };
+  return { t, part, html: doc.innerHTML, toc: tocHtml, examples, mins: Math.max(1, Math.round(words / 200)), sections: doc.querySelectorAll('h2').length };
 }
 
 // Copy / Try in Playground on code cards (one listener for the whole page, so cached pages keep working)
@@ -1164,20 +1220,27 @@ $('#learnDoc').addEventListener('click', async e => {
 function renderTopicChrome(c) {
   const t = c.t, slug = t.slug, st = topicStatus(t);
   const qs = questions.filter(q => q.track === t.track), solved = store.solved;
-  const resumeEl = st.lastSection && st.lastSection !== 'sec-0' && document.getElementById(st.lastSection);
+  const resumeEl = c.part !== 'guide' && st.lastSection && st.lastSection !== 'sec-0' && document.getElementById(st.lastSection);
   const resumeTitle = resumeEl ? resumeEl.textContent.replace(/(Beginner|Medium|Hard)$/, '').trim() : '';
-  $('#rtTitle').textContent = t.title;
+  const guide = c.part === 'guide';
+  $('#rtTitle').textContent = t.title + (guide ? ' · deep-dive guide' : '');
+  const kicker = guide
+    ? `Deep-dive guide · big company data${t.db ? ` · examples on <code>retail</code>, <code>hr</code>, <code>finance</code>` : ' · run in a lab copy'}`
+    : `${esc(t.stage || 'My Learning')}${t.db ? ` · database <code>${esc(t.db)}</code>` : ''}`;
+  $('#learnHero').classList.toggle('guide', guide);
   $('#learnHero').innerHTML = `
-    <div class="hero-top"><div class="hero-kicker">${esc(t.stage || 'My Learning')}${t.db ? ` · database <code>${esc(t.db)}</code>` : ''}</div>${statusPill(st)}</div>
-    <h1>${esc(t.title)}</h1>
-    <p class="hero-blurb">${esc(t.blurb || '')}</p>
+    <div class="hero-top"><div class="hero-kicker">${kicker}</div>${statusPill(st)}</div>
+    <h1>${esc(t.title)}${guide ? ' <span class="hero-sub">on the big data</span>' : ''}</h1>
+    <p class="hero-blurb">${guide ? (t.guideTitle ? esc(t.guideTitle) + ': the tables of Acme Retail Group, the data behind Full practice.'
+      : 'The same ideas on millions of real rows (Acme Retail Group): real business questions, the traps that only show up at scale, and how MySQL runs them. Read the notes first.')
+      : esc(t.blurb || '')}</p>
     <div class="hero-stats">
       <span class="stat"><b>${c.mins}</b> min read</span>
       <span class="stat"><b>${c.sections}</b> sections</span>
       ${c.examples ? `<span class="stat"><b>${c.examples}</b> runnable examples</span>` : ''}
       ${qs.length ? `<span class="stat"><b>${qs.length}</b> practice questions</span>` : ''}
     </div>
-    ${t.levels ? `<div class="hero-levels">${Object.keys(t.levels).map(k => `<span class="lvl-chip ${k}">${LEVEL_NAMES[k]}</span>`).join('<span class="arrow">&rarr;</span>')}</div>` : ''}
+    ${t.levels ? `<div class="hero-levels"><span class="muted hl-label">Jump to</span>${Object.keys(t.levels).map(k => `<button type="button" class="lvl-chip ${k}" data-jump="lvl-${k}" title="Go to where the ${LEVEL_NAMES[k]} level starts">${LEVEL_NAMES[k]}</button>`).join('<span class="arrow">&rarr;</span>')}</div>` : ''}
     <div class="hero-steps">
       <div class="hstep ${st.read ? 'ok' : ''}"><span class="hs-i">${st.read ? '&#10003;' : '1'}</span><span>${st.read ? 'Notes read' : 'Read the notes (to the end)'}</span></div>
       ${qs.length ? `<div class="hstep ${st.solved === st.total ? 'ok' : ''}"><span class="hs-i">${st.solved === st.total ? '&#10003;' : '2'}</span><span>Practice: ${st.solved}/${st.total} solved</span>${bar(Math.round(100 * st.solved / st.total))}</div>` : ''}
@@ -1187,6 +1250,16 @@ function renderTopicChrome(c) {
       </div>
     </div>`;
   const r = $('#btnResume'); if (r) r.onclick = () => resumeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#learnHero').querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
+    const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  // Notes / Deep-dive guide tabs (topics with a guide on the big data)
+  const tabs = $('#learnTabs');
+  tabs.classList.toggle('hidden', !t.hasGuide);
+  tabs.innerHTML = t.hasGuide ? `
+    <a href="${learnHash(slug, 'notes')}" class="ltab ${guide ? '' : 'active'}"><span class="lt-t">Notes</span><span class="lt-s">small shop data · start here</span></a>
+    <a href="${learnHash(slug, 'guide')}" class="ltab ${guide ? 'active' : ''}"><span class="lt-t">Deep-dive guide</span><span class="lt-s">big company data · ${t.guideTitle ? 'reference' : 'after the notes'}</span></a>
+    <span class="lt-note muted">${guide ? 'Reading the guide doesn\'t change your progress: the notes and the practice questions do.' : 'Done with the notes? The guide shows the same ideas on millions of real rows.'}</span>` : '';
 
   // ---- "notes read" box + practice card at the end ----
   const readBox = `<div class="read-box ${st.read ? 'ok' : ''}">${st.read
@@ -1243,15 +1316,15 @@ function onLearnScroll() {
     // remember where the reader is (saved a moment after they stop scrolling)
     clearTimeout(saveTimer);
     const slug = learnSlug;
-    if (slug && currentId) saveTimer = setTimeout(() => store.visitTopic(slug, currentId), 1500);
+    if (slug && currentId && learnPart === 'notes') saveTimer = setTimeout(() => store.visitTopic(slug, currentId), 1500);
   }
   // reaching the end of the notes counts as reading them
   const t = topics.find(x => x.slug === learnSlug);
-  if (t && frac > 0.97 && max > 400 && store.topics[t.slug] && !store.topics[t.slug].readAt && !markingRead) {
+  if (t && learnPart === 'notes' && frac > 0.97 && max > 400 && store.topics[t.slug] && !store.topics[t.slug].readAt && !markingRead) {
     markingRead = true;
     store.setRead(t.slug, true).then(() => {
       renderTopicList();
-      const c = topicCache.get(t.slug); if (c && learnSlug === t.slug) renderTopicChrome(c);
+      const c = topicCache.get(t.slug + '|' + learnPart); if (c && learnSlug === t.slug) renderTopicChrome(c);
       const st = topicStatus(t);
       toast(st.state === 'done' ? doneMsg(t.title) : 'Notes read.' + (st.total ? ` To complete the topic, solve its ${st.total - st.solved} practice question(s) left.` : ''));
     }).catch(() => {}).finally(() => { markingRead = false; });
@@ -1307,9 +1380,11 @@ function showView(view, arg) {
   if (view === 'schema') renderSchema(arg);
   if (view === 'learning') {
     renderTopicList();
-    const slug = arg || learnSlug || (topics.find(t => topicStatus(t).state === 'progress') || topics.find(t => topicStatus(t).state === 'new') || topics[0] || {}).slug;
-    if (slug && (slug !== learnSlug || !topicCache.has(slug))) openTopic(slug, { resume: true });
-    else if (slug) { const c = topicCache.get(slug); if (c) renderTopicChrome(c); }
+    const a = typeof arg === 'string' ? { slug: arg } : arg || {};
+    const slug = a.slug || learnSlug || (topics.find(t => topicStatus(t).state === 'progress') || topics.find(t => topicStatus(t).state === 'new') || topics[0] || {}).slug;
+    const part = a.slug ? (a.part === 'guide' ? 'guide' : 'notes') : learnPart;
+    if (slug && (slug !== learnSlug || part !== learnPart || !topicCache.has(slug + '|' + part))) openTopic(slug, { resume: true, part });
+    else if (slug) { const c = topicCache.get(slug + '|' + part); if (c) renderTopicChrome(c); }
   }
   if (view === 'topic-practice') enterPractice('topic', arg);
   if (view === 'full-practice') enterPractice('full', arg);
@@ -1705,10 +1780,10 @@ startApp = async function () { if (!me) me = (await apiSend('GET', '/api/auth/me
 function route() {
   if (!started) return;
   const h = decodeURIComponent(location.hash.slice(1));
-  const [head, sub] = h.split('/');
+  const [head, sub, third] = h.split('/');
   const q = questions.find(x => x.id === h);
   if (q) showView(q.track === 'general' ? 'full-practice' : q.track === 'company' ? 'company-practice' : 'topic-practice', { set: q.track, q: q.id });
-  else if (head === 'learn' || head === 'learning') showView('learning', sub || null);
+  else if (head === 'learn' || head === 'learning') showView('learning', sub ? { slug: sub, part: third } : null);
   else if (head === 'topic-practice') showView('topic-practice', { set: sub || null });
   else if (head === 'full-practice') showView('full-practice', {});
   else if (head === 'company-practice') showView('company-practice', {});

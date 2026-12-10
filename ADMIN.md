@@ -17,8 +17,11 @@ Learning/
 │  ├─ 02_learning_shop.sql    the small learning database `shop` (seconds)
 │  ├─ 00_master_build.sql     creates + fills retail, hr, finance (15-30 minutes)
 │  ├─ 01_pipeline_ready.sql   adds created_at / updated_at, auto ids, unique keys and checks for future data loads
+│  ├─ 03_company_questions.sql, 04_interview_questions.sql, 05_datalemur_questions.sql
+│  │                          one small database per company question (lc_<n>, iq_<n>, dl_<n>), with its rows
+│  ├─ 06_app_database.sql     design of the app's own database `sqllab_app` (accounts, progress, question catalog), no rows
 │  ├─ build.ps1               runs the scripts with the settings from .env
-│  └─ build/                  generators the SQL files are made from (make_shop.py makes 02)
+│  └─ build/                  generators the SQL files are made from (see "Where every database comes from")
 ├─ learning/
 │  ├─ 10_What_is_SQL.md … 18_DML.md   Learning path notes (on shop), with real query results
 │  ├─ 00_Schema_design.md     data model of retail, hr and finance
@@ -71,6 +74,22 @@ powershell -ExecutionPolicy Bypass -File .\SQL\build.ps1 -ShopOnly
 - The data is generated the same way every time, so every rebuild gives exactly the same rows and the expected answers in the app and the notes stay correct.
 - After the big data is built, `SQL/01_pipeline_ready.sql` runs automatically (see "Ready for data loads" below). It only adds columns, keys and checks; it never changes a value.
 - Prefer MySQL Workbench? Run `SQL/02_learning_shop.sql`, `SQL/00_master_build.sql`, then `SQL/01_pipeline_ready.sql`, but first raise *Edit > Preferences > SQL Editor > DBMS connection read timeout* to 3600 seconds.
+
+### Where every database comes from
+
+Every database the platform uses has its script in `SQL/`. The big data has no INSERT lines: `00_master_build.sql` makes MySQL generate the 10 million rows itself (a number table `seq` from 1 to 1,000,000, joined and hashed into names, dates and amounts), which is why the file is small. The same rows come out on every run.
+
+| Database | Script | Made by | Rows |
+|---|---|---|---|
+| `shop` | `02_learning_shop.sql` | `build/make_shop.py` | written out as INSERTs (about 200) |
+| `retail`, `hr`, `finance` | `00_master_build.sql`, then `01_pipeline_ready.sql` | `build/master_template.sql` + `build/expand.py` | generated inside MySQL (about 10 million) |
+| `lc_<n>` | `03_company_questions.sql` | `build/make_company.py` | written out as INSERTs |
+| `iq_<n>` | `04_interview_questions.sql` | `build/make_interview.py` | written out as INSERTs |
+| `dl_<n>` | `05_datalemur_questions.sql` | `build/make_datalemur.py` | written out as INSERTs |
+| `sqllab_app` | `06_app_database.sql` | `node ..\SQL\build\dump_app_schema.js` (from `app`), read from the live database | none: accounts and progress stay private; the app refills `questions` at start |
+| `sqllab_run_*`, sandboxes | none | made by the app from `shop` while it runs, and dropped again | temporary copies |
+
+Rule: **any change to a database goes into `SQL/` too.** Change the generator (never the generated `.sql` by hand), run it, and rebuild. For `sqllab_app`, change `app/backend/auth/accounts.js` or `question-catalog.js`, start the app once, then run `dump_app_schema.js`.
 
 ## 2. Start the app and log in
 
