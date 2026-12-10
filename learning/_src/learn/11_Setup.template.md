@@ -39,6 +39,8 @@ A topic is **completed** when you have read its notes and solved all of its prac
 
 The editor in the **SQL Playground** works like this:
 
+![What happens when you press Run](pics/query-journey.svg)
+
 - Pick the database in the **Database** list. For the learning path, that is **shop**.
 - Type a query and press **Run** (or Ctrl+Enter).
 - Select part of the text before pressing Run to run **only the selected part**. Handy when the editor holds several queries.

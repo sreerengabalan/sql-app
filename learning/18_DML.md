@@ -8,6 +8,8 @@
 
 Back to the library. DDL built the shelves. **DML** (*data manipulation language*) is what you do with the books:
 
+![INSERT, UPDATE and DELETE](pics/dml-commands.svg)
+
 | Command | Library version | In SQL |
 |---|---|---|
 | `INSERT` | Put new books on the shelf | Add new rows |
@@ -568,6 +570,8 @@ Statement 2:
 ## 11. The safety net: transactions
 
 A **transaction** groups changes so you can keep them all (`COMMIT`) or undo them all (`ROLLBACK`). Until you commit, nothing is final.
+
+![COMMIT keeps the changes, ROLLBACK undoes them](pics/transaction.svg)
 
 **Task:** see what deleting every order line would look like, then change your mind:
 

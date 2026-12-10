@@ -8,6 +8,8 @@
 
 Some questions hide a second question inside them. "Which product is the **most expensive**?" really means:
 
+![The inner query runs first and feeds the outer one](pics/subquery.svg)
+
 1. First: what is the highest price?
 2. Then: which product has that price?
 

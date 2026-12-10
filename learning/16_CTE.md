@@ -8,6 +8,8 @@
 
 Imagine cooking. Before you start, you chop the onions and put them in a bowl labelled **"onions"**. Later the recipe just says "add the onions"; you don't explain the chopping again.
 
+![A CTE: a query in named steps](pics/cte-steps.svg)
+
 A **CTE** (Common Table Expression) does that for a query:
 
 1. Write a small query first and give its result a **name**.
@@ -304,6 +306,8 @@ Result:
 
 A **recursive** CTE runs **again and again**, each time building on the rows it made the round before, until there is nothing new.
 
+![A recursive CTE repeats until nothing new is found](pics/recursive-cte.svg)
+
 An everyday picture: a phone tree. The CEO calls their direct reports; each of them calls theirs; it stops when someone has nobody to call. You only describe **who starts** and **how one round leads to the next**.
 
 ```sql
@@ -511,7 +515,7 @@ Result: MySQL stops with an error:
 
 ## 14. Practice
 
-The practice questions are below and in **Practice → Topic: CTEs**, all on the `shop` database. When you're done, **Full practice** has more questions on big, real-world data.
+The practice questions are below and in **Practice → Topic: CTEs**, all on the `shop` database. When you're done, try the real-world CTE topic in the final stage.
 
 ## Sources
 

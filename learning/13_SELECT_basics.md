@@ -132,6 +132,8 @@ Result:
 
 `WHERE` keeps the rows where a condition is true and drops the rest.
 
+![WHERE keeps the rows where the condition is true](pics/where-filter.svg)
+
 **Question:** which customers live in Dublin?
 
 ```sql
@@ -209,6 +211,8 @@ Result:
 
 
 > Missing values are `NULL`. `NULL` means "unknown", so `email = NULL` is never true, not even for missing emails. Always write `IS NULL` or `IS NOT NULL`.
+
+This is the short version. The next topic, **Filtering rows (WHERE)**, takes every operator from the very beginning, step by step: how each row is checked, AND / OR / NOT and brackets, BETWEEN, IN, LIKE patterns and the NULL traps.
 
 ## 5. ORDER BY: sorting
 
@@ -323,6 +327,8 @@ Yes. `BETWEEN` includes both ends.
 ## 7. Summarising: aggregate functions and GROUP BY
 
 An **aggregate function** turns many rows into one number:
+
+![GROUP BY makes one row per group](pics/group-by.svg)
 
 | Function | Gives |
 |---|---|
@@ -539,6 +545,8 @@ Without `ORDER BY`, `LIMIT` gives you *some* rows, not the "first" in any meanin
 
 You **write** the clauses in one order, but MySQL **runs** them in another:
 
+![The order you write vs the order the database runs](pics/run-order.svg)
+
 | Step | MySQL runs | What happens |
 |---|---|---|
 | 1 | `FROM` | Get the table (and joins) |
@@ -586,6 +594,8 @@ Result:
 
 The answer you need is often in two tables. `orders` knows the `customer_id`; `customers` knows the name. A **join** puts matching rows side by side.
 
+![A join adds columns, a UNION adds rows](pics/join-why.svg)
+
 ```sql
 SELECT o.order_id, o.order_date, c.first_name, c.last_name
 FROM orders o
@@ -627,6 +637,8 @@ Result:
 
 
 Joins get their own topic later; this is enough for everything in the learning path.
+
+This is a first taste. The topic **Joining tables (JOIN)** goes from the very beginning to LEFT, RIGHT and full joins, anti joins, self joins and the duplicate trap.
 
 ## 13. Putting it all together
 

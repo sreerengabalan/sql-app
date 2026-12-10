@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Learn &amp; Practise split · SQL Practice Lab UI sample</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{-webkit-font-smoothing:antialiased}
+code{font-family:"Cascadia Code",Consolas,monospace}
+.ln{display:flex;gap:14px;white-space:pre;font:13px/1.7 "Cascadia Code",Consolas,monospace}.ln i{opacity:.4;font-style:normal;width:16px;text-align:right;user-select:none}
+.null{opacity:.5;font-style:italic}
+.sample-tag{position:fixed;right:12px;bottom:12px;z-index:99;font:600 11px system-ui;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff}
+.sample-tag a{color:#fff}
+body{font:15px/1.65 "Segoe UI",system-ui;background:#fff;color:#1d2433;display:grid;grid-template-columns:1fr 1fr;height:100vh}
+  .note{overflow:auto;padding:30px 40px;border-right:1px solid #e8eaf0}
+  .crumb{font-size:12.5px;color:#7a8296}.lv{display:inline-block;background:#dcfce7;color:#166534;font-weight:700;font-size:11px;padding:2px 9px;border-radius:99px;margin-left:8px}
+  h1{font-size:28px;margin:6px 0 14px}h2{font-size:19px;margin:26px 0 8px}
+  img{width:100%;border-radius:14px;border:1px solid #eef0f4}
+  pre{background:#f4f6fb;border-radius:10px;padding:12px 14px;position:relative;font:13px/1.6 Consolas}pre b{position:absolute;right:10px;top:10px;font:700 11.5px system-ui;color:#0d9488;background:#ccfbf1;padding:3px 9px;border-radius:99px}
+  .kw{color:#0d9488;font-weight:700}.str{color:#b45309}
+  .play{display:flex;flex-direction:column;background:#f8fafc}
+  .ptop{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #e8eaf0;background:#fff}.ptop b{margin-right:auto}
+  .btn{border:1px solid #d6dae3;border-radius:8px;padding:6px 12px;background:#fff;font-weight:600;font-size:13px}.btn.p{background:#0d9488;color:#fff;border-color:#0d9488}
+  .ed{padding:16px 18px;background:#fff;border-bottom:1px solid #e8eaf0}
+  .out{padding:16px 18px;overflow:auto}.grid{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}.grid th{background:#eef2f7;text-align:left;padding:7px 10px}.grid td{padding:7px 10px;border-top:1px solid #eef0f4}
+  .mini{margin-top:14px;background:#fff;border:1px solid #e8eaf0;border-radius:12px;padding:10px}.miniER{width:100%;max-width:360px;display:block;margin:auto}.erA{fill:#ccfbf1;stroke:#0d9488}.erB{fill:#fef3c7;stroke:#d97706}.erL{stroke:#64748b;stroke-width:1.5}
+  .label{font-size:11px;font-weight:800;letter-spacing:.8px;color:#0d9488;text-transform:uppercase;margin-bottom:6px}
+</style></head><body>
+<div class="note"><div class="crumb">My Learning › 6. Joining tables<span class="lv">Beginner</span></div><h1>4. INNER JOIN: only the rows that match</h1>
+  <p><code>JOIN</code> is short for <code>INNER JOIN</code>: it keeps <b>only the pairs that match</b>. A row with no partner on the other side disappears.</p>
+  <img src="../learning/pics/join-types.svg" alt="The join types at a glance">
+  <h2>Try it</h2><pre><span class="kw">SELECT</span> o.order_id, s.store_name
+<span class="kw">FROM</span> orders o
+<span class="kw">JOIN</span> stores s <span class="kw">ON</span> s.store_id = o.store_id;<b>Try it →</b></pre>
+  <p>Every order has a store, so all 600 orders come back. Now try <code>employees</code>: online orders have no employee, so they disappear.</p>
+  <img src="../learning/pics/join-matching.svg" alt="How a join matches rows"></div>
+  <div class="play"><div class="ptop"><b>Playground · shop</b><button class="btn">▦ Tables</button><button class="btn p">Run ▸</button></div><div class="ed"><div class="ln"><i>1</i><span><span class="kw">SELECT</span> o.order_id, s.store_name, e.first_name <span class="kw">AS</span> served_by</span></div><div class="ln"><i>2</i><span><span class="kw">FROM</span> orders o</span></div><div class="ln"><i>3</i><span><span class="kw">JOIN</span> stores s <span class="kw">ON</span> s.store_id = o.store_id</span></div><div class="ln"><i>4</i><span><span class="kw">LEFT</span> <span class="kw">JOIN</span> employees e <span class="kw">ON</span> e.employee_id = o.employee_id</span></div><div class="ln"><i>5</i><span><span class="kw">WHERE</span> o.order_date <span class="kw">BETWEEN</span> <span class="str">'2025-04-01'</span> <span class="kw">AND</span> <span class="str">'2025-04-30'</span></span></div><div class="ln"><i>6</i><span><span class="kw">ORDER</span> <span class="kw">BY</span> o.order_id;</span></div></div>
+  <div class="out"><div class="label">Result · 7 rows</div><table class="grid"><thead><tr><th>order_id</th><th>store_name</th><th>served_by</th></tr></thead><tbody><tr><td>241</td><td>Riverside</td><td>Mia</td></tr><tr><td>242</td><td>Old Town</td><td>Noah</td></tr><tr><td>243</td><td>Online</td><td class="null">NULL</td></tr><tr><td>244</td><td>Riverside</td><td>Mia</td></tr><tr><td>245</td><td>Harbour</td><td>Liam</td></tr><tr><td>246</td><td>Online</td><td class="null">NULL</td></tr><tr><td>247</td><td>Old Town</td><td>Emma</td></tr></tbody></table><div class="mini"><div class="label">Tables in this query</div><svg viewBox="0 0 330 170" class="miniER"><g font-family="inherit" font-size="11">
+  <rect x="115" y="10" width="100" height="62" rx="8" class="erA"/><text x="125" y="28" font-weight="700">orders</text><text x="125" y="46">store_id FK</text><text x="125" y="62">employee_id FK</text>
+  <rect x="8" y="100" width="100" height="50" rx="8" class="erB"/><text x="18" y="118" font-weight="700">stores</text><text x="18" y="136">store_id PK</text>
+  <rect x="222" y="100" width="100" height="50" rx="8" class="erB"/><text x="232" y="118" font-weight="700">employees</text><text x="232" y="136">employee_id PK</text>
+  <path d="M140 72 L70 100" class="erL"/><path d="M190 72 L260 100" class="erL"/></g></svg></div></div></div>
+<div class="sample-tag">Sample 5 of 10 · Learn &amp; Practise split · <a href="index.html">all samples</a></div>
+</body></html>

@@ -1127,6 +1127,170 @@
    "text": "month ascending"
   }
  ],
+ "WHR-E1": [
+  {
+   "kind": "sort",
+   "text": "loyalty_points descending, then last_name ascending"
+  }
+ ],
+ "WHR-E2": [
+  {
+   "kind": "period",
+   "text": "stores.opened_date on or before 2021-12-31"
+  },
+  {
+   "kind": "sort",
+   "text": "opened_date ascending"
+  }
+ ],
+ "WHR-E3": [
+  {
+   "kind": "sort",
+   "text": "salary descending"
+  }
+ ],
+ "WHR-E4": [
+  {
+   "kind": "sort",
+   "text": "order_id ascending"
+  }
+ ],
+ "WHR-M1": [
+  {
+   "kind": "keep",
+   "text": "products.is_active = 1"
+  },
+  {
+   "kind": "sort",
+   "text": "stock_qty ascending, then product_name ascending"
+  }
+ ],
+ "WHR-M2": [
+  {
+   "kind": "sort",
+   "text": "price ascending, then product_name ascending"
+  }
+ ],
+ "WHR-M3": [
+  {
+   "kind": "sort",
+   "text": "order_id ascending"
+  }
+ ],
+ "WHR-M4": [
+  {
+   "kind": "sort",
+   "text": "city ascending, then last_name ascending"
+  }
+ ],
+ "WHR-H1": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "WHR-H3": [
+  {
+   "kind": "keep",
+   "text": "customers.last_name LIKE '_____%'"
+  },
+  {
+   "kind": "sort",
+   "text": "first_name ascending"
+  }
+ ],
+ "WHR-H4": [
+  {
+   "kind": "period",
+   "text": "orders.order_date from 2025-03-01 to 2025-05-31 (both days included)"
+  },
+  {
+   "kind": "sort",
+   "text": "order_date ascending, then order_id ascending"
+  }
+ ],
+ "JN-E1": [
+  {
+   "kind": "period",
+   "text": "orders.order_date from 2025-01-01 to 2025-01-31 (both days included)"
+  },
+  {
+   "kind": "sort",
+   "text": "order_id ascending"
+  }
+ ],
+ "JN-E2": [
+  {
+   "kind": "keep",
+   "text": "products.is_active = 1"
+  },
+  {
+   "kind": "sort",
+   "text": "category_name ascending, then product_name ascending"
+  }
+ ],
+ "JN-E3": [
+  {
+   "kind": "sort",
+   "text": "product_name ascending"
+  }
+ ],
+ "JN-E4": [
+  {
+   "kind": "sort",
+   "text": "order_date ascending, then order_id ascending"
+  }
+ ],
+ "JN-M1": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "JN-M2": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "JN-M3": [
+  {
+   "kind": "period",
+   "text": "orders.order_date from 2025-04-01 to 2025-04-30 (both days included)"
+  },
+  {
+   "kind": "sort",
+   "text": "order_id ascending"
+  }
+ ],
+ "JN-M4": [
+  {
+   "kind": "keep",
+   "text": "orders.status = 'Completed'"
+  },
+  {
+   "kind": "sort",
+   "text": "store_name ascending, then category_name ascending"
+  }
+ ],
+ "JN-H2": [
+  {
+   "kind": "sort",
+   "text": "customer_id ascending"
+  }
+ ],
+ "JN-H3": [
+  {
+   "kind": "sort",
+   "text": "store_name ascending, then category_name ascending"
+  }
+ ],
+ "JN-H4": [
+  {
+   "kind": "sort",
+   "text": "payment_method ascending"
+  }
+ ],
  "CASE-E1": [
   {
    "kind": "sort",

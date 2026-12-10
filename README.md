@@ -30,13 +30,25 @@ Open SQL Practice Lab and type your email. We email you a 6-digit code: type it 
 2. How it works and your first query
 3. Meet the data: Bean Street Coffee
 4. SELECT basics: filtering, sorting, grouping, joining two tables
-5. Building tables (DDL): CREATE, ALTER, DROP, keys and rules
-6. Changing data (DML): INSERT, UPDATE, DELETE, TRUNCATE, transactions
-7. CASE WHEN: if/then logic inside a query
-8. Subqueries: a query inside a query
-9. CTEs: named steps with WITH, including recursive CTEs
+5. Filtering rows (WHERE): comparison, AND / OR / NOT, BETWEEN, IN, LIKE and NULL
+6. Joining tables (JOIN): inner, left, right, full, anti, cross and self joins
+7. Building tables (DDL): CREATE, ALTER, DROP, keys and rules
+8. Changing data (DML): INSERT, UPDATE, DELETE, TRUNCATE, transactions
+9. CASE WHEN: if/then logic inside a query
+10. Subqueries: a query inside a query
+11. CTEs: named steps with WITH, including recursive CTEs
 
-Each topic goes **Beginner → Medium → Hard** and ends with a short quiz and its practice questions.
+Each topic starts with the idea in plain words, goes **Beginner → Medium → Hard** and ends with a short quiz and its practice questions.
+
+Every topic page has two tabs: **Notes** (the small shop data, start here) and **Deep-dive guide**, the same ideas on the big company data (retail, hr, finance) with real results and the traps that only show up at scale. After the path, **Going further** has **Indexing and partitioning**: how MySQL finds rows, execution plans, and partitions on the big data.
+
+Each topic has pictures that show the idea before the SQL (the join types, how WHERE drops rows, the order a query runs in, and so on). They are SVG files in `learning/pics/`, drawn by `node learning/_src/pics/make_pics.js`.
+
+In the **SQL Playground** and in every question, **Tables & diagram** opens a panel beside the editor: every table with its columns and keys (the ones your query uses are open first; click a name to put it in the editor), and a diagram of those tables and their links. **Show solution** also explains the solution step by step, in the order the database runs it (FROM, JOIN, WHERE, GROUP BY, ... LIMIT). After changing a question, run `node backend/tools/make-rules.js` and `node backend/tools/make-steps.js` from `app`.
+
+`UI-Design/` holds 10 design samples for the app (open `UI-Design/index.html`); `node UI-Design/_src/build.js` rebuilds them.
+
+Every practice question starts with **The ask** (the request as the business would say it) and **Filters to apply** (which rows count, in plain words), then the details.
 
 Every topic uses the small `shop` database. After the topics, **Full practice** has questions on the big real-world data (retail, hr, finance), including CASE WHEN, subqueries and CTEs at scale.
 

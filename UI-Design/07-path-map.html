@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Learning path map · SQL Practice Lab UI sample</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{-webkit-font-smoothing:antialiased}
+code{font-family:"Cascadia Code",Consolas,monospace}
+.ln{display:flex;gap:14px;white-space:pre;font:13px/1.7 "Cascadia Code",Consolas,monospace}.ln i{opacity:.4;font-style:normal;width:16px;text-align:right;user-select:none}
+.null{opacity:.5;font-style:italic}
+.sample-tag{position:fixed;right:12px;bottom:12px;z-index:99;font:600 11px system-ui;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff}
+.sample-tag a{color:#fff}
+body{font:14px/1.55 "Segoe UI",system-ui;background:#0f172a;color:#e2e8f0;display:grid;grid-template-columns:420px 1fr;height:100vh}
+  .map{padding:30px 34px;overflow:auto;background:radial-gradient(circle at 20% 0,#1e293b,#0f172a 60%)}
+  h1{font-size:22px;margin:0 0 4px}.sub{color:#94a3b8;margin-bottom:22px}
+  .st{display:flex;gap:16px;position:relative;padding-bottom:20px}.st:before{content:"";position:absolute;left:13px;top:28px;bottom:-2px;width:4px;background:#334155}.st:last-child:before{display:none}
+  .st.done:before{background:#22c55e}.dot{width:30px;height:30px;border-radius:50%;border:4px solid #334155;background:#0f172a;flex:none;z-index:1;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .done .dot{border-color:#22c55e;background:#22c55e;color:#0f172a}.now .dot{border-color:#f59e0b;box-shadow:0 0 0 6px rgba(245,158,11,.25)}
+  .st b{display:block}.st small{color:#94a3b8}.now b{color:#fbbf24}
+  .lv{display:flex;gap:6px;margin-top:6px}.lv span{font-size:11px;padding:1px 8px;border-radius:99px;background:#1e293b;color:#94a3b8}.lv .ok{background:#14532d;color:#86efac}.lv .cur{background:#78350f;color:#fde68a}
+  .detail{background:#f8fafc;color:#0f172a;overflow:auto;padding:30px 40px}.detail h2{font-size:28px;margin:4px 0 10px}.kick{font-size:12px;font-weight:800;letter-spacing:1px;color:#d97706}
+  .detail img{width:100%;border-radius:14px;margin:12px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px}.box h4{margin:0 0 8px}.box li{margin:5px 0}
+  .go{display:inline-block;background:#0f172a;color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;margin-top:6px}
+</style></head><body>
+<div class="map"><h1>Your SQL journey</h1><div class="sub">12 topics · 5 done · now on Joining tables</div>
+  <div class="st done"><div class="dot">✓</div><div><b>What is SQL</b><small>completed</small></div></div><div class="st done"><div class="dot">✓</div><div><b>How it works</b><small>completed</small></div></div><div class="st done"><div class="dot">✓</div><div><b>Meet the data</b><small>completed</small></div></div><div class="st done"><div class="dot">✓</div><div><b>SELECT basics</b><small>completed</small></div></div><div class="st done"><div class="dot">5</div><div><b>Filtering (WHERE)</b><small>80% done</small></div></div><div class="st now"><div class="dot">6</div><div><b>Joining tables</b><small>45% done</small><div class="lv"><span class="ok">Beginner ✓</span><span class="cur">Medium</span><span>Hard</span></div></div></div><div class="st "><div class="dot">7</div><div><b>Building tables (DDL)</b><small>locked until the topic before</small></div></div><div class="st "><div class="dot">8</div><div><b>Changing data (DML)</b><small>locked until the topic before</small></div></div><div class="st "><div class="dot">9</div><div><b>CASE WHEN</b><small>locked until the topic before</small></div></div><div class="st "><div class="dot">10</div><div><b>Subqueries</b><small>locked until the topic before</small></div></div><div class="st "><div class="dot">11</div><div><b>CTEs</b><small>locked until the topic before</small></div></div><div class="st "><div class="dot">12</div><div><b>Indexing</b><small>locked until the topic before</small></div></div></div>
+  <div class="detail"><div class="kick">STATION 6 · MEDIUM LEVEL</div><h2>Joining tables (JOIN)</h2><p>Combine tables side by side by matching a key: inner, left, right, full, anti, cross and self joins.</p>
+  <img src="../learning/pics/join-types.svg" alt="join types"><div class="cols"><div class="box"><h4>Sections in this level</h4><ol start="6"><li>LEFT JOIN ✓</li><li>RIGHT JOIN, and why we flip it ✓</li><li>FULL JOIN</li><li>Anti joins</li><li>Three or more tables</li><li>ON or WHERE? The trap</li></ol></div>
+  <div class="box"><h4>Practice for this level</h4><ul><li>JN-M3 · April orders, store and server</li><li>JN-M4 · Customers who never ordered</li></ul><span class="go">Continue section 8 →</span></div></div></div>
+<div class="sample-tag">Sample 7 of 10 · Learning path map · <a href="index.html">all samples</a></div>
+</body></html>

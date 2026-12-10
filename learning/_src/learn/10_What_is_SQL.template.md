@@ -25,6 +25,8 @@ Why companies use databases instead of files:
 
 **SQL** (Structured Query Language) is the language you use to talk to a database. Some people say "S-Q-L", others say "sequel". Both are fine.
 
+![You ask in SQL, the database answers with a table](pics/sql-what.svg)
+
 You write a **query** (a question in SQL), the database runs it, and you get back a **result**: a small table with the answer.
 
 ```sql
@@ -64,6 +66,8 @@ All types except relational are called **NoSQL**. Relational databases are by fa
 ## How a relational database is organised
 
 From big to small:
+
+![Columns, rows, primary and foreign keys](pics/table-anatomy.svg)
 
 1. **Server**: the machine. It can host many databases.
 2. **Database**: one container, usually for one area (sales, HR, finance). On this PC: `shop`, `retail`, `hr`, `finance`.

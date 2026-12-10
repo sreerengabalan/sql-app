@@ -8,6 +8,8 @@
 
 Think of a teacher turning marks into grades: *if* the mark is 90 or more, write **A**; *otherwise if* it is 75 or more, write **B**; *otherwise* write **C**. The teacher checks the rules from the top and stops at the first rule that fits.
 
+![CASE: the first true WHEN wins](pics/case-flow.svg)
+
 `CASE` does exactly that inside a query. For each row it checks your rules from top to bottom and returns the value of the **first rule that is true**. The result is a new column; the table itself is not changed.
 
 | Everyday words | SQL |

@@ -21,6 +21,7 @@ const PRIVATE_DB_RE = new RegExp('\\b(' + [CFG.APP_DB, 'sqllab_\\w*', 'mysql', '
 const CACHE_FILE = path.join(__dirname, 'cache', 'expected.json');
 // what each answer depends on (period and date column, rows kept / left out, sort), made by tools/make-rules.js
 const RULES = (() => { try { return require('./content/question-rules.json'); } catch { return {}; } })();
+const STEPS = (() => { try { return require('./content/solution-steps.json'); } catch { return {}; } })();   // node backend/tools/make-steps.js
 
 const pool = mysql.createPool(require('./db-options').dbOptions({
   waitForConnections: true,
@@ -238,17 +239,25 @@ const publicQ = q => ({ id: q.id, title: q.title, difficulty: q.difficulty, topi
 // ---------- My Learning ----------
 const TOPICS = require('./content/learning-topics');
 const LEARNING_DIR = path.join(__dirname, '..', '..', 'learning');
+// the pictures in the notes (learning/pics/*.svg, made by learning/_src/pics/make_pics.js); the notes link them as pics/<name>.svg
+app.use('/pics', express.static(path.join(LEARNING_DIR, 'pics'), { maxAge: '1h' }));
 app.get('/api/learning', (req, res) => res.json(TOPICS.map(t => ({
   slug: t.slug, title: t.title, blurb: t.blurb, track: t.track, stage: t.stage || '', numbered: !!t.numbered, db: t.db || null,
-  questions: t.track ? QUESTIONS.filter(q => q.track === t.track).length : 0,
+  questions: t.track ? QUESTIONS.filter(q => q.track === t.track).length : 0, guide: !!t.guide,
 }))));
+// ?part=guide gives the topic's deep-dive guide on the big data instead of its notes
 app.get('/api/learning/:slug', (req, res) => {
   const t = TOPICS.find(x => x.slug === req.params.slug);
   if (!t) return res.status(404).json({ error: 'Unknown topic' });
-  fs.readFile(path.join(LEARNING_DIR, t.doc), 'utf8', (err, md) => {
-    if (err) return res.status(404).json({ error: 'Notes file missing: learning/' + t.doc });
-    res.json({ slug: t.slug, title: t.title, blurb: t.blurb, track: t.track, stage: t.stage || '', db: t.db || null,
-               levels: t.levels, levelIntro: t.levelIntro || null, markdown: md });
+  const guide = req.query.part === 'guide';
+  if (guide && !t.guide) return res.status(404).json({ error: 'This topic has no guide' });
+  const file = guide ? t.guide : t.doc;
+  fs.readFile(path.join(LEARNING_DIR, file), 'utf8', (err, md) => {
+    if (err) return res.status(404).json({ error: 'Notes file missing: learning/' + file });
+    res.json({ slug: t.slug, title: t.title, blurb: t.blurb, track: t.track, stage: t.stage || '', part: guide ? 'guide' : 'notes',
+               db: guide ? (t.guideRun === false ? null : t.guideDb || 'retail') : t.db || null, runnable: !(guide && t.guideRun === false),
+               levels: guide ? t.guideLevels || null : t.levels, levelIntro: guide ? null : t.levelIntro || null,
+               hasGuide: !!t.guide, guideTitle: t.guideTitle || null, markdown: md });
   });
 });
 
@@ -352,7 +361,7 @@ async function tableInfo(q) {
 app.get('/api/questions/:id', async (req, res) => {
   const q = QUESTIONS.find(x => x.id === req.params.id);
   if (!q) return res.status(404).json({ error: 'Unknown question' });
-  const base = { ...publicQ(q), prompt: q.prompt, ordered: !!q.ordered, rules: RULES[q.id] || [], tables: await neededTables(q).catch(() => []),
+  const base = { ...publicQ(q), prompt: q.prompt, ask: q.ask || null, filters: q.filters || null, ordered: !!q.ordered, rules: RULES[q.id] || [], tables: await neededTables(q).catch(() => []),
     tableInfo: await tableInfo(q).catch(err => { console.warn('table info', q.id, err.message); return []; }) };
   try {
     const exp = await getExpected(q);
@@ -370,7 +379,7 @@ app.get('/api/questions/:id/solution', async (req, res) => {
   logActivity(req, 'solution_view', { question_id: q.id });
   const engine = translator.ENGINES[req.query.engine] && req.query.engine !== 'mysql' ? req.query.engine : null;
   const other = engine ? await translator.fromMySql(q.solution.trim(), engine, pool, q.mode === 'write' ? CFG.LEARNING_DB : q.db) : null;
-  res.json({ solution: q.solution.trim(), explanation: q.explanation || '',
+  res.json({ solution: q.solution.trim(), explanation: q.explanation || '', steps: STEPS[q.id] || [],
     engineSolution: other && !other.error ? other.sql : null, engine: engine ? translator.ENGINES[engine] : null });
 });
 

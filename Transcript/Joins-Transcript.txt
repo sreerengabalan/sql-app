@@ -1,0 +1,316 @@
+Chapter 1: How to Combine Data
+0:000 secondsAll right. So now we have two tables, table A and table B. And the big question here is how to combine those two tables. What do we want exactly? Do
+0:088 secondsyou want to combine the rows or the columns? And now if you say I would like to combine the columns, then we are talking about joining tables. So we're
+0:1717 secondsgoing to use joins in SQL. So now let's say that we are joining the table A with the table B and we start from the table A. So SQL going to take the columns and
+0:2525 secondsthe rows of the table A and SQL going to call it the left table because we started from there and then we join it with the table B and SQL going to call
+0:3434 secondsthe second table as the right table. And here what's going to happen going to take the columns and the rows from the right table and put it side by side with
+0:4242 secondsthe columns and rows of the table A. So we are like combining the columns we are putting them side by side. And now if you say you know what I don't want to do
+0:5151 secondsthat I would like to combine the rows both of the tables having the same columns I just want to stack them. So we are now talking about another method it
+0:5959 secondsis called the set operators. So here there is like no left and right. So since we started with the table A the SQL going to take the columns and the
+1:071 minute, 7 secondsrows of the table A and put it in the results and then it's going to go to the second table B and it's going to take only the rows and put it below the rows
+1:151 minute, 15 secondsof the the table A. So we are putting the rows beneath each others. We are doing like appending. So that means as we are using the set operators we are
+1:241 minute, 24 secondscombining the rows. Our table going to be longer but with the joins we are combining the columns side by side and we are getting wider table. But now for each methods there are different types.
+1:341 minute, 34 secondsSo now for example in order to do the joints we have four very famous types.
+1:381 minute, 38 secondsWe can do an inner join, full join, left join, right join. But of course there are more than that but those are the basics. And for the set methods we have
+1:461 minute, 46 secondsas well types. We have the union, union all, except and intersect. And for each methods there are like different rules.
+1:531 minute, 53 secondsIn order to join the tables, we have to define the key columns between the two tables. Don't worry, we're going to learn about that later. But this is the requirement in order to join tables. And
+2:022 minutes, 2 secondsthe requirement of combining tables using the set operators. The tables in your query should has the exact same number of columns. But here you don't
+2:112 minutes, 11 secondsneed any like key in order to combine the tables. So guys if you look at this in order to combine two tables first you have to decide do I want to combine the
+2:192 minutes, 19 secondscolumns or the rows. So first you have to decide the methods and after that you have different types on how exactly you're going to go and combine the data
+2:272 minutes, 27 secondsand of course there are rules that you have to follow. Now of course we're going to go and cover everything in the course but now in this section we're going to learn how we're going to combine the tables using the SQL joins.
+2:372 minutes, 37 secondsSo we're going to go and dive into this word. All right. So now what is exactly
+Chapter 2: What are Joins
+2:442 minutes, 44 secondsSQL joins? Now let's say that we have two tables. On the left table we have the customer name. So we have four customers and on the right table we have
+2:522 minutes, 52 secondsthe country informations about the customer. And now we would like to query both of those informations the names and the countries. Now in order to query
+3:003 minutesthose two tables in one query first we have to connect them. And in order to connect those two tables we need a key a
+3:073 minutes, 7 secondscolumn that exist on the left and on the right sides. And by looking to this the common column here is the ID of the
+3:143 minutes, 14 secondscustomer. Now once we connect those ids together we will be able to query those tables together and SQL going to start
+3:213 minutes, 21 secondsmatching those ids. So for the ID number one we will get the name Maria and the country Germany. And the ID2 is
+3:283 minutes, 28 secondsconnecting John to USA. And now you can see the ID3 is not connectable. So we cannot connect it to the right side. But
+3:363 minutes, 36 secondsfor the ID4 we can use it in order to connect Martin to Germany. So this is exactly what happens if you join two tables. You connect those two tables
+3:443 minutes, 44 secondsusing a common column a key like the ID and once we have matching value we can connect the two rows together. So this
+Chapter 3: When to use Joins
+3:523 minutes, 52 secondsis what we mean with SQL joins. Now you might ask why do we need
+3:593 minutes, 59 secondsactually joins? Well the first and very important reason is to recombine your data. So now usually in databases the data about something like the customers
+4:084 minutes, 8 secondscould be spreaded into multiple tables like we could have table called customers another one where we have the customer addresses and a third table
+4:164 minutes, 16 secondswhere you can find the orders of the customers and maybe another one where you can find the reviews of the customers. So as you can see the data of
+4:244 minutes, 24 secondsthe customers is spreaded into like four tables. Now how about I would like to see all the data about the customers in one results. So I would like to see the
+4:334 minutes, 33 secondscomplete big picture about our customers. What we can do? We can go and connect those four tables using the SQL
+4:404 minutes, 40 secondsjoins. And once we do that in one query, I will be able to combine all those tables in one big results. And this is
+4:484 minutes, 48 secondsthe most important reason why we use SQL joins in order to combine all the data about specific topic in order to see the
+4:554 minutes, 55 secondsbig picture. Now another reason why we use SQL joins is to do data enrichment.
+5:005 minutesIt is where I want to get an extra data and extra information. So let's say that you are quering the table customers and this is your main table the master
+5:095 minutes, 9 secondstable. So you are able to see all the data that you need. But sometimes what happens you would like to get an extra information from another table like for example the zip codes of the countries.
+5:195 minutes, 19 secondsSo you would like the help of another table. We call it a reference table or sometimes lookup table where there is like one extra information that you
+5:265 minutes, 26 secondswould like to add it to your master table to the primary source of your data. So now what we can do we can join those two tables in order to enhance our
+5:345 minutes, 34 secondstable. So we are getting one extra relevant informations for the customers and this process we call it data enrichment. I'm getting an extra data
+5:435 minutes, 43 secondsfor my main table. So this is another reason why we use joins. All right. So now so far we have used joins in order
+5:505 minutes, 50 secondsto get the data from two tables. But now there is another use case for the SQL joins. We use it in order to check the
+5:565 minutes, 56 secondsexistence of your data in another table or maybe as well the nutexistence. So let's say that I have a table called customers and I'm working with this
+6:056 minutes, 5 secondstable and doing queries. But now I would like to check something. I would like to check whether our customers did order something. Now in order to check that I
+6:136 minutes, 13 secondsneed the help of another table. for example, the table orders. So that means I'm using the table orders only for my check. So I don't want to get any extra
+6:226 minutes, 22 secondsdata from the orders in my final results. I'm just using the table orders and we call in this table a lookup. So now what we can do we can connect those
+6:306 minutes, 30 secondstwo tables together. And now based on the existence of the customers inside the second table the orders either the customer going to stay in the final
+6:386 minutes, 38 secondsresults or going to be removed. So that means I'm filtering the data based on the join. And of course I can check as well the net existence. I would like to
+6:476 minutes, 47 secondssee in the final results all the customers that didn't order anything. So it is the same scenario. So my friends those are the main three reasons why you
+6:566 minutes, 56 secondsuse SQL joins. First if you want to combine the data from multiple tables in one big picture. So I use join in order to get the data from different tables.
+7:057 minutes, 5 secondsThe second use case you are working with one table but you would like to get an extra information from another table. So you are doing it like something called
+7:127 minutes, 12 secondsdata enrichments. And in the third scenario, we don't want to combine the data. We want just to join it with another table in order to do a check to
+7:217 minutes, 21 secondscheck the existence of your records in another table. So this is why we need joins in
+Chapter 4: Types of Joins
+7:297 minutes, 29 secondsSQL. Now there is like a lot of different possibilities on how to join tables, how to join the data. Now in order to make it easy to understand,
+7:377 minutes, 37 secondswe're going to visuals as like two circles. So we have the table A and a table B. The table A is on the left side. We call it the left table. And the
+7:467 minutes, 46 secondstable B going to be on the right side and we call it the right table. The side of the tables is very important. Now if you combine those two circles, you will
+7:547 minutes, 54 secondsget three different possibilities. The circle is going to overlap and here exactly where we can have the matching data between the two tables. So the data
+8:028 minutes, 2 secondsis available on the left and on the right. Or another possibility you want to get all the data from one of the tables. So you can get all the rows from
+8:108 minutes, 10 secondsone circle. And the third possibility you want to get only the unmatching data from one table. So if something exists
+8:178 minutes, 17 secondsin one table but not in the other table then we call it unmatching data. So those are the three scenarios that you have to ask yourself once you are
+8:258 minutes, 25 secondscombining tables and this can generate a lot of join types. So here we have like basic SQL joins those are the classical
+8:328 minutes, 32 secondsone and here depends on the scenario whether you want only matching or all the rows from either left or right and we have advanced SQL joins where we
+8:418 minutes, 41 secondsfocus on the unmatching data. Now we're going to go and cover all those types one by one. So we're going to start first with the basics and the first option that you have is to get all the
+8:508 minutes, 50 secondsdata without joining tables. So let's see what this means.
+Chapter 5: No Joins
+8:578 minutes, 57 secondsSo what do we mean with no join? Well, we want to returns the data from two tables without combining them. So actually this is not a joint type because we are not combining anything.
+9:079 minutes, 7 secondsWe just want to query the data from two tables. So that means from the table A we want to see all the rows everything and from the table B we want to see
+9:169 minutes, 16 secondseverything as well all the rows. So that means we want to see two results and there is no need to combine them. So let's see the syntax of that. So all what you have to do is very simple.
+9:259 minutes, 25 secondsSelect star from table A and then semicolon and then start another query select star from table B. So that's it
+9:329 minutes, 32 secondsand of course since we are not combining the data there will be no join in the syntax. So that's it. Let's go to SQL in order to do that. Okay. So now we have
+9:409 minutes, 40 secondsthe following task. It says retrieve all data from customers and orders in two different results. So that sounds that we don't have to go and combine the
+9:499 minutes, 49 secondstables together and all what we can do is the following. We can go and select the data from the first table like this
+9:559 minutes, 55 secondsand then we make another query for the second table the orders and we don't have to go and combine them in one big
+10:0310 minutes, 3 secondsquery. We just use a very simple select statements in order to retrieve the data. So if you go and execute it since you have two separate queries you will
+10:1110 minutes, 11 secondsget two results and with that in one result you will get all the customers and in the other result you will get all the orders and the data is not combined
+10:1910 minutes, 19 secondsat all. So this is how you query two tables without combining them. So with that we are getting all the data without joining the tables. Now we're going to
+10:2710 minutes, 27 secondsstart talking about the first type of join the inner join where we start combining the data from two tables. So let's
+Chapter 6: INNER JOIN
+10:3610 minutes, 36 secondsgo. Okay. So now what is exactly an inner join? So this type going to return only the matching rows from both tables.
+10:4410 minutes, 44 secondsSo that means we will see in the output only matching rows. So now what do we need from the left table? We want only the matching data. So we will not get
+10:5310 minutes, 53 secondsthe whole circle of A. We will get only where we have an overlapping with the table B. So we want to see the data from
+10:5910 minutes, 59 secondsA only if it exists in the table B. And now what do we need from the table B?
+11:0411 minutes, 4 secondsExactly the same thing only the matching data. So that means I don't want to see all the data from B. I want to see only the data in B that has a match from the
+11:1311 minutes, 13 secondstable A from the left side. And with that you will get only the matching data from both tables. Now let's see how we can write that in SQL. So it is a usual query and always we start with a select.
+11:2411 minutes, 24 secondsSo we select for example all the columns from and here we specify the table name.
+11:2911 minutes, 29 secondsSo it's going to be a. So so far nothing new. But now we want to add as well the table B in the same query. In order to do that we use the keyword join and then we say table B the name of the table.
+11:4011 minutes, 40 secondsAnd since we have like different types of joins in SQL, you can specify the type of the join before the keyword join. And if you don't specify anything,
+11:4911 minutes, 49 secondsthe default type is inner join. But my friends, the best practices is always mention the type. I don't like to skip the defaults because in projects maybe not everyone is aware of the defaults.
+12:0012 minutesSo don't skip that. Always specify the type. So now what we're going to do, we're going to put the keyword inner before the join. And with that SQL going
+12:0812 minutes, 8 secondsto know how to deal with the rows between two tables. But still we are not done there. We have to tell SQL how to combine the tables. And with that we use
+12:1612 minutes, 16 secondsthe keyword on. And after that you specify the join condition. And as we learned in order to join two tables we have to find out a common column in
+12:2512 minutes, 25 secondsorder to match the data. Right? And usually in square they are the keys or ids. So the condition can be like this.
+12:3112 minutes, 31 secondsthe key from the table A must be equal to the key from the table B. So this is the join condition and using this join
+12:3912 minutes, 39 secondsSQL can go and start matching the data from the left table and the right table.
+12:4412 minutes, 44 secondsAnd there is one thing that is very important while you are joining the tables you have to understand about the order of the tables in your query. Now
+12:5112 minutes, 51 secondsin the inner join the order of the tables doesn't really matter. So whether you start from A or you start from B it doesn't matter because you will get the
+12:5912 minutes, 59 secondssame results. Both of the tables has the same priority and it doesn't matter where we start whether we say from A join B or we say from B join A we will
+13:0913 minutes, 9 secondsget the exact same results. So in the inner join you don't have to worry about the order of the tables. So that's all about the inner join. Now let's go back
+13:1613 minutes, 16 secondsto scale in order to practice. Okay. So now we have the following task and it says all customers along with their orders but only for customers who have
+13:2513 minutes, 25 secondsplaced an order. So my friends that means we need the data from the customers and from the orders from two tables and we have to put everything in
+13:3313 minutes, 33 secondsone results. That means we have to join two tables. Now let's go and do it step by step. So we're going to go and say select star from customers and then we have to go and join it with the order.
+13:4313 minutes, 43 secondsSo we're going to say join orders and now you have to go and specify the join type. Is it inner, left, full and so on.
+13:5013 minutes, 50 secondsWell that's depend on the task. It says we want all customers but only for customers who have placed an order. So
+13:5813 minutes, 58 secondsthere is like condition right here. We don't want to see everything from the customer. We just want to see only the matching data only if the customers has
+14:0614 minutes, 6 secondsan order in the orders table. And for the lots we can go and use the inner join. Of course if you can leave it like this you will get the same effects. But
+14:1414 minutes, 14 secondsI'm going to go and specify it like this inner join just to make it clear. We are speaking about the inner join. And after that we have to go and specify the join
+14:2214 minutes, 22 secondscondition. So we have to go and find a common column between the customers and the orders. So how I usually do it I go and explore both of the tables. So I'm
+14:3014 minutes, 30 secondsgoing to go and select everything from customers and as well everything from the orders. So let's go
+14:3714 minutes, 37 secondsand execute. Now we're going to start searching. Where do we have a common column between those two tables? So we have the from the first table first
+14:4414 minutes, 44 secondsname, country, score and you don't find any of those informations in the second table. The only one is the ID. So the ID
+14:5214 minutes, 52 secondsof the customer and the ID of the customer you can find it in the orders the second column here. So this is the common column between those two tables.
+15:0015 minutesAnd usually in databases we create ids exactly for this in order to connect tables. So it's really rarely that we're going to use like a country or score or
+15:0815 minutes, 8 secondsfirst name in order to join tables. We usually use the ids. So let's go back to our query and use those two columns. So it's going to be the ID from the
+15:1715 minutes, 17 secondscustomers equal to the customer ID. So that's it with that we have the condition we have decided on the type and we can go and execute it. Now you
+15:2615 minutes, 26 secondscan see we are getting only three customers. Right? If you don't apply the inner join we can see that we have five customers. So that means actually we
+15:3515 minutes, 35 secondshave two customers without any orders any matching data from the other table.
+15:3915 minutes, 39 secondsAnd as well you can see very nicely we have now not only the columns from the customers but as well all the columns from the orders side by side. So with
+15:4815 minutes, 48 secondsthat we have combined the data and as well with that we have solved the task but we will not leave our query like this because it is not really good practices. What we have to do is to go
+15:5715 minutes, 57 secondsand select only the columns that really make sense in our query because in many cases in your tables you will have a lot of columns that is not needed like for
+16:0516 minutes, 5 secondsexample if you check here you see we have the customer ID here and as well the customer ID over here so it's like repetition and it's enough to see it
+16:1216 minutes, 12 secondsonly once so what you have to do is to go and pick few columns that we want for example I'm going to start with the ID maybe the first name and that's all from
+16:2016 minutes, 20 secondsthe first table let's go and get the order ID and I don't want the customer ID again And so from the second table I'll get as well the sales. So let's go
+16:2816 minutes, 28 secondsand execute it. And with that we can see very nicely the customer's name and their orders with the sales. And now comes something very important.
+16:3616 minutes, 36 secondsSometimes if you have two tables you might have columns that having the same names. Like imagine the order ID in the table orders it's called ID. So that
+16:4516 minutes, 45 secondsmeans we have the same name in both tables. And this kind of makes SQL very confused. And here you will get an error tells you I really don't know what do
+16:5216 minutes, 52 secondsyou mean with the ID. Is it from the table customers or from the orders? So we have to tell SQL exactly from which table did this column come from. So in
+17:0117 minutes, 1 secondSQL in order to do that what we do before the column name you write again the table name the customers and then you make a dot and now we are telling
+17:0917 minutes, 9 secondsSQL this column the ID it comes from the table customers and SQL will not be confused about it and it's going to go
+17:1717 minutes, 17 secondsand get the ID from the customers. And for the second id you can go over here and as well before it you say orders do
+17:2317 minutes, 23 secondsid so that knows okay this ID come from the orders and the other one comes from the customers and it is always good practice especially if you are joining
+17:3217 minutes, 32 secondstables to always assign for each column a table because after a while if you open your query and you see okay the sales does the sales come from the
+17:4017 minutes, 40 secondscustomers or the orders and if you have a long list of columns it's going to be really confusing so that's why we consider it best practices if you always
+17:4817 minutes, 48 secondsassign assign for each column the table name especially if you are doing joins.
+17:5217 minutes, 52 secondsSo it's going to be like this. But of course if you have like only one table it's clear that all the columns in the select comes from this table. But since here we are dealing with multiple tables
+18:0118 minutes, 1 secondit is good to show it like this. And of course here we don't have the ID we have the order ID. And the same thing for the join condition. So the ID from here
+18:0818 minutes, 8 secondscomes from the customers and the customer ID come from the orders. So now it is clear for everyone which column
+18:1618 minutes, 16 secondscome from which table. But now you might say you know what each time I have to write the customers this is very long name and sometimes in real projects
+18:2318 minutes, 23 secondsyou're going to see tables that has really long name and it's going to be really annoying to add it each time before each column right so instead of
+18:3018 minutes, 30 secondsthat we can go and assign aliases for the tables not only for the columns so usually we go over here and say as and maybe you can go and use only one
+18:3918 minutes, 39 secondscharacter like the first character C and now instead of saying customers you can go over here and say C the same thing for the second column and as well over
+18:4718 minutes, 47 secondshere and you can use now the C in everywhere in your query. The same thing for the orders. You can go over here and say has O. And now instead of orders you
+18:5518 minutes, 55 secondssay O here. And now it is very easily to see those two columns comes from the C. That
+19:0319 minutes, 3 secondsmeans the customers and those two columns comes from the O the orders.
+19:0719 minutes, 7 secondsThose are the best practices as you are joining tables together in SQL. And of course with that we have solved the task. And about the order of the tables it doesn't matter where do you start. So
+19:1619 minutes, 16 secondsfor example, if you take the orders here and put it in the join and get the orders in the from. So I just switch the tables and execute it, you will get the
+19:2519 minutes, 25 secondsexact same results. So if you are doing inner join between two tables, don't worry about the order of the tables.
+19:3019 minutes, 30 secondsOkay. So now let's go and instant exactly how executed the inner join.
+19:3519 minutes, 35 secondsOkay. So now again here we have our query. Then we have the two tables customers and orders. And here we have the ID where we are joining the data. So this is the ID from the table customers.
+19:4419 minutes, 44 secondsAnd this is the customer ID that we have in the orders. Now let's see how SQL can execute this. So we are saying I would like to see the ID and the first name.
+19:5219 minutes, 52 secondsSo we will get the ID the first name from the table customers and we would like to get the order ID and as well the
+20:0020 minutessales from the table orders. So our result going to focus on those four columns. Now the data should be joined between those two tables using the inner
+20:0820 minutes, 8 secondsjoin and SQL going to start from the left table from the customers because we say from customers. So it's going to start matching the ID from the left
+20:1620 minutes, 16 secondstable with the right table. So it's going to say okay is there a match from the first record from the first order?
+20:2220 minutes, 22 secondsWell yes it is the same ID and then SQL going to say okay the condition is fulfilled and we are allowed to see the
+20:2920 minutes, 29 secondsdata. So the data will be presented in the output. So you can have the ID Maria and the order ID from Mariam and the
+20:3720 minutes, 37 secondssales of this order. So there is a match. Then it's going to go to the second record. Well, we don't have a match. The third, we don't have match.
+20:4520 minutes, 45 secondsAnd so on for the last one. So, we have only one match for this ID. Then SQL going to go again to the customers and pick the second one and start matching
+20:5420 minutes, 54 secondsagain with the first order. Do we have a match? Well, no. Then it's going to go to the second. Well, now we have a match. So, SQL going to be happy. The
+21:0121 minutes, 1 secondcondition is fulfilled and we will see the results. So, we're going to see the first name and as well the order information for this customer in the
+21:0921 minutes, 9 secondsoutput. It's going to keep searching. So we don't have a match as well here. So that's it. Now for the third customer as
+21:1621 minutes, 16 secondswell from the start there match no to the second to the third and here we have a match. So it's going to go and show this informations since there is a
+21:2421 minutes, 24 secondsmatch. So the customer three George with the order from this customer order ID and the sales as well in the output. Now
+21:3221 minutes, 32 secondsit's going to go and keep continuing the search. Well, we don't have any match.
+21:3621 minutes, 36 secondsThen it's still going to go to the fourth customer and start matching. Do we have here an ID? Do we have here a match? Well, no. Then the second, third,
+21:4321 minutes, 43 secondsand fourth, we don't have any order for this ID. There is no match at all. And since we are saying inner join, then SQL
+21:5121 minutes, 51 secondswill not allow to show the data of this customer in the results. There is no match. And SQL going to totally ignore this customer. Then we're going to go to
+21:5921 minutes, 59 secondsthe last one and start as well matching this ID with the orders. Well, there is no match as well. SQL going to go and
+22:0622 minutes, 6 secondsexclude this user from the results. So this is exactly how the inner join works. It start from the left side and start matching the data on the right
+22:1422 minutes, 14 secondsside and only if there is match the result going to be presented in the output. And this is exactly why we are getting this results and how the inner
+22:2122 minutes, 21 secondsjoin works. So now if you look again to the reasons why we are joining tables we can say we can use the inner join in order to recombine the multiple tables
+22:3022 minutes, 30 secondsinto one big picture. So the first use case and as well we can use the inner join in order to filter the data. So since we are saying only the matching
+22:3822 minutes, 38 secondsdata that means we are filtering the data. We are checking the existence of the records in another table. So you can use inner join either to combine data
+22:4722 minutes, 47 secondsfrom multiple tables or you can use it as well only for filtering purposes only to check the existence of your rows. So this is usually the two use cases of
+22:5522 minutes, 55 secondsinner. All right. So that's all about the first type the inner join. Next we're going to talk about the left join.
+23:0123 minutes, 1 secondSo we're going to focus on the left side. So let's go. Okay. So now what is exactly left join?
+Chapter 7: LEFT JOIN
+23:1023 minutes, 10 secondsThis type going to returns all the rows from the left table and only the matching from the right table. So now if you look again to our two circles A and
+23:1923 minutes, 19 secondsB what do we need from the left table we want to see everything all the rows all the data. So that means we will get a
+23:2623 minutes, 26 secondsfull circle. And now from the right table we want to get only the matching data. So that means we don't want to see everything from the table B. We want to
+23:3423 minutes, 34 secondssee only the records that has match to the table A. So that means my friends the left table has here more priority.
+23:4223 minutes, 42 secondsThis is the primary source of your data. The main source we cannot miss anything.
+23:4623 minutes, 46 secondsThis is very important. We want to see all the data. But from the table B, it is a secondary source of data and we are joining it only to get an additional
+23:5423 minutes, 54 secondsdata. So I don't want everything. I want only the data that has matched to the lift table. So this is what we mean with a lift join. Now if you look to the
+24:0224 minutes, 2 secondssyntax it's going to be very similar to the inner join. So we start from the left table the A then we say left join the right table B and then the same
+24:1024 minutes, 10 secondscondition using keys. So here we just switch the type instead of inner we have now left. But now here with the syntax we need to be very careful the order of
+24:1924 minutes, 19 secondsthe tables now is very important. You have to start from the correct table. So you have to mention the left table exactly in the from clause and then you
+24:2824 minutes, 28 secondsjoin it with the right table. So in the join you have to specify the right table. If you don't do it like this then you will not get all the data from a and
+24:3624 minutes, 36 secondsyou will not get the results that you are expecting. So this is what we mean with a lift join. Let's go back to scale in order to practice. All right. So now
+24:4424 minutes, 44 secondswe have the following task. It says get all customers along with their orders including those without orders. So again
+24:5124 minutes, 51 secondshere we need the data from two tables the customers and orders and we want everything in one result. That means we have to go and join the data. And now
+24:5824 minutes, 58 secondsthe task says includes those without orders. So that means I want to see everything the matching data and the unmatching data from the table
+25:0725 minutes, 7 secondscustomers. And by looking to our query this is not working because we are not getting everything right. We are getting only the customers that has match in the
+25:1525 minutes, 15 secondstable orders. And this is not of course fulfilling the task. So now if you read the task you can understand the main table here is the customers. We are not
+25:2425 minutes, 24 secondsspeaking about to see all the orders and not missing any order and the orders here is only for additional informations. So now in order to not
+25:3125 minutes, 31 secondslose any data for the customers we make sure we start from the table customers.
+25:3525 minutes, 35 secondsSo that means now the customers on the left side and now after that instead of inner join this is not good thing for this task. We're going to say left join
+25:4425 minutes, 44 secondsand with that we guarantee we will get all the data from the customers. Now we say live join orders and of course the condition going to stay like this. This is how we are connecting the two tables.
+25:5425 minutes, 54 secondsSo actually that's it. Let's go and execute it. And now by looking to the result you can see that we have now five customers. Even the customers that
+26:0226 minutes, 2 secondsdidn't place any orders. So you can see Martin and Peter they don't have any order ID. So that means they didn't
+26:0926 minutes, 9 secondsorder anything. And as you can see is showing us nulls when there is no match. So with that we have solved the task.
+26:1526 minutes, 15 secondsNow my friends one more thing. As I told you the order of the tables is very important because the customer is now the left table because you start from it
+26:2426 minutes, 24 secondsand the second table the orders is the right table. Now if you go and switch them like this. So we start from the orders and then join it with the
+26:3226 minutes, 32 secondscustomers and you go execute it you will not get all the customers and of course the task is now not solved. So as you can see you are getting now completely
+26:4026 minutes, 40 secondsdifferent results if you go and switch the tables. So be careful where you start and how you join the tables in order to get the effects that you want.
+26:4826 minutes, 48 secondsAll right. So now I'm going to put everything back like before. Now let's go and understand how is exactly executed this query. Okay. So now again
+26:5626 minutes, 56 secondswe have the data from customers and orders and this time we are doing the lift join. So now let's see how is going to do it. So going to say okay we need
+27:0327 minutes, 3 secondsthe ID and the first name and we will get that as well in the results and from the right table we need only those two informations the order ID and the sales
+27:1127 minutes, 11 secondsin the output. So those are the columns that we need. So now SQL in the lift join going to do it a little bit differently. It's going to start as well from the lift table from the customers.
+27:2027 minutes, 20 secondsBut this time SQL going to go and immediately put the result in the output without like trying to match anything and to check whether the data exist or
+27:2927 minutes, 29 secondsnot because it doesn't matter not doing any validation whether the customer exist in the orders since it's lift join is going to show all the data from the
+27:3727 minutes, 37 secondslift table. So there will be like no check. But now as a next step in order to get the order ID and the sales SQL will start searching. So SQL going to go
+27:4527 minutes, 45 secondsover here and start searching where do we have a customer with this ID? Well, it's going to be the first order. We're going to get the order ID and as well
+27:5427 minutes, 54 secondsthe sales informations and we will see that in the output. So that's it for the first one. Now it's going to go to the second row and the same thing going to
+28:0128 minutes, 1 secondhappen immediately the SQL going to go and put the result in the output without checking anything. And then in order to get the order data, it will start
+28:1028 minutes, 10 secondssearching for this ID. So we have it here in the second row. We have the order ID and the sales. And it's going to put those results to the output. So
+28:1928 minutes, 19 secondsthat search for the third one immediately going to put everything in the output. And then start searching for
+28:2628 minutes, 26 secondsorders with this ID. We have it over here. So this order belongs to the user ID number three. So far we are getting the same result as the inner join. But
+28:3428 minutes, 34 secondswe are not done yet. Now exactly count the difference. It's going to go and get Martin and put it immediately in the output and start searching for an order
+28:4328 minutes, 43 secondswith this ID. So do we have any order with the ID number four? Well, we don't have anything this time. SQL of course
+28:5028 minutes, 50 secondswill not go and exclude the ID number four. It's going to leave it. But in SQL if there is no match, we still have to have something in the output. So SQL
+28:5828 minutes, 58 secondsgoing to go and say the output going to be null like this. We don't know it is unknown. And the same thing for the
+29:0629 minutes, 6 secondssales. So in the left join if there is no match you will see nulls. The same thing for the next customer for better.
+29:1229 minutes, 12 secondsSo SQL will go and put the result immediately in the output and then start searching the orders. So do we have anything for the ID number five? We
+29:2129 minutes, 21 secondsdon't have anything. That's why SQL going to go and present nulls as well in the output. And that's why you saw nulls
+29:2829 minutes, 28 secondsin the output because those customers don't have any orders. So this is exactly the effect of the lift join. you will get everything from the left table
+29:3629 minutes, 36 secondsand only the matching stuff on the right side and if there is something not matching you will get nulls so that's this is how scale execute the left join
+29:4429 minutes, 44 secondsokay so now back to this use cases of joins if I think about lift join I can use it in order to recombine data in order to build this big picture and as
+29:5229 minutes, 52 secondswell in the second use case where we use it in order to get an extra information from another table so we have a main table and secondary table so we use it
+30:0130 minutes, 1 secondfor both use cases and as well in the Third use case only with a twist that we're going to learn later. So that's all about the left join. Now we have
+30:0930 minutes, 9 secondsanother type that is exactly the opposite of the left join. We have the right join. So now let's understand what this
+Chapter 8: RIGHT JOIN
+30:1930 minutes, 19 secondsmeans. Okay. So now what is exactly right join? This is the total opposite of the left join. So this type going to returns all the rows from the right
+30:2830 minutes, 28 secondstable and only the matching from the left table. So here the main table the main focus is the right table. So SQL going to get you all the rows everything
+30:3730 minutes, 37 secondsfrom the table B the right table but from the left side we will get only the matching data. So that means in the left sides you will get only the data that
+30:4630 minutes, 46 secondshas a match on the right side and with that the right table going to be the primary the main source of your data. So it is very important table but the left
+30:5430 minutes, 54 secondstable is not that important. You are just joining it in order to get additional data. So again about the syntax it's not that crazy. All what you have to do is to change the join type.
+31:0531 minutes, 5 secondsSo instead of left you say right join and again here the order of the tables is very important because the side here
+31:1231 minutes, 12 secondsmakes a difference. So we start from the left table A and then right join it to the table B. So it sounds very similar to the left join. We are just switching
+31:2031 minutes, 20 secondsthings. Now let's go back to scale in order to practice. Okay my friends. And so now we have the following task and it says get all customers along with their
+31:2831 minutes, 28 secondsorders including orders without matching customers. So again we have the customers and the orders and we are doing the join. But here the condition
+31:3631 minutes, 36 secondsis different. We want to see all the orders even if they don't have a matching customer. So that means I would like to see everything from the table
+31:4431 minutes, 44 secondsorders and the customers table here is only like supporting and helping. So the main table that we are focusing on is in the orders. We want to see everything
+31:5331 minutes, 53 secondsand from the customers only the matching. And if you are looking currently to the results, you can see we are seeing only three orders, right? But
+32:0132 minutes, 1 secondin the original table, if you go back over here, you can see that we have four orders. So we are currently using this
+32:0832 minutes, 8 secondsquery not seeing all the orders. So now how we going to solve it? If you start from the table customers, you can say, you know what, instead of lift join,
+32:1632 minutes, 16 secondswe're going to say write join. And with that you're going to guarantee you will get everything from the table orders.
+32:2232 minutes, 22 secondsBut now the left table the customers is not that important and you will see the data of the customers only if there is a match. So doing the right join like this
+32:3032 minutes, 30 secondsguaranteed to see everything whether there is match or no match. Now if you go and execute it you can see on the right side the order ID and the sales
+32:3832 minutes, 38 secondsand we can see now all the orders and on the left side the ID and the first name.
+32:4332 minutes, 43 secondsWe are seeing only the customers if they did order something. And for the orders without a known customer we are getting nulls. So with us you have solved the
+Chapter 9: Alternative to RIGHT JOIN
+32:5132 minutes, 51 secondstask using the right join. So now my friends you have to go and solve this task to get the exact same results. But you are allowed to use only the left
+32:5932 minutes, 59 secondsjoin. So you are not allowed to use the right join. So now go pause the video solve the task and meet you
+33:0633 minutes, 6 seconds[Music]
+33:1033 minutes, 10 secondssoon. Now my friends in SQL there is always alternatives on how to solve a task. So now if you want to get all the data from B and only the matching from
+33:1833 minutes, 18 secondsA, you can do it like we have done using the right join. But if you go and switch the sides and you make the table B as a
+33:2533 minutes, 25 secondsleft table and the table A as a right table, you can do that of course in SQL.
+33:3033 minutes, 30 secondsBut you have to switch the join type. So instead of right, we have to use left now since the B table now on the left side. And as well you have to switch the
+33:3833 minutes, 38 secondsorder. So you start from the B table and then you say left join the A table. and of course the same join condition. And
+33:4633 minutes, 46 secondsif you do that, you will get the exact same result as the left query. So if you just switch the tables and as well switch the join type, you can get the
+33:5533 minutes, 55 secondssame results. And to be honest, my friends, I don't like the right join.
+33:5833 minutes, 58 secondsIt's just in the last 10 years, I always tend to start from a table and then use a left join. And from my point of view, the left join is way more famous than
+34:0734 minutes, 7 secondsthe right join. And I think I never used a query where I'm using a right join. So my advice for you always try to skip the right join and stick with the left join
+34:1634 minutes, 16 secondsjust get the order of the tables in the query correct and you will get the same results. So with that you know an alternative for the right join. Now all what you have to do is to go and switch
+34:2534 minutes, 25 secondsthe right to left. Uh this is not enough because if I go and execute it. So now all what I have to do is to go and switch the tables like this. So we start
+34:3434 minutes, 34 secondsfrom the table orders because I want to see everything from the orders and then lift join it with the customers. And of course we don't have to change anything
+34:4234 minutes, 42 secondshere. It doesn't matter the order because we have an equal operator here.
+34:4634 minutes, 46 secondsWhat is very important here is where you start from which table and what is the table that you are joining with. So if you go and execute it, you will get the
+34:5434 minutes, 54 secondsexact same results. So now I'm seeing all the orders. I'm not missing anything and only the matching customers. And I prefer this way solving this task
+35:0335 minutes, 3 secondsinstead of using the right join. All right. So that's all about the right join. Next we're going to combine everything. We're going to talk about
+Chapter 10: FULL JOIN
+35:1035 minutes, 10 secondsthe full join. So let's go. Okay. So now what is exactly a full
+35:1735 minutes, 17 secondsjoin? If you use it, SQL going to returns everything all the rows from both tables. So now if you check again our circles from the left table, we want
+35:2635 minutes, 26 secondsto get everything all the rows. So you will get the whole circle and as well from the right table you want to get everything all the rows the whole
+35:3335 minutes, 33 secondscircle. So that you want to get everything the matching the unmatching all the data from left and right. Now let's check the syntax. It's going to be
+35:4135 minutes, 41 secondsvery simple. The join type here going to be a full join. And the full join it is very similar to the inner join. You remember the order of the tables is not
+35:5035 minutes, 50 secondsimportant at all. So there is here no main table and secondary table. Both of the tables are important and it doesn't matter in your query where you start.
+35:5835 minutes, 58 secondsYou can start from A full join B or you can start from B then full join A. you will get the exact same results. It sounds simple. Let's go to SQL and
+36:0636 minutes, 6 secondspractice the full join. All right. So now we have the following task and it says get all customers and all orders even if there is no match. So now again
+36:1436 minutes, 14 secondswe need the data from customers and orders. But now of course which type we're going to use. It says even if there is no match but it didn't say no
+36:2236 minutes, 22 secondsmatch from orders or customers. So you can understand from this task we are not focusing only on the orders or the customers. Both of them are equally
+36:3036 minutes, 30 secondsimportant and we need all the data. So that means we need all the data from left, all the data from right and we can go and use the full join. So now we have
+36:3836 minutes, 38 secondsthis query over here. We are starting from customers and then joining to orders. But now instead of having left, we're going to say full join. So now
+36:4636 minutes, 46 secondslet's go and just execute it. Now if you are looking to the left side, you can see we are getting all the customers, right? So we have our five customers and
+36:5436 minutes, 54 secondsif you are looking to the right, you can see all our orders. So with that we have everything from left and everything from right and the matching data is just side
+37:0337 minutes, 3 secondsby side in the results and if there is no match we are getting nulls. So actually with that we have solved the task and again it doesn't matter how you
+37:1037 minutes, 10 secondsstart you can start from the orders and then join it to the customers and you will get the exact same results. So you are getting exactly the same data. Now
+37:1937 minutes, 19 secondslet's go and understand exactly how is executed the full join. Okay again we have the data of the customers and the orders and our full join. So now we're
+37:2637 minutes, 26 secondsstill going to identify those columns that we want to see in the results. So the ID and the first name, the order ID and the sales informations to the
+37:3437 minutes, 34 secondsoutput. Now we're still going to start from the left table since it is started with the customers. It's still going to take simply everything from the left table and present it in the output.
+37:4337 minutes, 43 secondsSince it is full join, we want to see all the data from the left side. And now start searching for matches from the right table. So let's start with the
+37:5037 minutes, 50 secondsfirst customer. And as usual, we will get the order from the customer number one. And the same thing for the second
+37:5837 minutes, 58 secondscustomer, we have as well here match. So we will get as well, it's like that lift join. And for the third one, we have as well a match. And we're going to have it
+38:0638 minutes, 6 secondslike this. And since we don't have orders for those two customers, we will get as well nulls in the output. So going to mark it with null. The same
+38:1438 minutes, 14 secondsthing over here. And as well for the last customer. So we will get nulls for those two customers. And now of course we SQL will not stop here otherwise we
+38:2338 minutes, 23 secondswill get a left join effects. Now SQL going to start looking at the right side to find any order that is not in the output. So SQL going to see okay the
+38:3138 minutes, 31 secondsfirst order is in the output. The second one is as well in the output. The third but the fourth one is not in the results. So SQL going to take this
+38:3938 minutes, 39 secondsresult and put it in the output. So this order has no match at all from the left side. And with that if you are looking to the right side you can see SQL going
+38:4838 minutes, 48 secondsto be happy because we have all the orders from the right table. And of course SQL will not leave it like this.
+38:5438 minutes, 54 secondsInstead of that SQL going to show nulls on the left side. So there is no ID and there is no first name. So this is exactly why we got this result. And this is how SQL executed the full join. Okay.
+39:0639 minutes, 6 secondsOkay. So now if you are looking to the use cases I can say you can use the full join in order as well to recombine the data from multiple tables if you don't
+39:1439 minutes, 14 secondswant to miss anything from all four tables all data the matching and unmatching data but I don't use it usually for data enrichment for the
+39:2139 minutes, 21 secondssecond use case and where we can use the full join is in the last use case as well but with a little twist that we're going to learn later. So this is mainly
+39:2939 minutes, 29 secondswhere we can use the full join. All right. So with that we have covered the basic types of joins inner, left, right and full join. Those are the classical
+39:3839 minutes, 38 secondsjoins on how to combine two tables. If you like this video and you want me to create more content like
+39:4639 minutes, 46 secondsthis, I'm going to really appreciate it if you support the channel by subscribing, liking, sharing, commenting, all those stuff going to
+39:5339 minutes, 53 secondshelp the channel with the YouTube algorithm and as well my content going to reach to the others. So, thank you so much for watching and I will see you in the next tutorial. Bye.
+40:0640 minutes, 6 seconds[Music]
+

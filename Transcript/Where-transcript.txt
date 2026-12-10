@@ -1,0 +1,315 @@
+Chapter 1: SQL Operators Overview
+0:000 secondsall right my friends so now we're going to learn about how to build conditions in SQL in order to filter our data and in SQL there are a lot of operators
+0:088 secondsthat's going to help us in order to write the correct logic in order to filter our data so let's Deep dive in that all right so now let's have an overview about all different operators
+0:1616 secondsin SQL so the first group of operators we have the comparison operators they are the easiest one where all what we have to do is to compare two values and
+0:2424 secondswe have like six different variants and how to do that now to the next one we have the logical operators we use it in order to combine multiple operators and
+0:3333 secondsmoving on to the next one we have the range operator here we have only one the between we're going to use it in order to check whether a value Falls within a
+0:4141 secondsspecific range now moving on to the next one we have the membership operator and here we have two things we have the in operator or not in here all what you
+0:4949 secondshave to do is to check whether a value is in a list or not and the last category that we have is the search operator and here as well we have only
+0:5656 secondsone operator the like we use it in order to search SE for a specific thing in a text so my friends we're going to go through all those operators one by one
+Chapter 2: What are Comparison Operators
+1:051 minute, 5 secondsokay so now let's go and deep dive into the first category the comparison operators and we're going to cover all those stuff so what is exactly comparison
+1:161 minute, 16 secondsoperator okay so what is exactly comparison operators it is very simple we want to compare two things and there is a lot of things that we can compare
+1:241 minute, 24 secondsin SQL but the formula for that going to be always like this so we have the first expression and then operator and then we have another expression and this can
+1:331 minute, 33 secondsform something called condition so here we have a lot of variance we can compare one column to another column so for example you can go and compare the first
+1:411 minute, 41 secondsname with the last name so both of the expressions are columns here another scenario you want to compare a column
+1:481 minute, 48 secondswith a value a static value like for example you say the first name must be equal to a value like John so now we are
+1:561 minute, 56 secondscomparing a column with a value it's not anymore to colums now we have another scenario where we want to apply a function to a column and then compare
+2:052 minutes, 5 secondstheir results to maybe a value so for example we apply the upper function to the first name and then this must be
+2:122 minutes, 12 secondsequal to a value like John with all the letters in the uppercase and one more thing that you can compare you can write
+2:182 minutes, 18 secondsan expression in one of the sides like for example you can say if we multiply price with the quantity it must be equal
+2:262 minutes, 26 secondsto 1,000 for example so here we have an expression we have multiple columns included in one side and the output of
+2:332 minutes, 33 secondsthis expression must be equal to 1,000 and now the last one is going to be a little bit more advanced and we're going to cover that of course in other chapter
+2:402 minutes, 40 secondswe can include a whole query the complete query to one of the sides and we call this a subquery so in one of the sides you're going to write a whole
+2:482 minutes, 48 secondsquery select from where whatever you want and you go and compare the result of this query to for example a value or
+2:552 minutes, 55 secondsa column so as you can see in the scale we can compare a lot of things together either comparing the columns together or a column with a value or we use a
+3:033 minutes, 3 secondsfunction or an expression or even a whole query so this is how we build conditions in SQL okay my friends so let's see how the conditions Works in
+3:123 minutes, 12 secondsSQL so we have our data the name the country the score and let's say that we have built a condition where it says the
+3:193 minutes, 19 secondscountry must be equal to the USA so this is very simple comparison operator and this is the condition that we are using
+3:263 minutes, 26 secondsinside the work clouds so once you apply this filter to your data what going to happen SQL going to go row by row evaluating whether it is meeting the
+3:343 minutes, 34 secondscondition if it's not fulfilling the condition then SQL going to remove it from the results but if it is fulfilling the condition it's going to keep it so
+3:413 minutes, 41 secondsnow we are comparing the values of column together with a static value with the USA so we're going to compare whatever value we get from the country
+3:493 minutes, 49 secondstogether with the USA so now let's see how isql going to apply this filter to our data for the first customer Maria now you can see the value inside the
+3:573 minutes, 57 secondscountry is Germany so isql now going to go and compare Germany to USA since it is not equal then is going to understand
+4:054 minutes, 5 secondsokay Maria is not fulfilling the condition so it is false and is going to go and remove this customer from the results so she is not fulfilling the
+4:144 minutes, 14 secondscondition moving on to the next one to John now is going to take the value inside the country the USA it is equal to USA so that means John is fulfilling
+4:224 minutes, 22 secondsthe condition and isql going to be happy about it so it is true and this means isql going to keep join in the final results now now moving on to George the
+4:304 minutes, 30 secondsvalue is UK not equal to USA he is not fulfilling the condition is going going to go and remove him from the final result same thing from Martin Germany is
+4:394 minutes, 39 secondsnot equal to USA isql going to remove this customer as well and to the last one p you can see the value is USA so USA equal USA the condition is fulfilled
+4:494 minutes, 49 secondsSQL is happy about it and going to leave the customer in the output so now if you go and apply this condition using the comprison operator to your data only two
+4:574 minutes, 57 secondscustomers going to be left in the outputs this is exactly how the conditions and the comparison operators Works in SQL okay so now let's start
+Chapter 3: Comparison Operators in SQL
+5:055 minutes, 5 secondswith the first operator it's very simple we have the equal it going to checks if the two values are equal that's very simple let's have an example okay so now
+5:135 minutes, 13 secondswe have this task it says retrieve all customers from Germany so this is very Basics we're going to go and select and we're going to select all the columns since we don't have any specifications
+5:215 minutes, 21 secondsfrom the table customers and if you go and execute it you will get all the customers but we don't need that only the customers that comes from Germany so
+5:295 minutes, 29 secondsso we have to go and apply a condition using the where CLA country equal to the value Germany so make sure you are
+5:375 minutes, 37 secondswriting it exactly like in the database otherwise it will not work so let's go and execute and with that we are getting only the customers from Germany so it is
+5:455 minutes, 45 secondsvery simple and this is why we use the equal operator okay so now moving on to the next one again very simple if you want to check if two values are not
+5:545 minutes, 54 secondsequal we can use the not equal operator so let's have an example okay so now we let's have the opposite ask it says retrieve all customers who are not from
+6:036 minutes, 3 secondsGermany so this is very simple we are saying here who are not they are not equal to Germany so we can use the not
+6:116 minutes, 11 secondsequal operator in order to get these customers so with that as you can see after executing we are getting all the customers country is not equal to
+6:206 minutes, 20 secondsGermany and there is like another way on how to do the not equal doing it like this we'll get the same results all right my friends moving on to the next
+6:276 minutes, 27 secondsone we can check if a value is greater than another value so we use the greater operator let's have an example okay so
+6:356 minutes, 35 secondsnow the next task it says retrieve all customers with a score greater than 500 now we want to filter the data based on
+6:436 minutes, 43 secondsthe score so we're going to say where score and now the task says greater than 500 we're going to use the operator
+6:516 minutes, 51 secondsgreater than 500 it's very simple so with that we will get only the customers where the score is higher than 500 so
+6:586 minutes, 58 secondsfor example Maria it's not fulfilling the condition the same thing for the Petter and as well for Martin it must be
+7:067 minutes, 6 secondsgreater than 500 so if you go and execute it you will get only those two customers because they are greater than
+7:137 minutes, 13 seconds500 okay moving on to the next one this time we're going to check if a value is greater than or equal to another value
+7:207 minutes, 20 secondsso it is like mix between the greater than and the equal if one of them is fulfilled then the value going to meet the condition so let's have an example
+7:277 minutes, 27 secondsfor that now if the task says retrieve all customers with a score of 500 or more this time we're going to go and
+7:347 minutes, 34 secondsinclude the customers where their score is equal as well to 500 or higher so we're going to have a similar condition based on the score and the 500 value but
+7:437 minutes, 43 secondsthis time we're going to say greater or equal to 500 so if you go now and execute it this time we're going to see
+7:507 minutes, 50 secondsthe customer Martin with the score of 500 so in this scenario we're going to use greater or equal all right so now let's keep moving the next one is a very
+7:597 minutes, 59 secondsvery simple we going to check this time if a value is less than another value so we're going to use the less operator let's have an example now moving on to
+8:088 minutes, 8 secondsanother simple task retrieve all customers with a score less than 500 so this time we want all the customers with a lower score and we're going to use
+8:178 minutes, 17 secondsexactly the opposite it's going to be the score is less than 500 and again here it is not equal right so if you go and execute you will get all the
+8:258 minutes, 25 secondscustomers with low scores but you will not C Martin because Martin is equal to 500 so with that we have Sol the task we have all the customers with the score
+8:338 minutes, 33 secondsless than 500 okay my friends now moving on to the last one I think you already got it so we're going to check whether a value is less than or equal to another
+8:438 minutes, 43 secondsvalue so you can go and combine the less operator together with the equal and if one of them is fulfilled then the value going to meet the condition so let's
+8:518 minutes, 51 secondshave an example for that this time we are retrieving all customers with a score of 500 or less so the query going to be very similar but we are saying it
+9:009 minutesis less or equal to 500 so we are including the value in our condition and with that as you can see we still have
+9:079 minutes, 7 secondsour two customers where we have the score less than 500 but we have now as well Martin with the score of 500 okay
+9:159 minutes, 15 secondsmy friends so with that we have covered the first group the comparison operators now we're going to move on to the next group we're going to speak about The Logical operators and here we have three
+Chapter 4: AND Operator
+9:249 minutes, 24 secondsand or not so let's start with the first one what is exactly and operator
+9:299 minutes, 29 seconds[Music]
+9:339 minutes, 33 secondsokay so now what is the definition of the ands it says all conditions must be true so all the conditions that you have in the work clouds must be true in order
+9:429 minutes, 42 secondsto keep the row in the results so let's understand what this means things going to get more complicated where you can to have not only one condition but you
+9:509 minutes, 50 secondsmight have multiple conditions in your query so here we're going to add a second condition where we're going to say not only the country must be equal
+9:589 minutes, 58 secondsto USA but also the score must be higher than 500 so now you have two conditions and you have to put them in the we CLA
+10:0610 minutes, 6 secondsnow you have to combine those conditions using the logical operator and here we have two options two operators the and operator and the or operator in this
+10:1510 minutes, 15 secondsscenario if you say and then SQL is very restrictive both of the conditions must be true in order to keep the row in the
+10:2310 minutes, 23 secondsresults so now let's see how this going to work now for the first row and for the first condition you can see the country is Germany and and it is not
+10:3010 minutes, 30 secondsfulfilling the first condition so this going to be false and as well if you check the second condition for the first row you can see the score is 350 so that
+10:3810 minutes, 38 secondsmeans this customer is as well not fulfilling even the second condition so both of the conditions is false and it's going going to go and remove this
+10:4610 minutes, 46 secondscustomer from the results now to the next one John you can see John is fulfilling the first condition because the country is equal to USA and as well
+10:5410 minutes, 54 secondsfulfilling the second condition his score is 900 and this is higher than 500 so now SQL going to be very happy about it because both of them is true and this
+11:0311 minutes, 3 secondsis the only way in order to keep the row in the output because we are using the operator and so Joan going to stay in the outputs now moving on to George he
+11:1211 minutes, 12 secondsis not fulfilling the first condition but now the second condition is fulfilled his score is 750 and this is higher than 500 so now it's like 50/50
+11:2011 minutes, 20 secondsright in one side it's false but the other side is true but this is not enough for the ant operator both of them should be true in order to keep the
+11:2811 minutes, 28 secondsresult in the output that's why SQL going to remove this row now moving on to Martin he is not fulfilling both of the conditions so SQL going to go and
+11:3511 minutes, 35 secondsremove it from the results and now for the last one Peter is fulfilling the first condition the country is equal to USA but the second condition is sadly
+11:4411 minutes, 44 secondsnot fulfilled so we have the score zero not higher than 500s again we have the same scenario it's 50/50 and this is not enough for the end operator that's why
+11:5311 minutes, 53 secondsSQL going to go and remove it so as you can see if you use an ant operator a lot of rows going to be removed if one of the condition is not met so the end
+12:0212 minutes, 2 secondsoperator is very restrictive both of the conditions must be fulfilled to keep the row in the results so this is exactly
+12:0912 minutes, 9 secondshow the end operator works okay so now we have the following task retrieve all customers who are from USA and have a score greater than 500 so here we are
+12:1812 minutes, 18 secondslike combining multiple conditions and let's go and do it step by step so the first thing you does we have to go and select the data from the correct table
+12:2512 minutes, 25 secondsso select star from customers and with that we are getting all the customers from the table now the first condition we need the customers that come from USA
+12:3412 minutes, 34 secondsso we need only those two customers and in order to do that as we learned we can go and use the work clouds and the condition going to be country equal to
+12:4312 minutes, 43 secondsUSA so if we go and execute we will get those two customers nothing is new we have used the compression operator equal
+12:5012 minutes, 50 secondsbut we are not done yet we have another condition from those two customers we need only the customers where their score is higher than 500 so now by
+12:5912 minutes, 59 secondslooking to those two customers you can see we see that the P here does not have a score higher than 500 and we don't want to see that in the results so now
+13:0713 minutes, 7 secondswhat we have to do we have to go and write a condition for this one over here so this is based this time on the scores not on the country so the score should
+13:1613 minutes, 16 secondsbe greater than 500 now as you can see we have the first condition for the first one here and the second condition
+13:2313 minutes, 23 secondsfor the second requirement now the question how to connect those two conditions so here we have to options and or and to be honest this is very
+13:3213 minutes, 32 secondssimple the task says it customer should fulfill both of the conditions should be from USA and as well at the same time
+13:3913 minutes, 39 secondsgreater than 500 so it is very simple we're going to say and so with that we have connected both of those conditions and if you go and query it you will get
+13:4713 minutes, 47 secondsonly one customer that is fulfilling our conditions so from all customers we have only one customer that's fulfilled this
+13:5513 minutes, 55 secondscondition that comes from USA and at the same time the score of this customer is higher than 500 so this is how we use
+14:0314 minutes, 3 secondsthe ant operator in order to connect two conditions okay my friends so that's all for the ant operator let's speak now
+Chapter 5: OR Operator
+14:0914 minutes, 9 secondsabout the or operator all right now the or operator
+14:1714 minutes, 17 secondsit says at least one condition must be true so it is less restrictive than the ands it is enough to have one condition
+14:2414 minutes, 24 secondstrue in order to keep the row in the results let's understand exactly what this means okay so now we have the same scenario we have two conditions and in
+14:3114 minutes, 31 secondsSQL you have to connect them either using the ant operator or the or operator in this scenario we're going to talk about the or operator and as we
+14:4014 minutes, 40 secondssaid at least one of the conditions must be fulfilled in order to leave the record in the results so let's see what's going to happen here now the
+14:4714 minutes, 47 secondsfirst customer Maria she is not fulfilling the first condition and as well the second condition so both of them is false and this is the only
+14:5614 minutes, 56 secondsscenario where SQL going to remove the record from the results because it is not fulfilling the minimum at least one of them should be true both of them is
+15:0415 minutes, 4 secondsfalse then SQL going to go and remove this row now moving on to the next one to Joan Joan is from USA and has higher
+15:1115 minutes, 11 secondsscore than 500 both of the conditions is green so both of them is true and this is more than enough to keep the row in
+15:1815 minutes, 18 secondsthe outputs that's why we will see JN in the outputs now moving on to the third one George George is not fulfilling the first condition because UK is not equal
+15:2615 minutes, 26 secondsto USA at John this time is fulfilling the second condition so we have here true and since we have at least one true
+15:3415 minutes, 34 secondsthis is good enough to keep the record in the outwoods so you will see George in the results now moving on to Martin he is not fulfilling the first condition
+15:4215 minutes, 42 secondsas well not fulfilling the second condition both of them is false and this is not enough to keep the result in the output so that's why it's SC going to go
+15:5015 minutes, 50 secondsand remove it now moving on to the last one better he is fulfilling the first condition but not the second condition but still everything is fine because he
+15:5815 minutes, 58 secondsis fulfilling at least one condition so we have the minimum and this SC going to leave it in the output so as you can see the or operator is not restrictive like
+16:0716 minutes, 7 secondsthe and operator it's enough to have one true in order to keep the data in the outputs and this is exactly how the or operator works now let's see the second
+16:1516 minutes, 15 secondstask retrieve all customers who are either from USA or have a score greater than 500 so it is a very similar task we
+16:2316 minutes, 23 secondshave two conditions so we need the customers that are either from USA so it is based on this country equal to USA
+16:3016 minutes, 30 secondsand the second condition is the score is greater than 500 but this time we are very relaxed either this condition is fulfilled or the second one so instead
+16:3916 minutes, 39 secondsof having and we will be using the operator or so it is enough to fulfill one of those conditions and if you go and excute now as you can see we are
+16:4716 minutes, 47 secondsgetting more results because it is easier to fulfill the conditions so we can see those three customers either fulfilling the first condition or the
+16:5616 minutes, 56 secondssecond one all right my friends so that's all for the operator and we're going to move to the last one in this group The Nut so what do we mean with
+Chapter 6: NOT Operator
+17:0317 minutes, 3 secondsthe nut operator okay so now what is this operator nut it is a reverse operator
+17:1217 minutes, 12 secondsit's going to go and exclude the matching values so what this exactly means let's have a very simple example all right so now the net operator is not
+17:2117 minutes, 21 secondslike the or and the ands this operator will not go and combine two conditions so you can use it with only one condition and let's that our current
+17:2917 minutes, 29 secondscondition is like this the country must be equal to USA so this is like a comparison operator and if you apply it to your data as we learned it going to
+17:3717 minutes, 37 secondsleave only two customers Joan and Peter because they fulfill the conditions and all other customers will be removed because they don't fulfill the condition
+17:4517 minutes, 45 secondsso nothing crazy so far but now if you go and apply the nut operator to the condition what going to happen you're going to reverse the whole truth so you
+17:5317 minutes, 53 secondsare saying if this condition is fulfilled it must be removed from the final results so so it is switching everything we want to see the customers
+18:0118 minutes, 1 secondthat is not fulfilling the condition so now let's see what can happen if you apply the N operator together with the condition we can see that the first
+18:0918 minutes, 9 secondscustomer is not fulfilling the condition which is great thing this is exactly what we want we want a customer that is not fulfilling the condition that's why
+18:1718 minutes, 17 secondsisql going to be happy about it and isql going to make it true and leave it in the output so Maria is fulfilling the
+18:2418 minutes, 24 secondswhole thing she is not meeting the condition so SQL going to leave it at output now for the next one so this customer is fulfilling the condition and
+18:3318 minutes, 33 secondsthat is not a good thing so SQL going to go and this time remove joint from the results because he is fulfilling the condition and moving on to George so
+18:4118 minutes, 41 secondsGeorge is not fulfilling the condition which is amazing so that's why isql going to keep this time George in the output the same thing for Martin Martin
+18:4918 minutes, 49 secondsis not fulfilling the condition so isql going to keep the customer and better he is fulfilling the condition so isql going to go and remove this customer
+18:5818 minutes, 58 secondsfrom the out so as you can see we have reversed everything right the net operator going to make the true false and the false true okay so this is how
+19:0619 minutes, 6 secondsit works now let's go back to SQL in order to practice okay the next task it says retrieve all customers with a score
+19:1419 minutes, 14 secondsnot less than 500 so this sounds really funny as usual we're going to go and select star from customers and now we
+19:2219 minutes, 22 secondshave to filter the data pasted on this condition so the score is not less than 500 well you can go and and say well the
+19:2919 minutes, 29 secondsscore is higher greater or equal to 500 right and with that it is not less than 500 so if we go and execute it we just
+19:3819 minutes, 38 secondssolve the task right we get all the customers that are not less than 500 or you can go and use the nut operator to
+19:4519 minutes, 45 secondsmake things more funnier so you go over here and say it is not and then you switch it so you make like this so the
+19:5219 minutes, 52 secondsscore is less than 500 but as we use here nut then we twisted everything so we are saying the score is not less than
+20:0120 minutes, 1 second500 and if you execute it you will get the exact same results converts the truth if you remove it and execute you will get everything that is less than
+20:0920 minutes, 9 seconds500 but if you put the nuts you will convert the whole logic so if you go and execute you are not getting the scores
+20:1720 minutes, 17 secondsthat are less than 500 so this is really nice this is how we use that nut operator okay my friends so with that we have covered everything about The
+20:2420 minutes, 24 secondsLogical operators now we're going to move to the third group we're going to talk about the range operator and here we have only one the between so what is
+Chapter 7: BETWEEN Operator
+20:3120 minutes, 31 secondsexactly between operator okay so what is between it's
+20:3820 minutes, 38 secondsgoing to go and check if a value Falls within a specific range so you have a range and you are checking whether your value is in the range or outside the
+20:4720 minutes, 47 secondsrange so let's understand exactly what this means okay so now in order to build a range you need two things you need the lower boundary for the range and you
+20:5620 minutes, 56 secondsneed as well the upper boundary once you have have two boundaries then you have a range and everything between those two
+21:0321 minutes, 3 secondsboundaries going to be true and everything outside those boundaries going to be false so now for example let's say that we have the lower
+21:1021 minutes, 10 secondsboundary 100 and the upper boundary 500 and there is one thing that you have to understand about the between the boundaries are inclusive so that means
+21:1821 minutes, 18 secondsif a value is exactly 100 or exactly 500 then it's going to considered as a true so it is considered to be inside the
+21:2621 minutes, 26 secondsrange now if you apply this filter to our data where we say the score must be between 100 and 500 this girl going to
+21:3421 minutes, 34 secondsgo and do the following so for the first customer Maria is girl going to go and check whether her score is inside the boundaries so as you can see 300 is
+21:4221 minutes, 42 secondsbetween 100 and 500 so she is in the green area and that's why is going to be happy about it and leave the customer in the outwards now moving on to John John
+21:5121 minutes, 51 secondshas 900 as you can see 900 is greater than 500 so this value is going to be outside the boundaries on the right side
+21:5821 minutes, 58 secondsand this means the score of Joan is not in the range that's why he is not fulfilling the condition and isql going to go and remove this customer from the
+22:0622 minutes, 6 secondsresult now moving on to George 750 the same thing outside the range SQL will not accept it and remove this customer
+22:1322 minutes, 13 secondsfrom the final results now moving on to Martin his score is 500 and this is exactly at the boundary so if it's like
+22:2122 minutes, 21 seconds5001 it's going to be outside so since pwe is inclusive then SQL going to accept it and Martin considered to be in
+22:2822 minutes, 28 secondsthe range and fulfilling the condition so this SC going to keep him in the final results now we are speaking about pit he has zero score and this is less
+22:3622 minutes, 36 secondsthan 100 so in the left side not in the range so not fulfilling the condition and SQL going to go and remove him this is exactly how between Works in isql
+22:4522 minutes, 45 secondsit's very simple okay so now we have the following task and it says retrieve all customers whose score Falls in range
+22:5122 minutes, 51 secondsbetween and 500 so let's start as usual by selecting all data from customers and
+22:5822 minutes, 58 secondsexecute it now the task says everything we need all customers in a Range so we have a lower value and a higher value so
+23:0623 minutes, 6 secondsin order to do that as usual we going to use the wear and then we going to specify the column that we want to filter on so it's going to be the score and since we have like two boundaries we
+23:1423 minutes, 14 secondscan go and use the function between and we start with the first boundary the lowest boundary so it is the 100 and 500
+23:2323 minutes, 23 secondsthe high boundary the upper boundary so between 100 and 500 so now let's go and execute it and with that we get only
+23:3123 minutes, 31 secondsthose two customers because they are between this window now there is another way in how to solve this task by not using between we can go and use the
+23:4023 minutes, 40 secondscomparison operator together with a logical operator and so let me show you how we can do that I'm going to go and copy the whole thing and now we're going
+23:4723 minutes, 47 secondsto write two conditions so first the score should be higher or equal to 100 because the boundaries is inclusive and
+23:5523 minutes, 55 secondsthe other one the score is less or equal to 500 so this is the upper boundary so with that we have the two conditions and
+24:0324 minutes, 3 secondswe can go and connect them using the and operator so it's like very similar to the between we have an and between the upper and the lower boundaries but we
+24:1124 minutes, 11 secondsare using the comparison operators so it is higher or equal to 100 and lower or equal to 500 if you go and run this
+24:1924 minutes, 19 secondsquery you will get exactly same results now if you ask me which method is my favorite I'm going to go with this method and I will skip the between
+24:2724 minutes, 27 secondsbecause each time to be h for me I forget about the between whether the boundaries are inclusive or exclusive but if I read the script I'm going to
+24:3524 minutes, 35 secondssee exactly that those boundaries are inclusive because we have here the equals so I already prefer using the compressor operator together with the
+24:4224 minutes, 42 secondsand than using between so it's up to you if you memorize it then go with the between but for me I'm going to go with the compression operators okay my
+24:5024 minutes, 50 secondsfriends so that's all about the between and the range operator now let's move to another group we have the membership operator so here we have like two we
+Chapter 8: IN and NOT IN
+24:5724 minutes, 57 secondshave the in and the not in so let's understand what this exactly
+25:0525 minutes, 5 secondsmeans okay so what is an operator it's going to go and check if a value exist in a list so you have a list of values
+25:1225 minutes, 12 secondsand you are checking whether your value is a member of your list so let's have very simple example in order to understand what this means okay so now how this works exactly what you have to
+25:2125 minutes, 21 secondsdo is to go and make a list of values so let's say that I have a list and there I have specified two values Germany and
+25:2825 minutes, 28 secondsUSA say so those two are the members of this list now if you use the N operator is going to go and check the value of
+25:3525 minutes, 35 secondscountries whether it is in the list or not so let's do it one by one for the first customer Maria her country is Germany and Germany is member of the
+25:4325 minutes, 43 secondslist so it's going going to be happy and going to leave Maria in the final results now moving on to Joan Joan comes from USA USA is member of the list so he
+25:5225 minutes, 52 secondsis fulfilling as well the condition and you're going to see Joan in the final results now we come to George George comes from UK and UK is not member of
+26:0026 minutesour list and SQL going to go and remove this customer from the final results not fulfilling the condition now for the last two Martin and Peter their country
+26:0826 minutes, 8 secondsis a member of the list and is still going to go and leave those customers in the final results so as you can see it's very simple or what you have to do is to
+26:1526 minutes, 15 secondsdefine the members of a list and use the end operator and if the value is a member of this list it's going to be true otherwise it's going to be false
+26:2326 minutes, 23 secondsnow of course the other operator going to be exactly the opposite where we say not in the list so we are searching for values that are not in this list so as
+26:3226 minutes, 32 secondswe are using not it's going to go and reverse completely the truth and if you apply this you will get in the result only one customer you will get George in
+26:4026 minutes, 40 secondsthe result because the country is UK and UK is not a member of the list so if you use not together with the in operator
+26:4826 minutes, 48 secondsyou will get exactly the opposite effect so this is how the in and the not in operator Works in SQL let's go back to SQL in order to practice that okay so
+26:5726 minutes, 57 secondsnow we have this task and it say says retrieve all customers from either Germany or USA okay so let's try to solve this task this going to be a
+27:0527 minutes, 5 secondslittle bit tricky so select star from customers as usual and execute it so now we need in the results only customer
+27:1227 minutes, 12 secondsthat comes either from Germany or USA so that means this customer over here should be excluded from the result because he come from UK so how we're
+27:2027 minutes, 20 secondsgoing to write it it's going to be like this maybe so the first one going to be the country is equal to Germany or the
+27:2827 minutes, 28 secondscountry is equal to USA right something like this so if you go and execute it you will get in the output only the customers that are either from Germany
+27:3627 minutes, 36 secondsor USA and with that we have solved the task right well there is another way in order to solve this task which is more clear and shorter using the end operator
+27:4527 minutes, 45 secondsso now how we going to do it let's go and get the whole thing in another query and now instead of having equals and
+27:5227 minutes, 52 secondsores and so on we going to use the in operator and then we can to have like two parentheses and then inside it we're going to have a list of values so it's
+28:0028 minutesgoing to be the Germany and then the second value going to be USA like this so we are seeing country should be in
+28:0628 minutes, 6 secondsthis list Germany or USA and if it's like one of those values then the condition is fulfilled so now if you go
+28:1328 minutes, 13 secondsand execute this one over here you will get the exact same results so my friends if you notice that you are repeating yourself in the rare condition and you
+28:2228 minutes, 22 secondsare just changing the value of the condition it is based on the same column and you are connecting them using the or then there is something wrong and always
+28:2928 minutes, 29 secondsthink on this scenario to use the in operator because this can be really ugly once you have a lot of values so imagine in our database we have a lot of
+28:3828 minutes, 38 secondscountries and your query going to be like something like this so you are keep repeating country equal or country equal and so on instead of that you're going
+28:4628 minutes, 46 secondsto have a really nice list of countries in one go so this is as you can see here it is easier to extend and as well has
+28:5328 minutes, 53 secondsbetter performance so as you can see we are repeating the same thing but we are just changing the value and we are connecting all those conditions using
+29:0129 minutes, 1 secondthe or in this scenario go and use the in operator all right my friends so that's all for the membership operators now we're going to speak about the last
+Chapter 9: LIKE Operator
+29:0929 minutes, 9 secondsone the search operator and here we have only one the like and each time I'm going to say like I'm going to remind you to like this course so let's
+29:1929 minutes, 19 secondsgo okay so now what is like operator you can use it in order to search for a pattern in your text so if you have like
+29:2729 minutes, 27 secondsa text or characters and you are searching for a specific pattern inside the text so let's have an example in order to understand exactly what this
+29:3429 minutes, 34 secondsmeans okay so now if you don't have Yet cafe go grab one because you have to focus for this one now what we have to do is to define a pattern in Israel in
+29:4329 minutes, 43 secondsorder to build a pattern we have like two special characters if you use a percentage you are saying anything so I'm going to accept anything so it could
+29:5129 minutes, 51 secondsbe no characters at all or only one character or many characters so I'm saying anything now if you use an underscore you are expecting to have
+29:5929 minutes, 59 secondsexactly one thing like one character or one number so it is exactly one I know this sounds complicated but with an example you can understand this and I
+30:0730 minutes, 7 secondscan tell you the percentage is way more famous than the underscore I rarely really use the underscore so now let's say that I build a pattern like this I
+30:1630 minutes, 16 secondssay the first character must be M and then percentage so here I'm saying in my text the first character must be an m
+30:2430 minutes, 24 secondsand after the first character I really don't care it could be any character any number whatever so this is the pattern and now let's have a few values in order
+30:3230 minutes, 32 secondsto say whether it's true or false so now if you have the value Mar so now we can see the first character is an M which is perfect this is exactly our pattern the
+30:4130 minutes, 41 secondsfirst character must be an m and then after the M we got like four characters so whatever it is totally fine we can say Maria is fulfilling our pattern and
+30:5030 minutes, 50 secondsthis is exactly what we are searching for this value is fulfilling the condition okay now moving on to the next value we have Ma so here again the first
+30:5830 minutes, 58 secondscharacter is an M which is perfect and after that we have only one character a well we have saved percentage so it could be anything one character multiple
+31:0631 minutes, 6 secondscharacters in number or whatever so that's why this value going to match our pattern and we will see it in the outputs now moving on to the next value
+31:1431 minutes, 14 secondswe have only one M which is as well totally fine because we are saying the first character must be an m and Then followed with anything now moving on to
+31:2231 minutes, 22 secondsthe last scenario we have Emma now this is a problematic because the first character is an e and in our pattern we say it must start with M so we don't
+31:3131 minutes, 31 secondshave that in this words the first character is an e that's why this value is not fulfilling our pattern and SQL going to remove this value from the
+31:3931 minutes, 39 secondsfinal results so this is exactly what going to happen if you have this pattern and those values now let's have another scenario where you say you know what it
+31:4731 minutes, 47 secondscould start with anything but for me it is very important the last two characters it must be an i and N so we
+31:5431 minutes, 54 secondscould start with anything but the last two must be an i and n so let's take this value Martin going to go and check immediately the last two characters so
+32:0232 minutes, 2 secondsyou can see we have an i and n and the first part marks it is fine it could be anything so this value is fulfilling the condition because the last two
+32:1132 minutes, 11 secondscharacters is an i and N now moving on to the next one we have Vin so v i n the last two characters is as well exactly
+32:1832 minutes, 18 secondswhat you are searching for it is fulfilling the condition and we have before like only V so we said anything with the percentage right now one more
+32:2532 minutes, 25 secondswe have I in so it is as well fulfilling the condition because before it we don't have anything so en n is fulfilling as well the condition the percentage is
+32:3432 minutes, 34 secondsalways saying anything now moving on to the last scenario we have Jasmine they are not the last two characters the last two characters is an n and E and this is
+32:4432 minutes, 44 secondsnot matching our pattern and this why this value is not fulfilling our pattern and you will not see it in the results so with that you can understand how we
+32:5132 minutes, 51 secondscan search for something in a text using the like operator let's keep going now let's say that I have a percentage add start and percentage at the end and in
+33:0033 minutesbetween I have only one character an R if you define it like this you are saying if there is an R anywhere it is good enough whether it's beginning or at
+33:0933 minutes, 9 secondsthe end or in between then the condition is fulfilled so if you have Maria you can see we have an r in the middle so in the left side we have two characters on
+33:1733 minutes, 17 secondsthe right side we have two characters doesn't matter the main thing we have an R somewhere so this is going to be fulfilling the condition now moving on to P we have an r at the end and that is
+33:2633 minutes, 26 secondstotally fine cuz we say it at the right side it could be anything so we have an R somewhere that's why it's going to fulfill the condition now we have
+33:3433 minutes, 34 secondsanother case where we say Ryan we have an r at the start so we don't have anything before and we have after that like three characters which is totally
+33:4233 minutes, 42 secondsfine so we don't really care about the position of the r it is totally acceptable to have an R anywhere and if you have only an r that is as well good
+33:5033 minutes, 50 secondsenough you don't have anything before you don't have anything after and that's okay but if you have a world like Alice we don't have any R inside it so that's
+33:5833 minutes, 58 secondswhy this is the only case where you say we don't have here an r and isql going to remove this value from the results and this way of searching of something
+34:0634 minutes, 6 secondsis very famous you don't care about the words before this word and after the word right so if you are searching for any word you're going to say percentage
+34:1434 minutes, 14 secondsbefore and percentage after now I know that we want to practice with the underscore so let's say that I have two underscores and then the character B and
+34:2234 minutes, 22 secondsthen a percentage so here what I'm saying there should be something in the first position there should be as well something in the second position then
+34:3034 minutes, 30 secondsthe third position should be the character B must be exactly at this position and after that it could be anything so we really don't care I know
+34:3734 minutes, 37 secondsthis is a little bit complicated let's have an example so we have the value Albert now you can see the first position we have something the a then the second position we have as well
+34:4634 minutes, 46 secondssomething the L so so far we are good at the pattern and then the third position we have B so we have complete match and the rest the ER whatever so with that
+34:5534 minutes, 55 secondsAlbert is matching our pattern moving on to the next one rope you can see the first character we have something which is good we have the r then the second
+35:0435 minutes, 4 secondscharacter we have an O so it's not empty we have something and then the third one we have exactly B and after that we don't have anything which is fine so
+35:1235 minutes, 12 secondsagain this value going to fulfill the condition so moving on to the next one so it start with an A so we have something in the first position the second position we have as well
+35:2035 minutes, 20 secondssomething the B but now the third character it is a problem it is not P we have an e so that's why it is not following our pattern and if SC going to
+35:2835 minutes, 28 secondsgo and remove it now moving on to the last example we have an A and an N so in the first position we have something the second one as well but the third one we
+35:3635 minutes, 36 secondsdon't have anything we don't have a b so that's why it's going to be removed so my friends I know that was a lot but this is exactly how you build a pattern
+35:4335 minutes, 43 secondsfor the like operator using the percentage and the underscore but the percentage is more famous so this is exactly how it works let's go back to
+35:5135 minutes, 51 secondsscale in order to have some examples all right let's start with this task find all customers whose first name starts with a capital m so let's go and start
+35:5935 minutes, 59 secondssearching for those informations we're going to start as usual select star from customers and now we have to go and build the filter logic so we're going to
+36:0736 minutes, 7 secondssay where now we are searching something in the first name so we're going to say first name so that means it is very important to start with an m and then
+36:1536 minutes, 15 secondsthe rest it doesn't matter so we're going to use the like operator in order to search and we're going to have our single code and we're going to start
+36:2336 minutes, 23 secondswith the m and it doesn't matter what comes after that so for us it is very important that the first character is an M let's go and execute it and with that
+36:3236 minutes, 32 secondswe got our two customers Maria and Martin and both of them starts with an m so with that we have solved the task it is very simple now we have the following
+36:4136 minutes, 41 secondstask find all customers whose first name ends with an N so let's go first and select all the customers here and we
+36:4836 minutes, 48 secondsneed all those customers where they are having an N at the end so we have John and as well Martin so how we going to do
+36:5536 minutes, 55 secondsit the same thing where first name like since we are searching but here we're going to change the expression so it must ends with an n as last character so
+37:0437 minutes, 4 secondsbefore that it doesn't matter whether it is the first character so it could be anything but the last character of the word should be an N so that's it let's
+37:1337 minutes, 13 secondsgo and excute and with that we got John and Martin because the last character is an N it is very simple right it is all
+37:2037 minutes, 20 secondsabout where we're going to place this percentage okay so now we have the next task find all customers whose first name contains an R so here we don't have like
+37:2937 minutes, 29 secondsspecifications whether it is at the start or at the end somewhere there should be an R so if you go and execute first without any we condition you can
+37:3737 minutes, 37 secondssee here for example Maria we have in the middle somewhere an R George as well Martin and Peter at the end so we have a
+37:4437 minutes, 44 secondslot of names with an R so how we can search for that we're going to stick with the where first name like and here our character going to be an r and we're
+37:5237 minutes, 52 secondsgoing to put before it and after it a percentage so it doesn't matter what is before it or after it somewhere there
+37:5937 minutes, 59 secondsshould be an R so let's go and execute it and with that we got all our customers where somewhere we have an r as you can see it is very simple if you
+38:0738 minutes, 7 secondsput it before and after then you are open for more results and this is usually used a lot in order to search for a value inside your database all
+38:1638 minutes, 16 secondsright now we're going to move to a funny one it going to says find all customers whose first name has an r in the third position for some reason I don't know
+38:2438 minutes, 24 secondswhy so let's go and execute our customers here without any filter so it is for us very important to find the customers where in the third position we
+38:3138 minutes, 31 secondshave an R like here for example Maria the third character is an R which is okay but with Peter over here it is not the third character so it is not
+38:4038 minutes, 40 secondsfulfilling the condition so how we going to write that it going to stay like this where the first name like but we have to write it now from the start so the first
+38:4838 minutes, 48 secondsposition going to be an underscore the second position going to be as well an underscore and now in the third position we can to have an R so with that we make
+38:5638 minutes, 56 secondssure the third position and an r and before it we have two positions and now afterward it doesn't matter what comes after that it could be nothing or
+39:0439 minutes, 4 secondscharacters so if you go and execute it like this we will get Maria and Martin and we will not get Peter because the r is not in the third position so now if
+39:1339 minutes, 13 secondsyou don't do it correctly with the underscores let's go and remove one of them and execute you will get nothing because we don't have any first name
+39:2139 minutes, 21 secondswhere the second position is an R so you have to be very careful with this all right my friends so this is how you search inside your values and with that
+39:2939 minutes, 29 secondsyou have covered all different groups of operators that you can use inside a wear Claus so with that you have learned how to filter your data using multiple
+39:3739 minutes, 37 secondsoperators that you can use inside the wear clouds so you can filter anything now in SQL now we will move to very interesting topic you will learn how to
+39:4639 minutes, 46 secondscombine your data from multiple tables and here we have two main methods the first one is SQL joints and the second set operators and they are really big
+39:5439 minutes, 54 secondstopics so we're going to first focus on the SQL joint Co and here we have a lot of things to cover so now we are talking about the core of SQL so let's go if you
+40:0340 minutes, 3 secondslike this video and you want me to create more content like this I'm going to really appreciate it if you support the channel by subscribing liking
+40:1140 minutes, 11 secondssharing commenting all those stuff going to help the Channel with the YouTube algorithm and as well my content going to reach to the others so thank you so
+40:2040 minutes, 20 secondsmuch for watching and I will see you in the next tutorial bye
+40:2940 minutes, 29 secondshe
+40:3140 minutes, 31 seconds[Music]
+

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 310" width="940" height="310" role="img" aria-label="A CTE: a query in named steps">
+<style>
+  text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .t { font-size: 22px; font-weight: 700; } .st { font-size: 14px; }
+  .h { font-size: 13px; font-weight: 700; } .c { font-size: 12.5px; } .s { font-size: 11.5px; }
+  .m { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; }
+  .big { font-size: 16px; font-weight: 700; } .lab { font-size: 12px; font-weight: 700; letter-spacing: .6px; }
+</style>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6578"/></marker>
+  <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b5bd6"/></marker>
+  <marker id="arOk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12a594"/></marker>
+  <marker id="arNo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/></marker>
+  <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8890c"/></marker>
+</defs>
+<rect x="1" y="1" width="938" height="308" rx="16" fill="#fffdf8" stroke="#d9dce5"/>
+<text x="28" y="40" class="t">A CTE: a query in named steps</text>
+<path d="M28 48 q 174 6 333.5 0" stroke="#e8890c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
+
+<rect x="40" y="120" width="250" height="110" rx="12" fill="#ecebff" stroke="#5b5bd6" /><text x="56" y="146" class="lab" fill="#5b5bd6">STEP 1 · WITH</text><text x="56" y="176" class="m"  fill="#1f2433">monthly AS (...)</text><text x="56" y="204" class="s"  fill="#5d6578">sales per month</text><path d="M294 175 L336 175" stroke="#5d6578" stroke-width="2" fill="none" marker-end="url(#ar)" /><rect x="340" y="120" width="250" height="110" rx="12" fill="#f3e8fd" stroke="#8e4ec6" /><text x="356" y="146" class="lab" fill="#8e4ec6">STEP 2</text><text x="356" y="176" class="m"  fill="#1f2433">, ranked AS (...)</text><text x="356" y="204" class="s"  fill="#5d6578">reads monthly, adds a rank</text><path d="M594 175 L636 175" stroke="#5d6578" stroke-width="2" fill="none" marker-end="url(#ar)" /><rect x="640" y="120" width="250" height="110" rx="12" fill="#dcf6f1" stroke="#12a594" /><text x="656" y="146" class="lab" fill="#12a594">FINAL SELECT</text><text x="656" y="176" class="m"  fill="#1f2433">SELECT ... FROM ranked</text><text x="656" y="204" class="s"  fill="#5d6578">the answer you see</text><text x="40" y="268" class="s"  fill="#5d6578">Each named step is a small query you can read on its own. Later steps (and the final SELECT) use it like a table.</text><text x="40" y="288" class="s"  fill="#5d6578">It lives only while this one query runs.</text>
+</svg>

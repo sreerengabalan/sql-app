@@ -125,6 +125,7 @@
             </div>
           </div>
           <header id="learnHero" class="learn-hero"></header>
+          <div id="learnTabs" class="learn-tabs hidden"></div>
           <div class="learn-layout">
             <article id="learnDoc" class="doc"></article>
             <nav id="learnToc" class="toc"></nav>
@@ -174,9 +175,10 @@
               <span id="qCompany" class="badge company hidden"></span>
               <span id="qDb" class="badge db"></span>
               <span id="qOrdered" class="badge order"></span>
-              <button id="btnSchema" class="link">View the schema design</button>
+              <button id="btnSchema" class="link" title="See the tables, their columns and how they link, next to your editor">&#9638; Tables &amp; diagram</button>
             </div>
           </div>
+          <div id="qBrief" class="q-brief hidden"></div>
           <div id="qPrompt" class="prompt"></div>
           <div id="qRules" class="q-rules hidden"></div>
           <div id="qTables" class="q-tables hidden"></div>
@@ -221,6 +223,7 @@
             </label>
           <span id="pgSandboxNote" class="muted hidden">Changes here are kept until you reset. Several statements: end each with <code>;</code></span>
           <div class="spacer"></div>
+          <button id="pgTables" class="ghost" title="See the tables, their columns and how they link, next to the editor">&#9638; Tables &amp; diagram</button>
           <button id="pgReset" class="ghost hidden" title="Throw away your changes and start from a fresh copy of shop">Reset sandbox</button>
           <button id="pgRun" class="primary">Run <kbd>Ctrl+Enter</kbd></button>
         </div>
@@ -324,11 +327,23 @@ ORDER BY orders DESC;</textarea>
     </section>
   </main>
 
+  <!-- Tables & diagram: slides in beside the editor (Playground and questions) -->
+  <aside id="schemaDrawer" class="sdrawer hidden" aria-label="Tables and diagram">
+    <div class="sd-head">
+      <div><div class="sd-kicker">Tables &amp; diagram</div><div class="sd-title" id="sdTitle"></div></div>
+      <button id="sdClose" class="ghost" title="Close (Esc)">&times;</button>
+    </div>
+    <div class="sd-tabs"><button class="sd-tab active" data-tab="tables">Tables &amp; columns</button><button class="sd-tab" data-tab="diagram">Diagram</button></div>
+    <input id="sdSearch" type="search" placeholder="Find a table or column...">
+    <div id="sdBody" class="sd-body"></div>
+  </aside>
+
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/runmode/runmode.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
   <script defer src="js/app.js"></script>
+  <script defer src="js/schema-drawer.js"></script>
 </body>
 </html>
